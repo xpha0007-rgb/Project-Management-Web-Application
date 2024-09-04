@@ -1,0 +1,29 @@
+.App {
+  font-family: Arial, sans-serif;
+}
+
+.App-header {
+  display: flex;
+}
+
+.sidebar {
+  background-color: #b3cde0;
+  padding: 20px;
+  width: 200px;
+}
+
+.menu button {
+  display: block;
+  margin: 10px 0;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 20px;
+  background-color: #d1e0e0;
+}
+
+.product-backlog {
+  background-color: #e6eff5;
+  padding: 20px;
+}
