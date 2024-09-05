@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #D9C2A5;
+}
+
+.container {
+    width: 70%;
+    margin: 50px auto;
+    background-color: #9AA5B1;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.header {
+    background-color: #D9C2A5;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px 10px 0 0;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-family: 'Libre Caslon Text', serif;
+    font-weight: 700;
+    color: #000000;
+}
+
+.form-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #738593;
+    padding: 20px;
+    border-radius: 0 0 10px 10px;
+}
+
+.form-group {
+    width: 48%;
+    margin-bottom: 20px;
+}
+
+.form-group.full-width {
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #FFFFFF;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: 'Libre Franklin', sans-serif;
+}
+
+.form-group textarea {
+    height: 120px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    width: 100%;
+}
+
+.cancel-button,
+.save-button,
+.delete-button {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    background-color: #D9C2A5;
+    border-radius: 5px;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.cancel-button:hover,
+.save-button:hover,
+.delete-button:hover {
+    background-color: #bfa88e;
+}
+
+.delete-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background-color: #D9534F;
+}
+
+.delete-button:hover {
+    background-color: #C9302C;
+}
+
+.delete-button i {
+    margin-left: 10px;
+}
+

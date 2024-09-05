@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Backlog Interface</title>
+    <link rel="stylesheet" href="productbacklogadmin.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar"></div>
+        <div class="datetime">
+            <div id="current-date"></div>
+            <div id="current-day"></div>
+            <div id="current-time"></div>
+        </div>
+        <div class="menu">
+            <div class="menu-title">Menu:</div>
+            <button class="menu-item">Product Backlog</button>
+            <button class="menu-item">Sprint Board</button>
+            <button class="menu-item">Team Board</button>
+            <button class="menu-item">History Log</button>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h2>Product Backlog:</h2>
+                <button  class="create-task">Create Task</button>
+                <div class="sort-priority">Sort: Priority</div>
+            </div>
+            <div class="subheader">(Right click to edit tasks)</div>
+        </div>
+        <div class="divider"></div>
+    </div>
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long' };
+            const date = now.toLocaleDateString('en-GB');
+            const day = new Intl.DateTimeFormat('en-US', options).format(now);
+            const time = now.toLocaleTimeString();
+
+            document.getElementById('current-date').textContent = `Date: ${date}`;
+            document.getElementById('current-day').textContent = `Day: ${day}`;
+            document.getElementById('current-time').textContent = `Time: ${time}`;
+        }
+
+        updateDateTime();
+        setInterval(updateDateTime, 1000); // Update every second
+    </script>
+</body>
+</html>
