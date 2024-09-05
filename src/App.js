@@ -1,30 +1,16 @@
 import React from 'react';
-import './App.css';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import ProductBacklogAdmin from './ProductBacklogAdmin';
+import CreateTask from './CreateTask';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <div className="sidebar">
-          <p>Date: 02-03-2004</p>
-          <p>Day: Tuesday</p>
-          <p>Time: 16:39</p>
-          <div className="menu">
-            <button>Product Backlog</button>
-            <button>Sprint Board</button>
-            <button>Team Board</button>
-            <button>History Log</button>
-          </div>
-        </div>
-        <div className="main-content">
-          <div className="product-backlog">
-            <h2>Product Backlog:</h2>
-            <button>Create Task</button>
-            <button>Sort: Priority</button>
-          </div>
-        </div>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<ProductBacklogAdmin />} />
+        <Route path="/create-task" element={<CreateTask />} />
+      </Routes>
+    </Router>
   );
 }
 
