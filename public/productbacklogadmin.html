@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Backlog Interface</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="productbacklogadmin.css">
 </head>
 <body>
     <div class="container">
         <div class="sidebar"></div>
         <div class="datetime">
-            Date: 02-03-2004<br/>
-            Day: Tuesday<br/>
-            Time: 16:39
+            <div id="current-date"></div>
+            <div id="current-day"></div>
+            <div id="current-time"></div>
         </div>
         <div class="menu">
             <div class="menu-title">Menu:</div>
@@ -31,5 +31,21 @@
         </div>
         <div class="divider"></div>
     </div>
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long' };
+            const date = now.toLocaleDateString('en-GB');
+            const day = new Intl.DateTimeFormat('en-US', options).format(now);
+            const time = now.toLocaleTimeString();
+
+            document.getElementById('current-date').textContent = `Date: ${date}`;
+            document.getElementById('current-day').textContent = `Day: ${day}`;
+            document.getElementById('current-time').textContent = `Time: ${time}`;
+        }
+
+        updateDateTime();
+        setInterval(updateDateTime, 1000); // Update every second
+    </script>
 </body>
 </html>
