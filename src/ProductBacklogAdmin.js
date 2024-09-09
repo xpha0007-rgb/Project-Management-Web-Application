@@ -107,6 +107,7 @@ function ProductBacklogAdmin() {
       </div>
     </div>
   );
+  );
 }
 
 export default ProductBacklogAdmin;
