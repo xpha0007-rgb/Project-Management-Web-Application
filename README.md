@@ -1,3 +1,11 @@
+npm install react-router-dom
+npx create-react-app
+node -v
+npm install express cors mongoose dotenv
+npm init -y 
+npm install-g nodemon
+
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
