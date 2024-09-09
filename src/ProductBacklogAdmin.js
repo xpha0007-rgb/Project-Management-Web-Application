@@ -11,6 +11,25 @@ function ProductBacklogAdmin() {
     time: '',
   });
 
+  const [tasks, setTasks] = useState([]); // State to hold tasks
+
+  // Fetch tasks from the backend
+  useEffect(() => {
+    const fetchTasks = async () => {
+      try {
+        const response = await fetch('/api/tasks'); // Adjust this endpoint according to your API setup
+        if (!response.ok) throw new Error('Failed to fetch tasks');
+        const data = await response.json();
+        setTasks(data); // Set fetched tasks to the state
+      } catch (error) {
+        console.error('Error fetching tasks:', error);
+      }
+    };
+
+    fetchTasks(); // Call the function to fetch tasks
+  }, []);
+
+  // Update Date and Time
   useEffect(() => {
     const updateDateTime = () => {
       const now = new Date();
@@ -54,10 +73,30 @@ function ProductBacklogAdmin() {
           <div className="sort-priority" id="Priority">Sort: Priority</div>
         </div>
         <div className="subheader">(Right click to edit tasks)</div>
+        <div className="task-container" id="taskContainer">
+          {tasks.map((task, index) => (
+            <div key={index} className="task-box">
+              <div>
+                <strong>Task Name:</strong> {task.name || 'N/A'}
+              </div>
+              <div>
+                <strong>Story Point:</strong> {task.storyPoint || 'N/A'}
+              </div>
+              <div className={`priority ${task.priority?.toLowerCase()}`}>
+                {task.priority || 'N/A'}
+              </div>
+              <div className="tags">
+                {task.tags?.map((tag, idx) => (
+                  <span key={idx} className="tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="divider"></div>
     </div>
-  ); 
+  );
 }
 
 export default ProductBacklogAdmin;

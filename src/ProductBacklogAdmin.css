@@ -123,3 +123,64 @@ body {
   top: 1px;
   background-color: #D9D9D9;
 }
+
+/* New styles for the task boxes */
+.task-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.task-box {
+  width: 200px;
+  padding: 15px;
+  background-color: #ECEFF1;
+  border: 1px solid #B0BEC5;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  color: #37474F;
+  font-family: 'Inria Sans', sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.task-box:hover {
+  transform: translateY(-5px);
+}
+
+.priority {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: white;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.priority.low {
+  background-color: #8BC34A;
+}
+
+.priority.medium {
+  background-color: #FFC107;
+}
+
+.priority.important {
+  background-color: #F44336;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.tag {
+  padding: 3px 7px;
+  background-color: #B3E5FC;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #0277BD;
+}
