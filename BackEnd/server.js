@@ -23,6 +23,12 @@ connection.once('open', () => {
     console.log(`MongoDB database connection established successfully at ${uri}`);
 });
 
+const taskRouter = require('./routes/task');
+const adminRouter = require('./routes/admin');
+
+app.use('/task', taskRouter);
+app.use('/admin', adminRouter);
+
 // Starting the server
 app.listen(port, () => {
     console.log(`Server is running on port: ${port}`);
