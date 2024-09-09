@@ -3,7 +3,7 @@ let Task = require('../models/task.model');
 
 router.route('/').get((req, res) => {
     Task.find()
-        .then(admin => res.json(task))
+        .then(task => res.json(task))
         .catch(err => res.status(400).json('Error:' + err));
 });
 
@@ -12,6 +12,9 @@ router.route('/add').post((req,res) => {
     const storey_point = req.body.storey_point;
     const assignee = req.body.assignee;
     const priority = req.body.priority; // to be modify for selection
+    const taskStatus = req.body.taskStatus;
+    const type = req.body.type;
+    const description = req.body.description
     const date = Date.parse(req.body.date); //to be modified
 
     const newTask = new Task({
@@ -19,6 +22,10 @@ router.route('/add').post((req,res) => {
         storey_point,
         assignee,
         priority,
+        taskStatus,
+        type,
+        description,
+        date,
     });
 
     newTask.save()
@@ -45,6 +52,9 @@ router.route('/update/:id').post((req,res) =>{
         task.storey_point = req.body.storey_point;
         task.assignee = req.body.assignee;
         task.priority = req.body.priority;
+        task.taskStatus = req.body.taskStatus
+        task.type = req.body.type;
+        task.description = req.body.description;
         task.date = Date.parse(req.body.date);
 
         task.save()
