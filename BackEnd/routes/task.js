@@ -12,6 +12,7 @@ router.route('/add').post((req,res) => {
     const storey_point = req.body.storey_point;
     const assignee = req.body.assignee;
     const priority = req.body.priority; // to be modify for selection
+    const date = Date.parse(req.body.date); //to be modified
 
     const newTask = new Task({
         taskName,
@@ -24,5 +25,35 @@ router.route('/add').post((req,res) => {
         .then(() => res.json("Task added!"))
         .catch(err => res.status(400).json('Error: ' + err));
 });
+
+router.route('/:id').get((req,res) => {
+    Task.findById(req.params.id)
+     .then(task=>res.json(task))
+     .catch(err=>res.status(400).json('Error: '+ err));
+});
+
+router.router('/:id').delete((req,res) =>{
+    Task.findByIdAndDelete(req.params.id)
+     .then(() => res.json('Task deleted.'))
+     .catch(err => res.status(400).json('Error: ' + err));
+});
+
+router.route('/update/:id').post((req,res) =>{
+    Task.findById(req.params.id)
+     .then(task =>{ 
+        task.taskName = req.body.taskName;
+        task.storey_point = req.body.storey_point;
+        task.assignee = req.body.assignee;
+        task.priority = req.body.priority;
+        task.date = Date.parse(req.body.date);
+
+        task.save()
+         .then(() => res.json('Task updated!'))
+         .catch(err => res.status(400).json('Error: ' + err));
+    })
+    .catch(err => res.status(400).json('Error: ' + err));
+});
+
+
 
 module.exports = router;
