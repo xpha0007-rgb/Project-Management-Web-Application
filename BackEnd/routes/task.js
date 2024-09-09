@@ -11,15 +11,15 @@ router.route('/').get((req, res) => {
 // POST to add a new task
 router.route('/add').post((req, res) => {
     const name = req.body.name;
-    const story_point = req.body.story_point;
+    const story_point = req.body.story_point; // Updated from storey_point to story_point
     const assignee = req.body.assignee;
     const priority = req.body.priority; // Expected to be one of the allowed enums
     const taskStatus = req.body.taskStatus;
     const type = req.body.type;
     const description = req.body.description;
     const date = req.body.date ? Date.parse(req.body.date) : Date.now(); // Parses date or sets to current date
-    const sprint = req.body.sprint || 'not added to a sprint'; // Defaults if not provided
-    const tag = req.body.tag || null; // Defaults to None (null)
+    const sprint = req.body.sprint || null; // Defaults to null if not provided
+    const tag = req.body.tag || []; // Defaults to None (null)
 
     const newTask = new Task({
         name,
@@ -36,7 +36,10 @@ router.route('/add').post((req, res) => {
 
     newTask.save()
         .then(() => res.json("Task added!"))
-        .catch(err => res.status(400).json('Error: ' + err));
+        .catch(err => {
+            console.error('Error saving task:', err); // Log the exact error
+            res.status(400).json(`Error: ${err.message}`); // Send detailed error message to frontend
+        });
 });
 
 // GET task by ID
@@ -58,7 +61,7 @@ router.route('/update/:id').post((req, res) => {
     Task.findById(req.params.id)
         .then(task => {
             task.name = req.body.name;
-            task.story_point = req.body.story_point;
+            task.story_point = req.body.story_point; // Updated from storey_point to story_point
             task.assignee = req.body.assignee;
             task.priority = req.body.priority;
             task.taskStatus = req.body.taskStatus;

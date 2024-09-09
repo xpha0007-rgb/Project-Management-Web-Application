@@ -46,13 +46,26 @@
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
     width: 100%;
     padding: 8px;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 16px;
     font-family: 'Libre Franklin', sans-serif;
+}
+
+.form-group select {
+    height: 40px;
+    background-color: #fff;
+    color: #333;
+}
+
+.form-group select[multiple] {
+    height: auto; /* Allows it to grow based on options */
+    min-height: 120px; /* Ensures enough height to show options */
+    overflow: auto; /* Enables scrolling for multiple options */
 }
 
 .form-group textarea {

@@ -6,41 +6,46 @@ function CreateTask() {
   const [taskName, setTaskName] = useState('');
   const [storyPoint, setStoryPoint] = useState('');
   const [assignee, setAssignee] = useState('');
-  const [priority, setPriority] = useState('');
-  const [tags, setTags] = useState('');
-  const [projectStage, setProjectStage] = useState('');
-  const [taskStatus, setTaskStatus] = useState('');
-  const [type, setType] = useState('');
+  const [priority, setPriority] = useState('Low');
+  const [tags, setTags] = useState([]); // Updated to handle multiple selections
+  const [projectStage, setProjectStage] = useState('Planning');
+  const [taskStatus, setTaskStatus] = useState('Pending');
+  const [type, setType] = useState('Task');
   const [description, setDescription] = useState('');
 
   const handleSave = async () => {
-    // Data to be sent to the backend
+    console.log('Save button clicked'); // Log to check if the function is triggered
     const taskData = {
-      name: taskName,          // Ensure these field names match your backend schema
-      story_point: storyPoint,
-      assignee,
-      priority,
-      tags,
-      projectStage,
-      taskStatus,
-      type,
-      description,
+        name: taskName,
+        story_point: storyPoint,
+        assignee,
+        priority,
+        tags: tags.length > 0 ? tags : null, // Send null if no tags are selected
+        projectStage,
+        taskStatus,
+        type,
+        description,
     };
 
     try {
-      // Make a POST request to save the task
-      const response = await axios.post('http://localhost:5000/task/add', taskData, {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+        const response = await axios.post('http://localhost:5000/task/add', taskData, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
 
-      console.log('Task saved successfully:', response.data);
-      // You can also show a success message or redirect the user here
+        console.log('Task saved successfully:', response.data); // Check response from backend
+        alert('Task saved successfully!'); // Provide visual feedback to the user
     } catch (error) {
-      console.error('Error saving task:', error);
-      // Handle errors, display an error message to the user if needed
+        console.error('Error saving task:', error); // Log errors for debugging
+        alert('Failed to save the task. Please check the console for errors.'); // Error feedback
     }
+};
+
+
+  const handleTagsChange = (e) => {
+    const selectedTags = Array.from(e.target.selectedOptions, (option) => option.value);
+    setTags(selectedTags);
   };
 
   const handleCancel = () => {
@@ -72,23 +77,46 @@ function CreateTask() {
           </div>
           <div className="form-group">
             <label>Priority:</label>
-            <input type="text" value={priority} onChange={(e) => setPriority(e.target.value)} />
+            <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
           </div>
           <div className="form-group">
             <label>Tags:</label>
-            <input type="text" value={tags} onChange={(e) => setTags(e.target.value)} />
+            <select multiple value={tags} onChange={handleTagsChange}>
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="api">API</option>
+              <option value="database">Database</option>
+              <option value="ui">UI</option>
+            </select>
           </div>
           <div className="form-group">
             <label>Project Stage:</label>
-            <input type="text" value={projectStage} onChange={(e) => setProjectStage(e.target.value)} />
+            <select value={projectStage} onChange={(e) => setProjectStage(e.target.value)}>
+              <option value="Planning">Planning</option>
+              <option value="Development">Development</option>
+              <option value="Testing">Testing</option>
+              <option value="Integration">Integration</option>
+            </select>
           </div>
           <div className="form-group">
             <label>Task Status:</label>
-            <input type="text" value={taskStatus} onChange={(e) => setTaskStatus(e.target.value)} />
+            <select value={taskStatus} onChange={(e) => setTaskStatus(e.target.value)}>
+              <option value="Pending">Pending</option>
+              <option value="In-progress">In-progress</option>
+              <option value="Completed">Completed</option>
+            </select>
           </div>
           <div className="form-group">
             <label>Type:</label>
-            <input type="text" value={type} onChange={(e) => setType(e.target.value)} />
+            <select value={type} onChange={(e) => setType(e.target.value)}>
+              <option value="Bug">Bug</option>
+              <option value="Task">Task</option>
+            </select>
           </div>
           <div className="form-group full-width">
             <label>Description:</label>
