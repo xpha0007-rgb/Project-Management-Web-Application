@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import './ProductBacklogAdmin.css';
 
 function ProductBacklogAdmin() {
@@ -10,6 +11,7 @@ function ProductBacklogAdmin() {
     day: '',
     time: '',
   });
+
 
   useEffect(() => {
     const updateDateTime = () => {
@@ -31,6 +33,7 @@ function ProductBacklogAdmin() {
 
     return () => clearInterval(interval);
   }, []);
+
 
   return (
     <div className="container">
@@ -54,10 +57,56 @@ function ProductBacklogAdmin() {
           <div className="sort-priority" id="Priority">Sort: Priority</div>
         </div>
         <div className="subheader">(Right click to edit tasks)</div>
+        <div className="task-grid">
+          <div className="task-box">
+            <div className="task-name">Task Name: Test 1</div>
+            <div className="story-point">Story Point: 5</div>
+            <div className="priority-box">
+              <span className="priority urgent">Urgent</span>
+            </div>
+            <div className="tags-box">
+              <span className="tag">Frontend</span>
+              <span className="tag">Backend</span>
+            </div>
+          </div>
+
+          <div className="task-box">
+            <div className="task-name">Task Name: Test 2</div>
+            <div className="story-point">Story Point: 3</div>
+            <div className="priority-box">
+              <span className="priority important">Important</span>
+            </div>
+            <div className="tags-box">
+              <span className="tag">Database</span>
+            </div>
+          </div>
+
+          <div className="task-box">
+            <div className="task-name">Task Name: Test 3</div>
+            <div className="story-point">Story Point: 8</div>
+            <div className="priority-box">
+              <span className="priority medium">Medium</span>
+            </div>
+            <div className="tags-box">
+              <span className="tag">Frontend</span>
+            </div>
+          </div>
+
+          <div className="task-box">
+            <div className="task-name">Task Name: Test 4</div>
+            <div className="story-point">Story Point: 2</div>
+            <div className="priority-box">
+              <span className="priority low">Low</span>
+            </div>
+            <div className="tags-box">
+              <span className="tag">Backend</span>
+            </div>
+          </div>
+        </div>
+
       </div>
-      <div className="divider"></div>
     </div>
-  ); 
+  );
 }
 
 export default ProductBacklogAdmin;

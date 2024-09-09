@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './CreateTask.css';
 
@@ -12,6 +13,8 @@ function CreateTask() {
   const [taskStatus, setTaskStatus] = useState('Pending');
   const [type, setType] = useState('Task');
   const [description, setDescription] = useState('');
+
+  const navigate = useNavigate();
 
   const handleSave = async () => {
     console.log('Save button clicked'); // Log to check if the function is triggered
@@ -36,6 +39,7 @@ function CreateTask() {
 
         console.log('Task saved successfully:', response.data); // Check response from backend
         alert('Task saved successfully!'); // Provide visual feedback to the user
+        navigate('/');
     } catch (error) {
         console.error('Error saving task:', error); // Log errors for debugging
         alert('Failed to save the task. Please check the console for errors.'); // Error feedback
@@ -50,10 +54,7 @@ function CreateTask() {
 
   const handleCancel = () => {
     console.log('Cancel action');
-  };
-
-  const handleDelete = () => {
-    console.log('Delete Task');
+    navigate('/');
   };
 
   return (
@@ -125,7 +126,6 @@ function CreateTask() {
           <div className="button-container">
             <button className="cancel-button" onClick={handleCancel}>Cancel</button>
             <button className="save-button" onClick={handleSave}>Save Changes</button>
-            <button className="delete-button" onClick={handleDelete}>Delete</button>
           </div>
         </div>
       </div>
