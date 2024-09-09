@@ -3,16 +3,23 @@ const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const adminSchema = new Schema({
-    adminEmail:{
-        type:String,
+    username: {
+        type: String,
         required: true,
-        trim: true
+        trim: true // Removes whitespace around the string
     },
+    password: {
+        type: String,
+        required: true
+    },
+    isAdmin: {
+        type: Boolean,
+        default: true // Assuming the default value should indicate it's an admin
+    }
+}, {
+    timestamps: true,
+});
 
-},{
-    timestamps : true,
-})
-
-const Admin = mongoose.model('Admin', adminSchema)
+const Admin = mongoose.model('Admin', adminSchema);
 
 module.exports = Admin;
