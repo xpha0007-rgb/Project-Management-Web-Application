@@ -1,24 +1,28 @@
 const router = require('express').Router();
 let Task = require('../models/task.model');
 
+// GET all tasks
 router.route('/').get((req, res) => {
     Task.find()
-        .then(task => res.json(task))
-        .catch(err => res.status(400).json('Error:' + err));
+        .then(tasks => res.json(tasks))
+        .catch(err => res.status(400).json('Error: ' + err));
 });
 
-router.route('/add').post((req,res) => {
-    const taskName = req.body.taskName;
+// POST to add a new task
+router.route('/add').post((req, res) => {
+    const name = req.body.name;
     const storey_point = req.body.storey_point;
     const assignee = req.body.assignee;
-    const priority = req.body.priority; // to be modify for selection
+    const priority = req.body.priority; // Expected to be one of the allowed enums
     const taskStatus = req.body.taskStatus;
     const type = req.body.type;
-    const description = req.body.description
-    const date = Date.parse(req.body.date); //to be modified
+    const description = req.body.description;
+    const date = req.body.date ? Date.parse(req.body.date) : Date.now(); // Parses date or sets to current date
+    const sprint = req.body.sprint || 'not added to a sprint'; // Defaults if not provided
+    const tag = req.body.tag || null; // Defaults to None (null)
 
     const newTask = new Task({
-        taskName,
+        name,
         storey_point,
         assignee,
         priority,
@@ -26,6 +30,8 @@ router.route('/add').post((req,res) => {
         type,
         description,
         date,
+        sprint,
+        tag
     });
 
     newTask.save()
@@ -33,37 +39,40 @@ router.route('/add').post((req,res) => {
         .catch(err => res.status(400).json('Error: ' + err));
 });
 
-router.route('/:id').get((req,res) => {
+// GET task by ID
+router.route('/:id').get((req, res) => {
     Task.findById(req.params.id)
-     .then(task=>res.json(task))
-     .catch(err=>res.status(400).json('Error: '+ err));
+        .then(task => res.json(task))
+        .catch(err => res.status(400).json('Error: ' + err));
 });
 
-router.route('/:id').delete((req,res) =>{
+// DELETE task by ID
+router.route('/:id').delete((req, res) => {
     Task.findByIdAndDelete(req.params.id)
-     .then(() => res.json('Task deleted.'))
-     .catch(err => res.status(400).json('Error: ' + err));
+        .then(() => res.json('Task deleted.'))
+        .catch(err => res.status(400).json('Error: ' + err));
 });
 
-router.route('/update/:id').post((req,res) =>{
+// POST to update a task by ID
+router.route('/update/:id').post((req, res) => {
     Task.findById(req.params.id)
-     .then(task =>{ 
-        task.taskName = req.body.taskName;
-        task.storey_point = req.body.storey_point;
-        task.assignee = req.body.assignee;
-        task.priority = req.body.priority;
-        task.taskStatus = req.body.taskStatus
-        task.type = req.body.type;
-        task.description = req.body.description;
-        task.date = Date.parse(req.body.date);
+        .then(task => {
+            task.name = req.body.name;
+            task.storey_point = req.body.storey_point;
+            task.assignee = req.body.assignee;
+            task.priority = req.body.priority;
+            task.taskStatus = req.body.taskStatus;
+            task.type = req.body.type;
+            task.description = req.body.description;
+            task.date = req.body.date ? Date.parse(req.body.date) : task.date;
+            task.sprint = req.body.sprint || task.sprint;
+            task.tag = req.body.tag || task.tag;
 
-        task.save()
-         .then(() => res.json('Task updated!'))
-         .catch(err => res.status(400).json('Error: ' + err));
-    })
-    .catch(err => res.status(400).json('Error: ' + err));
+            task.save()
+                .then(() => res.json('Task updated!'))
+                .catch(err => res.status(400).json('Error: ' + err));
+        })
+        .catch(err => res.status(400).json('Error: ' + err));
 });
-
-
 
 module.exports = router;
