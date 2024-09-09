@@ -16,6 +16,6 @@ const taskSchema = new Schema({
     timestamps : true,
 })
 
-const Admin = mongoose.model('Admin', adminSchema)
+const Task = mongoose.model('Task', taskSchema)
 
-module.exports = Admin;
+module.exports = Task;

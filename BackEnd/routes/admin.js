@@ -1,5 +1,5 @@
 const router = require('express').Router();
-let Admin = reuquire('../models/admin.model');
+let Admin = require('../models/admin.model');
 
 router.route('/').get((req, res) => {
     Admin.find()
