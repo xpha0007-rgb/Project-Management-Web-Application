@@ -3,7 +3,7 @@ npx create-react-app
 node -v
 npm install express cors mongoose dotenv
 npm init -y 
-npm install-g nodemon
+npm install -g nodemon
 
 
 # Getting Started with Create React App
