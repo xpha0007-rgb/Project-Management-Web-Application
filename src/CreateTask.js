@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 import './CreateTask.css';
 
 function CreateTask() {
@@ -12,10 +13,11 @@ function CreateTask() {
   const [type, setType] = useState('');
   const [description, setDescription] = useState('');
 
-  const handleSave = () => {
-    console.log('Save Task:', {
-      taskName,
-      storyPoint,
+  const handleSave = async () => {
+    // Data to be sent to the backend
+    const taskData = {
+      name: taskName,          // Ensure these field names match your backend schema
+      story_point: storyPoint,
       assignee,
       priority,
       tags,
@@ -23,7 +25,22 @@ function CreateTask() {
       taskStatus,
       type,
       description,
-    });
+    };
+
+    try {
+      // Make a POST request to save the task
+      const response = await axios.post('http://localhost:5000/task/add', taskData, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      console.log('Task saved successfully:', response.data);
+      // You can also show a success message or redirect the user here
+    } catch (error) {
+      console.error('Error saving task:', error);
+      // Handle errors, display an error message to the user if needed
+    }
   };
 
   const handleCancel = () => {

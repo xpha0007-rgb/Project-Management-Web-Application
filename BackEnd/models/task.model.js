@@ -4,7 +4,7 @@ const Schema = mongoose.Schema;
 
 const taskSchema = new Schema({
     name: { type: String, required: true },
-    storey_point: { type: Number, required: true},
+    story_point: { type: Number, required: true},
     assignee: { type: String, required: true },
     priority: { 
         type: String, 

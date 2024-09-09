@@ -11,7 +11,7 @@ router.route('/').get((req, res) => {
 // POST to add a new task
 router.route('/add').post((req, res) => {
     const name = req.body.name;
-    const storey_point = req.body.storey_point;
+    const story_point = req.body.story_point;
     const assignee = req.body.assignee;
     const priority = req.body.priority; // Expected to be one of the allowed enums
     const taskStatus = req.body.taskStatus;
@@ -23,7 +23,7 @@ router.route('/add').post((req, res) => {
 
     const newTask = new Task({
         name,
-        storey_point,
+        story_point,
         assignee,
         priority,
         taskStatus,
@@ -58,7 +58,7 @@ router.route('/update/:id').post((req, res) => {
     Task.findById(req.params.id)
         .then(task => {
             task.name = req.body.name;
-            task.storey_point = req.body.storey_point;
+            task.story_point = req.body.story_point;
             task.assignee = req.body.assignee;
             task.priority = req.body.priority;
             task.taskStatus = req.body.taskStatus;
