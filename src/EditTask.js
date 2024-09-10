@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import Select from 'react-select';
 import axios from 'axios';
 import './EditTask.css';
 
@@ -21,22 +22,27 @@ function EditTask() {
   useEffect(() => {
     const fetchTaskData = async () => {
       try {
-        console.log(id)
-        const response = await axios.get(`http://localhost:5000/task/`+id);
+        console.log(id);
+        const response = await axios.get(`http://localhost:5000/task/${id}`);
+        
+        if (!response.data) {
+          throw new Error('Task data is null or undefined');
+        }
+        
         const task = response.data;
 
-        setTaskName(task.name);
-        setStoryPoint(task.story_point);
-        setAssignee(task.assignee);
-        setPriority(task.priority);
-        setTags(task.tags || []);
-        setProjectStage(task.projectStage);
-        setTaskStatus(task.taskStatus);
-        setType(task.type);
-        setDescription(task.description);
+        setTaskName(task.name || ''); // Provide fallback to avoid errors
+        setStoryPoint(task.story_point || '');
+        setAssignee(task.assignee || '');
+        setPriority(task.priority || 'Low');
+        setTags(task.tags ? task.tags.map(tag => ({ value: tag, label: tag })) : []);
+        setProjectStage(task.projectStage || 'Planning');
+        setTaskStatus(task.taskStatus || 'Pending');
+        setType(task.type || 'Task');
+        setDescription(task.description || '');
       } catch (error) {
         console.error('Error fetching task data:', error);
-        alert('Failed to fetch task data.');
+        alert('Failed to fetch task data. Please check if the task exists.');
       }
     };
 
@@ -44,13 +50,13 @@ function EditTask() {
   }, [id]);
 
   const handleSave = async () => {
-    console.log('Save button clicked'); // Log to check if the function is triggered
+    console.log('Save button clicked');
     const taskData = {
       name: taskName,
       story_point: storyPoint,
       assignee,
       priority,
-      tags: tags.length > 0 ? tags : null, // Send null if no tags are selected
+      tags: tags.map(tag => tag.value), // Map selected options to their values
       projectStage,
       taskStatus,
       type,
@@ -64,24 +70,36 @@ function EditTask() {
         },
       });
 
-      console.log('Task updated successfully:', response.data); // Check response from backend
-      alert('Task updated successfully!'); // Provide visual feedback to the user
+      console.log('Task updated successfully:', response.data);
+      alert('Task updated successfully!');
       navigate('/');
     } catch (error) {
-      console.error('Error updating task:', error); // Log errors for debugging
-      alert('Failed to update the task. Please check the console for errors.'); // Error feedback
+      console.error('Error updating task:', error);
+      alert('Failed to update the task. Please check the console for errors.');
     }
   };
 
-  const handleTagsChange = (e) => {
-    const selectedTags = Array.from(e.target.selectedOptions, (option) => option.value);
-    setTags(selectedTags);
+  const handleTagsChange = (selectedOptions) => {
+    setTags(selectedOptions);
   };
 
   const handleCancel = () => {
-    console.log('Cancel action');
     navigate('/');
   };
+
+  const handleDelete = () => {
+    console.log('Deleted the task');
+    navigate('/');
+  };
+
+  // Options for the tags select input
+  const tagOptions = [
+    { value: 'frontend', label: 'Frontend' },
+    { value: 'backend', label: 'Backend' },
+    { value: 'api', label: 'API' },
+    { value: 'database', label: 'Database' },
+    { value: 'ui', label: 'UI' },
+  ];
 
 
   const handleDelete = () => {
@@ -130,13 +148,13 @@ function EditTask() {
           </div>
           <div className="form-group">
             <label>Tags:</label>
-            <select multiple value={tags} onChange={handleTagsChange}>
-              <option value="frontend">Frontend</option>
-              <option value="backend">Backend</option>
-              <option value="api">API</option>
-              <option value="database">Database</option>
-              <option value="ui">UI</option>
-            </select>
+            <Select
+              isMulti
+              options={tagOptions}
+              value={tags}
+              onChange={handleTagsChange}
+              classNamePrefix="select"
+            />
           </div>
           <div className="form-group">
             <label>Project Stage:</label>

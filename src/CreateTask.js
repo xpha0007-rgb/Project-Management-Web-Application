@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Select from 'react-select';
 import axios from 'axios';
 import './CreateTask.css';
 
@@ -17,45 +18,50 @@ function CreateTask() {
   const navigate = useNavigate();
 
   const handleSave = async () => {
-    console.log('Save button clicked'); // Log to check if the function is triggered
     const taskData = {
-        name: taskName,
-        story_point: storyPoint,
-        assignee,
-        priority,
-        tags: tags.length > 0 ? tags : null, // Send null if no tags are selected
-        projectStage,
-        taskStatus,
-        type,
-        description,
+      name: taskName,
+      story_point: storyPoint,
+      assignee,
+      priority,
+      tags: tags.map(tag => tag.value), // Map selected options to their values
+      projectStage,
+      taskStatus,
+      type,
+      description,
     };
 
     try {
-        const response = await axios.post('http://localhost:5000/task/add', taskData, {
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        });
+      const response = await axios.post('http://localhost:5000/task/add', taskData, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
 
-        console.log('Task saved successfully:', response.data); // Check response from backend
-        alert('Task saved successfully!'); // Provide visual feedback to the user
-        navigate('/');
+      console.log('Task saved successfully:', response.data);
+      alert('Task saved successfully!');
+      navigate('/');
     } catch (error) {
-        console.error('Error saving task:', error); // Log errors for debugging
-        alert('Failed to save the task. Please check the console for errors.'); // Error feedback
+      console.error('Error saving task:', error);
+      alert('Failed to save the task. Please check the console for errors.');
     }
-};
+  };
 
-
-  const handleTagsChange = (e) => {
-    const selectedTags = Array.from(e.target.selectedOptions, (option) => option.value);
-    setTags(selectedTags);
+  const handleTagsChange = (selectedOptions) => {
+    setTags(selectedOptions);
   };
 
   const handleCancel = () => {
-    console.log('Cancel action');
     navigate('/');
   };
+
+  // Options for the tags select input
+  const tagOptions = [
+    { value: 'frontend', label: 'Frontend' },
+    { value: 'backend', label: 'Backend' },
+    { value: 'api', label: 'API' },
+    { value: 'database', label: 'Database' },
+    { value: 'ui', label: 'UI' },
+  ];
 
   return (
     <div>
@@ -87,13 +93,13 @@ function CreateTask() {
           </div>
           <div className="form-group">
             <label>Tags:</label>
-            <select multiple value={tags} onChange={handleTagsChange}>
-              <option value="frontend">Frontend</option>
-              <option value="backend">Backend</option>
-              <option value="api">API</option>
-              <option value="database">Database</option>
-              <option value="ui">UI</option>
-            </select>
+            <Select
+              isMulti
+              options={tagOptions}
+              value={tags}
+              onChange={handleTagsChange}
+              classNamePrefix="select"
+            />
           </div>
           <div className="form-group">
             <label>Project Stage:</label>
