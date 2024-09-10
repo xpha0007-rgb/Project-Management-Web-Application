@@ -83,6 +83,11 @@ function EditTask() {
     navigate('/');
   };
 
+  const handleDelete = () => {
+    console.log('Deleted the task')
+    navigate('/')
+  }
+
   return (
     <div>
       <div className="header">
@@ -152,7 +157,7 @@ function EditTask() {
           <div className="button-container">
             <button className="cancel-button" onClick={handleCancel}>Cancel</button>
             <button className="save-button" onClick={handleSave}>Save Changes</button>
-            <button className="delete-button" onClick={handleSave}>Delete</button>
+            <button className="delete-button" onClick={handleDelete}>Delete</button>
           </div>
         </div>
       </div>
