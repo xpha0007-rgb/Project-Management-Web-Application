@@ -31,12 +31,12 @@ const taskSchema = new Schema({
     },
     sprint: { 
         type: String, 
-        default: null // Default value is now null
+        default: null
     },
     tags: {
-        type: [String], // Changed to an array of strings to store multiple tags
-        enum: ['frontend', 'backend', 'api', 'database', 'ui'],
-        default: [] // Default to an empty array
+        type: [String], 
+        enum: ['Frontend', 'Backend', 'API', 'Database', 'UI'],
+        default: []
     },
     projectStage: {
         type: String,
