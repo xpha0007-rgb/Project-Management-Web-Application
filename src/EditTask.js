@@ -87,11 +87,6 @@ function EditTask() {
     navigate('/');
   };
 
-  const handleDelete = () => {
-    console.log('Deleted the task');
-    navigate('/');
-  };
-
   // Options for the tags select input
   const tagOptions = [
     { value: 'frontend', label: 'Frontend' },
@@ -101,7 +96,7 @@ function EditTask() {
     { value: 'ui', label: 'UI' },
   ];
 
-
+  //to delete a task
   const handleDelete = () => {
     console.log('Deleted Button Clicked');
 
