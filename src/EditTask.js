@@ -83,6 +83,23 @@ function EditTask() {
     navigate('/');
   };
 
+
+  const handleDelete = () => {
+    console.log('Deleted Button Clicked');
+
+    try{
+      const response = axios.delete(`http://localhost:5000/task/${id}`);
+      console.log('Deleted Successfully');
+      alert('Task deleted successfully');
+      navigate('/')
+    }
+    catch(error){
+      console.error('Error deleting task:', error);
+      alert('Failed to delete the task. Please check the console for errors.')
+    }
+
+  }
+
   return (
     <div>
       <div className="header">
@@ -152,7 +169,7 @@ function EditTask() {
           <div className="button-container">
             <button className="cancel-button" onClick={handleCancel}>Cancel</button>
             <button className="save-button" onClick={handleSave}>Save Changes</button>
-            <button className="delete-button" onClick={handleSave}>Delete</button>
+            <button className="delete-button" onClick={handleDelete}>Delete</button>
           </div>
         </div>
       </div>
