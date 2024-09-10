@@ -152,6 +152,7 @@ function EditTask() {
           <div className="button-container">
             <button className="cancel-button" onClick={handleCancel}>Cancel</button>
             <button className="save-button" onClick={handleSave}>Save Changes</button>
+            <button className="delete-button" onClick={handleSave}>Delete</button>
           </div>
         </div>
       </div>
