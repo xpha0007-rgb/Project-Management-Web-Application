@@ -50,7 +50,7 @@ function EditTask() {
   }, [id]);
 
   const handleSave = async () => {
-    console.log('Save button clicked');
+    console.log('Save button clicked'); // Log to check if the function is triggered
     const taskData = {
       name: taskName,
       story_point: storyPoint,
@@ -61,21 +61,21 @@ function EditTask() {
       taskStatus,
       type,
       description,
-    };
+  };
 
-    try {
+  try {
       const response = await axios.put(`http://localhost:5000/task/update/${id}`, taskData, {
-        headers: {
-          'Content-Type': 'application/json',
-        },
+          headers: {
+              'Content-Type': 'application/json',
+          },
       });
 
       console.log('Task updated successfully:', response.data);
       alert('Task updated successfully!');
       navigate('/');
     } catch (error) {
-      console.error('Error updating task:', error);
-      alert('Failed to update the task. Please check the console for errors.');
+      console.error('Error updating task:', error); // Log errors for debugging
+      alert('Failed to update the task. Please check the console for errors.'); // Error feedback
     }
   };
 
