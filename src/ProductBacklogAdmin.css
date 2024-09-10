@@ -118,6 +118,8 @@ body {
   border: none;
   border-radius: 8px;
   transition: background-color 0.3s ease;
+  margin-left: 20px;
+  margin-right: 30px;
 }
 
 .header .create-task:hover {
@@ -281,4 +283,10 @@ body {
 
 .dropdown-item:last-child {
   border-bottom: none;
+}
+
+.sorting-filter-container {
+  display: flex;
+  flex-direction: column; /* Stacks sorting above filter */
+  gap: 10px; /* Adds space between the sorting and filter dropdowns */
 }

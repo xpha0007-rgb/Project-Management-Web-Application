@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
 import axios from 'axios';
 import TimeDisplay from './timeDisplay';
@@ -41,19 +41,14 @@ const ProductBacklogAdmin = () => {
   const [tasks, setTasks] = useState([]);
   const [filteredTasks, setFilteredTasks] = useState([]);
   const [selectedFilters, setSelectedFilters] = useState([]);
-  const [dateTime, setDateTime] = useState({
-    date: '',
-    day: '',
-    time: '',
-  });
   const [sortOption, setSortOption] = useState('priority,ascending');
   const [order, setOrder] = useState('ascending');
   const navigate = useNavigate();
 
-  // Fetch tasks and update date/time
   useEffect(() => {
-    axios.get('http://localhost:5000/task/')
-      .then(response => {
+    axios
+      .get('http://localhost:5000/task/')
+      .then((response) => {
         let sortedTasks = response.data;
         if (sortOption.startsWith('priority')) {
           sortedTasks = sortTasksByPriority(sortedTasks, order === 'ascending');
@@ -66,13 +61,10 @@ const ProductBacklogAdmin = () => {
       .catch((error) => {
         console.log(error);
       });
-
-    
   }, [order, sortOption]);
 
-  // Sorting functions
   const sortTasksByPriority = (tasks, ascending) => {
-    const priorityOrder = { "Urgent": 1, "High": 2, "Medium": 3, "Low": 4 };
+    const priorityOrder = { Urgent: 1, High: 2, Medium: 3, Low: 4 };
     return tasks.sort((a, b) => {
       const priorityA = priorityOrder[a.priority] || 5;
       const priorityB = priorityOrder[b.priority] || 5;
@@ -88,19 +80,24 @@ const ProductBacklogAdmin = () => {
     });
   };
 
-  // Filter tasks based on selected filters
   useEffect(() => {
     let updatedTasks = tasks;
-    const priorityFilters = selectedFilters.filter(filter => filter.type === 'priority').map(filter => filter.value);
-    const tagFilters = selectedFilters.filter(filter => filter.type === 'tag').map(filter => filter.value);
+    const priorityFilters = selectedFilters
+      .filter((filter) => filter.type === 'priority')
+      .map((filter) => filter.value);
+    const tagFilters = selectedFilters
+      .filter((filter) => filter.type === 'tag')
+      .map((filter) => filter.value);
 
     if (priorityFilters.length > 0) {
-      updatedTasks = updatedTasks.filter(task => priorityFilters.includes(task.priority));
+      updatedTasks = updatedTasks.filter((task) =>
+        priorityFilters.includes(task.priority)
+      );
     }
 
     if (tagFilters.length > 0) {
-      updatedTasks = updatedTasks.filter(task =>
-        task.tag && task.tag.split(',').some(tag => tagFilters.includes(tag.trim()))
+      updatedTasks = updatedTasks.filter((task) =>
+        task.tag && task.tag.split(',').some((tag) => tagFilters.includes(tag.trim()))
       );
     }
 
@@ -129,10 +126,9 @@ const ProductBacklogAdmin = () => {
     { label: 'Sort by Priority (Ascending)', value: 'priority,ascending' },
     { label: 'Sort by Priority (Descending)', value: 'priority,descending' },
     { label: 'Sort by Date (Oldest)', value: 'date,oldest' },
-    { label: 'Sort by Date (Latest)', value: 'date,latest' }
+    { label: 'Sort by Date (Latest)', value: 'date,latest' },
   ];
 
-  // Custom styles for react-select to adjust font size and color
   const customStyles = {
     control: (provided) => ({
       ...provided,
@@ -158,63 +154,84 @@ const ProductBacklogAdmin = () => {
   return (
     <div className="container">
       <div className="sidebar"></div>
-      
-      {/* Date and Time */}
-      <TimeDisplay /> {/* Use the separated TimeDisplay component */}
+
+      <TimeDisplay />
 
       <div className="menu">
         <div className="menu-title">Menu:</div>
-        <button className="menu-item" id="Product-Backlog">Product Backlog</button>
-        <button className="menu-item" id="Sprint-Board">Sprint Board</button>
-        <button className="menu-item" id="Team-Board">Team Board</button>
-        <button className="menu-item" id="History-Log">History Log</button>
+        <button className="menu-item" id="Product-Backlog">
+          Product Backlog
+        </button>
+        <button className="menu-item" id="Sprint-Board">
+          Sprint Board
+        </button>
+        <button className="menu-item" id="Team-Board">
+          Team Board
+        </button>
+        <button className="menu-item" id="History-Log">
+          History Log
+        </button>
       </div>
       <div className="main-content">
         <div className="header">
           <h2>Product Backlog:</h2>
-          <button className="create-task" id="Create-task" onClick={() => navigate('/create-task')}>
+          <button
+            className="create-task"
+            id="Create-task"
+            onClick={() => navigate('/create-task')}
+          >
             Create Task
           </button>
-          <CustomDropdown options={sortOptions} onSelect={handleSortChange} />
-          <div className="filters" style={{ zIndex: 100 }}>
-            <Select
-              options={filterOptions}
-              onChange={setSelectedFilters}
-              value={selectedFilters}
-              isMulti
-              placeholder="Filter by Priority or Tags"
-              classNamePrefix="select"
-              isClearable
-              styles={customStyles}
-              menuPlacement="auto"
-              menuPosition="fixed"
-              closeMenuOnSelect={false}
-              blurInputOnSelect={false}
-            />
+
+          {/* Sorting and Filter Components Stacked */}
+          <div className="sorting-filter-container">
+            <CustomDropdown options={sortOptions} onSelect={handleSortChange} />
+            <div className="filters" style={{ zIndex: 100 }}>
+              <Select
+                options={filterOptions}
+                onChange={setSelectedFilters}
+                value={selectedFilters}
+                isMulti
+                placeholder="Filter by Priority or Tags"
+                classNamePrefix="select"
+                isClearable
+                styles={customStyles}
+                menuPlacement="auto"
+                menuPosition="fixed"
+                closeMenuOnSelect={false}
+                blurInputOnSelect={false}
+              />
+            </div>
           </div>
         </div>
         <div className="task-grid">
           {filteredTasks.map((task, index) => (
-            <button key={index} className="task-box" onClick={() => navigate(`/edit-task/${task._id}`)}>
+            <button
+              key={index}
+              className="task-box"
+              onClick={() => navigate(`/edit-task/${task._id}`)}
+            >
               <div className="task-name">Task Name: {task.name}</div>
               <div className="story-point">Story Point: {task.story_point}</div>
-                <div className="priority-tag">
-                  {console.log('Priority:', task.priority)}
-                  <div className={`priority-tag-item ${task.priority.toLowerCase()}`}>
-                    {task.priority}
-                  </div>
+              <div className="priority-tag">
+                <div className={`priority-tag-item ${task.priority.toLowerCase()}`}>
+                  {task.priority}
                 </div>
+              </div>
               <div className="tags-box">
-                {/* Check for task.tags instead of task.tag */}
                 {task.tags && task.tags.length > 0 ? (
                   task.tags.map((tag, tagIndex) => (
-                    <span key={tagIndex} className="tag">{tag}</span>
+                    <span key={tagIndex} className="tag">
+                      {tag}
+                    </span>
                   ))
                 ) : (
                   <span>No Tags</span>
                 )}
               </div>
-              <div className="date">Date: {new Date(task.date).toLocaleDateString()}</div>
+              <div className="date">
+                Date: {new Date(task.date).toLocaleDateString()}
+              </div>
             </button>
           ))}
         </div>
