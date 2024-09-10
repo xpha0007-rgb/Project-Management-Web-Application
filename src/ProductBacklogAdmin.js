@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import Select from 'react-select'; // Import react-select for the multi-select dropdown
 import axios from 'axios';
 import './ProductBacklogAdmin.css';
 
@@ -18,25 +19,26 @@ const Task = (props) => (
 
 const ProductBacklogAdmin = () => {
   const [tasks, setTasks] = useState([]);
+  const [filteredTasks, setFilteredTasks] = useState([]);
+  const [selectedFilters, setSelectedFilters] = useState([]);
   const [dateTime, setDateTime] = useState({
     date: '',
     day: '',
     time: '',
   });
-  const navigate = useNavigate(); // Get the navigate function from react-router
+  const navigate = useNavigate();
 
+  // Fetch tasks from the server
   useEffect(() => {
-    // Fetch tasks from the server
     axios.get('http://localhost:5000/task/')
       .then(response => {
-        console.log(response.data)
         setTasks(response.data);
+        setFilteredTasks(response.data); // Initially display all tasks
       })
       .catch((error) => {
         console.log(error);
       });
 
-    // Update date and time every second
     const updateDateTime = () => {
       const now = new Date();
       const options = { weekday: 'long' };
@@ -57,6 +59,24 @@ const ProductBacklogAdmin = () => {
     return () => clearInterval(interval);
   }, []);
 
+  // Prevent page scroll when the dropdown is open
+  useEffect(() => {
+    const handleScroll = (e) => {
+      // Prevents scrolling when dropdown is focused
+      if (document.activeElement.classList.contains('select__control')) {
+        e.preventDefault();
+      }
+    };
+
+    // Add event listener for scroll
+    window.addEventListener('scroll', handleScroll);
+
+    // Cleanup function to remove the scroll event listener
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   // Delete task from the server
   const deleteTask = (id) => {
     axios.delete('http://localhost:5000/task/' + id)
@@ -64,12 +84,63 @@ const ProductBacklogAdmin = () => {
       .catch(err => console.log(err));
 
     setTasks(tasks.filter(task => task._id !== id));
+    setFilteredTasks(filteredTasks.filter(task => task._id !== id));
   };
 
-  const taskList = () => {
-    return tasks.map((currentTask) => {
-      return <Task task={currentTask} deleteTask={deleteTask} key={currentTask._id} />;
-    });
+  // Filter tasks based on selected filters
+  useEffect(() => {
+    let updatedTasks = tasks;
+
+    const priorityFilters = selectedFilters.filter(filter => filter.type === 'priority').map(filter => filter.value);
+    const tagFilters = selectedFilters.filter(filter => filter.type === 'tag').map(filter => filter.value);
+
+    if (priorityFilters.length > 0) {
+      updatedTasks = updatedTasks.filter(task => priorityFilters.includes(task.priority));
+    }
+
+    if (tagFilters.length > 0) {
+      updatedTasks = updatedTasks.filter(task =>
+        task.tag && task.tag.split(',').some(tag => tagFilters.includes(tag.trim()))
+      );
+    }
+
+    setFilteredTasks(updatedTasks);
+  }, [selectedFilters, tasks]);
+
+  // Combined filter options for both priorities and tags
+  const filterOptions = [
+    { value: 'Low', label: 'Low Priority', type: 'priority' },
+    { value: 'Medium', label: 'Medium Priority', type: 'priority' },
+    { value: 'High', label: 'High Priority', type: 'priority' },
+    { value: 'Urgent', label: 'Urgent Priority', type: 'priority' },
+    { value: 'frontend', label: 'Frontend Tag', type: 'tag' },
+    { value: 'backend', label: 'Backend Tag', type: 'tag' },
+    { value: 'api', label: 'API Tag', type: 'tag' },
+    { value: 'database', label: 'Database Tag', type: 'tag' },
+    { value: 'ui', label: 'UI Tag', type: 'tag' },
+  ];
+
+  // Custom styles for react-select to adjust font size and color
+  const customStyles = {
+    control: (provided) => ({
+      ...provided,
+      minWidth: '200px',
+      zIndex: 100, // Ensures dropdown is above other content
+    }),
+    menu: (provided) => ({
+      ...provided,
+      zIndex: 200, // Ensures dropdown menu is above other content
+    }),
+    option: (provided) => ({
+      ...provided,
+      fontSize: '12px',
+      color: 'black',
+    }),
+    multiValueLabel: (provided) => ({
+      ...provided,
+      fontSize: '12px',
+      color: 'black',
+    }),
   };
 
   const TaskGrid = ({ tasks }) => {
@@ -101,24 +172,47 @@ const ProductBacklogAdmin = () => {
             <button className="create-task" id="Create-task" onClick={() => navigate('/create-task')}>
               Create Task
             </button>
-            <div className="sort-priority" id="Priority">Sort: Priority</div>
+
+            {/* React-Select Combined Multi-Select Filter */}
+            <div className="filters" style={{ zIndex: 100 }}>
+              <Select
+                options={filterOptions}
+                onChange={setSelectedFilters}
+                value={selectedFilters}
+                isMulti
+                placeholder="Filter by Priority or Tags"
+                classNamePrefix="select"
+                isClearable
+                styles={customStyles}
+                menuPlacement="auto"
+                menuPosition="fixed"
+                closeMenuOnSelect={false}
+                onMenuOpen={(e) => {
+                  if (e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                  }
+                }}
+                onFocus={(e) => e.stopPropagation()}
+              />
+            </div>
           </div>
 
           {/* Subheader and Task Grid */}
           <div className="subheader">(Right click to edit tasks)</div>
           <div className="task-grid">
-            {tasks.map((task, index) => (
+            {filteredTasks.map((task, index) => (
               <button key={index} className="task-box" style={{ border: '1px solid black' }} onClick={() => navigate(`/edit-task/${task._id}`)}>
-              <div className="task-name">Task Name: {task.name}</div>
-              <div className="story-point">Story Point: {task.story_point}</div>
+                <div className="task-name">Task Name: {task.name}</div>
+                <div className="story-point">Story Point: {task.story_point}</div>
                 <div className={`priority-box priority-${task.priority.toLowerCase()}`}>
                   <span>{task.priority}</span>
                 </div>
                 <div className="tags-box">
-                {task.tag ? task.tag.split(',').map((tag, tagIndex) => (
-                  <span key={tagIndex} className="tag">{tag.trim()}</span>
-                )) : <span>No Tags</span>}
-              </div>
+                  {task.tag ? task.tag.split(',').map((tag, tagIndex) => (
+                    <span key={tagIndex} className="tag">{tag.trim()}</span>
+                  )) : <span>No Tags</span>}
+                </div>
               </button>
             ))}
           </div>
@@ -129,10 +223,9 @@ const ProductBacklogAdmin = () => {
 
   return (
     <div>
-      <TaskGrid tasks={tasks} />
+      <TaskGrid tasks={filteredTasks} />
     </div>
   );
-}
+};
 
 export default ProductBacklogAdmin;
-

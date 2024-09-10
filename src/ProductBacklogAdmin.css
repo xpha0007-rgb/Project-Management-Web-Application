@@ -101,13 +101,6 @@ body {
   margin-left: 90px;
 }
 
-.header .sort-priority {
-  font-size: 20px;
-  font-family: 'Libre Franklin', sans-serif;
-  font-weight: 400;
-  margin-left: 220px;
-}
-
 .subheader {
   font-size: 20px;
   font-family: 'Inria Sans', sans-serif;
@@ -213,6 +206,7 @@ body {
 .task-box:hover {
   transform: translateY(-5px);
 }
+
 .task-menu {
   position: absolute;
   bottom: 10px;
@@ -269,4 +263,13 @@ body {
 
 .delete-task:hover {
   background-color: #ff1a1a;
+}
+
+/* Custom styles for react-select dropdown */
+.select__control {
+  z-index: 200 !important; /* Ensures dropdown control is above other content */
+}
+
+.select__menu {
+  z-index: 300 !important; /* Ensures dropdown menu is above all other content */
 }
