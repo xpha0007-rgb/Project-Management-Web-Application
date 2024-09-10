@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import Select from 'react-select'; // Import react-select for the multi-select dropdown
+import Select from 'react-select';
 import axios from 'axios';
+import TimeDisplay from './timeDisplay';
 import './ProductBacklogAdmin.css';
 
 const Task = (props) => (
@@ -21,11 +22,6 @@ const ProductBacklogAdmin = () => {
   const [tasks, setTasks] = useState([]);
   const [filteredTasks, setFilteredTasks] = useState([]);
   const [selectedFilters, setSelectedFilters] = useState([]);
-  const [dateTime, setDateTime] = useState({
-    date: '',
-    day: '',
-    time: '',
-  });
   const navigate = useNavigate();
 
   // Fetch tasks from the server
@@ -33,45 +29,22 @@ const ProductBacklogAdmin = () => {
     axios.get('http://localhost:5000/task/')
       .then(response => {
         setTasks(response.data);
-        setFilteredTasks(response.data); // Initially display all tasks
+        setFilteredTasks(response.data);
       })
       .catch((error) => {
         console.log(error);
       });
-
-    const updateDateTime = () => {
-      const now = new Date();
-      const options = { weekday: 'long' };
-      const date = now.toLocaleDateString('en-GB');
-      const day = new Intl.DateTimeFormat('en-US', options).format(now);
-      const time = now.toLocaleTimeString();
-
-      setDateTime({
-        date,
-        day,
-        time,
-      });
-    };
-
-    updateDateTime();
-    const interval = setInterval(updateDateTime, 1000);
-
-    return () => clearInterval(interval);
   }, []);
 
   // Prevent page scroll when the dropdown is open
   useEffect(() => {
     const handleScroll = (e) => {
-      // Prevents scrolling when dropdown is focused
       if (document.activeElement.classList.contains('select__control')) {
         e.preventDefault();
       }
     };
 
-    // Add event listener for scroll
     window.addEventListener('scroll', handleScroll);
-
-    // Cleanup function to remove the scroll event listener
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
@@ -90,7 +63,6 @@ const ProductBacklogAdmin = () => {
   // Filter tasks based on selected filters
   useEffect(() => {
     let updatedTasks = tasks;
-
     const priorityFilters = selectedFilters.filter(filter => filter.type === 'priority').map(filter => filter.value);
     const tagFilters = selectedFilters.filter(filter => filter.type === 'tag').map(filter => filter.value);
 
@@ -125,11 +97,11 @@ const ProductBacklogAdmin = () => {
     control: (provided) => ({
       ...provided,
       minWidth: '200px',
-      zIndex: 100, // Ensures dropdown is above other content
+      zIndex: 100,
     }),
     menu: (provided) => ({
       ...provided,
-      zIndex: 200, // Ensures dropdown menu is above other content
+      zIndex: 200,
     }),
     option: (provided) => ({
       ...provided,
@@ -150,11 +122,7 @@ const ProductBacklogAdmin = () => {
         <div className="sidebar"></div>
 
         {/* Date and Time */}
-        <div className="datetime">
-          <div id="current-date">Date: {dateTime.date}</div>
-          <div id="current-day">Day: {dateTime.day}</div>
-          <div id="current-time">Time: {dateTime.time}</div>
-        </div>
+        <TimeDisplay /> {/* Use the separated TimeDisplay component */}
 
         {/* Menu */}
         <div className="menu">
@@ -187,13 +155,7 @@ const ProductBacklogAdmin = () => {
                 menuPlacement="auto"
                 menuPosition="fixed"
                 closeMenuOnSelect={false}
-                onMenuOpen={(e) => {
-                  if (e) {
-                    e.stopPropagation();
-                    e.preventDefault();
-                  }
-                }}
-                onFocus={(e) => e.stopPropagation()}
+                blurInputOnSelect={false}
               />
             </div>
           </div>
