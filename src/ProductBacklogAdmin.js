@@ -123,8 +123,8 @@ const ProductBacklogAdmin = () => {
   ];
 
   const sortOptions = [
-    { label: 'Sort by Priority (Ascending)', value: 'priority,ascending' },
-    { label: 'Sort by Priority (Descending)', value: 'priority,descending' },
+    { label: 'Sort by Priority (High to Low)', value: 'priority,ascending' },
+    { label: 'Sort by Priority (Low to High)', value: 'priority,descending' },
     { label: 'Sort by Date (Oldest)', value: 'date,oldest' },
     { label: 'Sort by Date (Latest)', value: 'date,latest' },
   ];
