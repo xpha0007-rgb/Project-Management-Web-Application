@@ -108,7 +108,7 @@ const ProductBacklogAdmin = () => {
           <div className="subheader">(Right click to edit tasks)</div>
           <div className="task-grid">
             {tasks.map((task, index) => (
-              <div key={index} className="task-box" style={{ border: '1px solid red' }}>
+              <button key={index} className="task-box" style={{ border: '1px solid black' }} onClick={() => navigate(`/edit-task/${task._id}`)}>
               <div className="task-name">Task Name: {task.name}</div>
               <div className="story-point">Story Point: {task.story_point}</div>
                 <div className={`priority-box priority-${task.priority.toLowerCase()}`}>
@@ -119,7 +119,7 @@ const ProductBacklogAdmin = () => {
                   <span key={tagIndex} className="tag">{tag.trim()}</span>
                 )) : <span>No Tags</span>}
               </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
