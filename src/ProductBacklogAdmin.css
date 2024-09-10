@@ -173,30 +173,32 @@ body {
   margin-bottom: 5px;
 }
 
-.priority {
+.priority-tag-item {
   display: inline-block;
-  padding: 5px 10px;
-  border-radius: 5px;
+  background-color: #B3E5FC; /* Default color, will be overwritten by JavaScript */
   color: white;
-  font-weight: bold;
+  padding: 4px 8px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+  font-size: 12px;
   text-align: center;
-  font-size: 14px;
+  font-weight: bold;
 }
 
-.priority.urgent {
-  background-color: #E74C3C;
+.priority-tag-item.low {
+  background-color: green;
 }
 
-.priority.important {
-  background-color: #F37F12;
+.priority-tag-item.medium {
+  background-color: orange;
 }
 
-.priority.medium {
-  background-color: #FFC107;
+.priority-tag-item.high {
+  background-color: orangered;
 }
 
-.priority.low {
-  background-color: #8BC34A;
+.priority-tag-item.urgent {
+  background-color: red;
 }
 
 .tags-box {
