@@ -19,30 +19,30 @@ function CreateTask() {
 
   const handleSave = async () => {
     const taskData = {
-      name: taskName,
-      story_point: storyPoint,
-      assignee,
-      priority,
-      tags: tags.map(tag => tag.value), // Map selected options to their values
-      projectStage,
-      taskStatus,
-      type,
-      description,
-    };
+        name: taskName,
+        story_point: storyPoint,
+        assignee,
+        priority,
+        tags: tags.map(tag => tag.value),
+        projectStage,
+        taskStatus,
+        type,
+        description,
+      };
 
     try {
-      const response = await axios.post('http://localhost:5000/task/add', taskData, {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+        const response = await axios.post('http://localhost:5000/task/add', taskData, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
 
-      console.log('Task saved successfully:', response.data);
-      alert('Task saved successfully!');
-      navigate('/');
+        console.log('Task saved successfully:', response.data);
+        alert('Task saved successfully!');
+        navigate('/');
     } catch (error) {
-      console.error('Error saving task:', error);
-      alert('Failed to save the task. Please check the console for errors.');
+        console.error('Error saving task:', error);
+        alert('Failed to save the task. Please check the console for errors.');
     }
   };
 
@@ -50,17 +50,18 @@ function CreateTask() {
     setTags(selectedOptions);
   };
 
+
   const handleCancel = () => {
     navigate('/');
   };
 
   // Options for the tags select input
   const tagOptions = [
-    { value: 'frontend', label: 'Frontend' },
-    { value: 'backend', label: 'Backend' },
-    { value: 'api', label: 'API' },
-    { value: 'database', label: 'Database' },
-    { value: 'ui', label: 'UI' },
+    { value: 'Frontend', label: 'Frontend' },
+    { value: 'Backend', label: 'Backend' },
+    { value: 'API', label: 'API' },
+    { value: 'Database', label: 'Database' },
+    { value: 'UI', label: 'UI' },
   ];
 
   return (

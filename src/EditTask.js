@@ -9,33 +9,36 @@ function EditTask() {
   const [storyPoint, setStoryPoint] = useState('');
   const [assignee, setAssignee] = useState('');
   const [priority, setPriority] = useState('Low');
-  const [tags, setTags] = useState([]); 
+  const [tags, setTags] = useState([]);
   const [projectStage, setProjectStage] = useState('Planning');
   const [taskStatus, setTaskStatus] = useState('Pending');
   const [type, setType] = useState('Task');
   const [description, setDescription] = useState('');
 
   const navigate = useNavigate();
-  const { id } = useParams(); // Get the task ID from the route parameters
+  const { id } = useParams();
 
   // Fetch task data when the component mounts
   useEffect(() => {
     const fetchTaskData = async () => {
       try {
-        console.log(id);
         const response = await axios.get(`http://localhost:5000/task/${id}`);
-        
+
         if (!response.data) {
           throw new Error('Task data is null or undefined');
         }
-        
+
         const task = response.data;
 
-        setTaskName(task.name || ''); // Provide fallback to avoid errors
+        setTaskName(task.name || '');
         setStoryPoint(task.story_point || '');
         setAssignee(task.assignee || '');
         setPriority(task.priority || 'Low');
-        setTags(task.tags ? task.tags.map(tag => ({ value: tag, label: tag })) : []);
+        setTags(
+          task.tags
+            ? task.tags.map(tag => ({ value: tag, label: tag }))
+            : []
+        ); // Correctly map tags to match Select options
         setProjectStage(task.projectStage || 'Planning');
         setTaskStatus(task.taskStatus || 'Pending');
         setType(task.type || 'Task');
@@ -50,7 +53,6 @@ function EditTask() {
   }, [id]);
 
   const handleSave = async () => {
-    console.log('Save button clicked'); // Log to check if the function is triggered
     const taskData = {
       name: taskName,
       story_point: storyPoint,
@@ -61,21 +63,21 @@ function EditTask() {
       taskStatus,
       type,
       description,
-  };
+    };
 
-  try {
+    try {
       const response = await axios.put(`http://localhost:5000/task/update/${id}`, taskData, {
-          headers: {
-              'Content-Type': 'application/json',
-          },
+        headers: {
+          'Content-Type': 'application/json',
+        },
       });
 
       console.log('Task updated successfully:', response.data);
       alert('Task updated successfully!');
       navigate('/');
     } catch (error) {
-      console.error('Error updating task:', error); // Log errors for debugging
-      alert('Failed to update the task. Please check the console for errors.'); // Error feedback
+      console.error('Error updating task:', error);
+      alert('Failed to update the task. Please check the console for errors.');
     }
   };
 
@@ -89,29 +91,23 @@ function EditTask() {
 
   // Options for the tags select input
   const tagOptions = [
-    { value: 'frontend', label: 'Frontend' },
-    { value: 'backend', label: 'Backend' },
-    { value: 'api', label: 'API' },
-    { value: 'database', label: 'Database' },
-    { value: 'ui', label: 'UI' },
+    { value: 'Frontend', label: 'Frontend' },
+    { value: 'Backend', label: 'Backend' },
+    { value: 'API', label: 'API' },
+    { value: 'Database', label: 'Database' },
+    { value: 'UI', label: 'UI' },
   ];
 
-  //to delete a task
-  const handleDelete = () => {
-    console.log('Deleted Button Clicked');
-
-    try{
-      const response = axios.delete(`http://localhost:5000/task/${id}`);
-      console.log('Deleted Successfully');
+  const handleDelete = async () => {
+    try {
+      await axios.delete(`http://localhost:5000/task/${id}`);
       alert('Task deleted successfully');
-      navigate('/')
-    }
-    catch(error){
+      navigate('/');
+    } catch (error) {
       console.error('Error deleting task:', error);
-      alert('Failed to delete the task. Please check the console for errors.')
+      alert('Failed to delete the task. Please check the console for errors.');
     }
-
-  }
+  };
 
   return (
     <div>

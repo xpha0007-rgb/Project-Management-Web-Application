@@ -202,9 +202,14 @@ const ProductBacklogAdmin = () => {
                 <span>{task.priority}</span>
               </div>
               <div className="tags-box">
-                {task.tag ? task.tag.split(',').map((tag, tagIndex) => (
-                  <span key={tagIndex} className="tag">{tag.trim()}</span>
-                )) : <span>No Tags</span>}
+                {/* Check for task.tags instead of task.tag */}
+                {task.tags && task.tags.length > 0 ? (
+                  task.tags.map((tag, tagIndex) => (
+                    <span key={tagIndex} className="tag">{tag}</span>
+                  ))
+                ) : (
+                  <span>No Tags</span>
+                )}
               </div>
               <div className="date">Date: {new Date(task.date).toLocaleDateString()}</div>
             </button>

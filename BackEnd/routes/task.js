@@ -32,7 +32,7 @@ router.route('/add').post((req, res) => {
         date,
         sprint,
         tags,
-        projectStage // Add this to the new Task object
+        projectStage
     });
 
     newTask.save()
@@ -72,7 +72,7 @@ router.route('/update/:id').put((req, res) => { // Changed from post to put
             task.description = req.body.description;
             task.date = req.body.date ? Date.parse(req.body.date) : task.date;
             task.sprint = req.body.sprint || task.sprint;
-            task.tags = req.body.tag || task.tag;
+            task.tags = req.body.tags || task.tags;
             task.projectStage = req.body.projectStage || task.projectStage;
 
             task.save()
