@@ -56,8 +56,10 @@ router.route('/:id').delete((req, res) => {
         .catch(err => res.status(400).json('Error: ' + err));
 });
 
-// POST to update a task by ID
-router.route('/update/:id').post((req, res) => {
+// PUT to update a task by ID
+router.route('/update/:id').put((req, res) => { // Changed from post to put
+    console.log('Updating Task ID:', req.params.id);  // Log task ID
+    console.log('Received Data:', req.body);  // Log the task data  
     Task.findById(req.params.id)
         .then(task => {
             task.name = req.body.name;

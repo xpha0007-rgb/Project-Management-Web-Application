@@ -43,9 +43,10 @@ function EditTask() {
     fetchTaskData();
   }, [id]);
 
-  const handleSave = async () => {
-    console.log('Save button clicked'); // Log to check if the function is triggered
-    const taskData = {
+const handleSave = async () => {
+  console.log('Save button clicked'); // Log to check if the function is triggered
+  console.log('PUT URL:', `http://localhost:5000/task/update/${id}`);  // Log to check the URL
+  const taskData = {
       name: taskName,
       story_point: storyPoint,
       assignee,
@@ -55,23 +56,24 @@ function EditTask() {
       taskStatus,
       type,
       description,
-    };
+  };
 
-    try {
+  try {
       const response = await axios.put(`http://localhost:5000/task/update/${id}`, taskData, {
-        headers: {
-          'Content-Type': 'application/json',
-        },
+          headers: {
+              'Content-Type': 'application/json',
+          },
       });
 
       console.log('Task updated successfully:', response.data); // Check response from backend
       alert('Task updated successfully!'); // Provide visual feedback to the user
       navigate('/');
-    } catch (error) {
+  } catch (error) {
       console.error('Error updating task:', error); // Log errors for debugging
       alert('Failed to update the task. Please check the console for errors.'); // Error feedback
-    }
-  };
+  }
+};
+
 
   const handleTagsChange = (e) => {
     const selectedTags = Array.from(e.target.selectedOptions, (option) => option.value);
