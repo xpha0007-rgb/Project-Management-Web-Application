@@ -11,16 +11,16 @@ router.route('/').get((req, res) => {
 // POST to add a new task
 router.route('/add').post((req, res) => {
     const name = req.body.name;
-    const story_point = req.body.story_point; // Updated from storey_point to story_point
+    const story_point = req.body.story_point;
     const assignee = req.body.assignee;
-    const priority = req.body.priority; // Expected to be one of the allowed enums
+    const priority = req.body.priority;
     const taskStatus = req.body.taskStatus;
     const type = req.body.type;
     const description = req.body.description;
-    const date = req.body.date ? Date.parse(req.body.date) : Date.now(); // Parses date or sets to current date
-    const sprint = req.body.sprint || null; // Defaults to null if not provided
-    const tag = req.body.tag || []; // Defaults to None (null)
-
+    const date = req.body.date ? Date.parse(req.body.date) : Date.now();
+    const sprint = req.body.sprint || null;
+    const tags = req.body.tags || [];
+    const projectStage = req.body.projectStage;
     const newTask = new Task({
         name,
         story_point,
@@ -31,14 +31,15 @@ router.route('/add').post((req, res) => {
         description,
         date,
         sprint,
-        tag
+        tags,
+        projectStage // Add this to the new Task object
     });
 
     newTask.save()
         .then(() => res.json("Task added!"))
         .catch(err => {
-            console.error('Error saving task:', err); // Log the exact error
-            res.status(400).json(`Error: ${err.message}`); // Send detailed error message to frontend
+            console.error('Error saving task:', err);
+            res.status(400).json(`Error: ${err.message}`);
         });
 });
 
@@ -63,7 +64,7 @@ router.route('/update/:id').put((req, res) => { // Changed from post to put
     Task.findById(req.params.id)
         .then(task => {
             task.name = req.body.name;
-            task.story_point = req.body.story_point; // Updated from storey_point to story_point
+            task.story_point = req.body.story_point;
             task.assignee = req.body.assignee;
             task.priority = req.body.priority;
             task.taskStatus = req.body.taskStatus;
@@ -71,7 +72,8 @@ router.route('/update/:id').put((req, res) => { // Changed from post to put
             task.description = req.body.description;
             task.date = req.body.date ? Date.parse(req.body.date) : task.date;
             task.sprint = req.body.sprint || task.sprint;
-            task.tag = req.body.tag || task.tag;
+            task.tags = req.body.tag || task.tag;
+            task.projectStage = req.body.projectStage || task.projectStage;
 
             task.save()
                 .then(() => res.json('Task updated!'))
