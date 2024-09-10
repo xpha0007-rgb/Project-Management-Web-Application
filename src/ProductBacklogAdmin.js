@@ -198,9 +198,12 @@ const ProductBacklogAdmin = () => {
             <button key={index} className="task-box" onClick={() => navigate(`/edit-task/${task._id}`)}>
               <div className="task-name">Task Name: {task.name}</div>
               <div className="story-point">Story Point: {task.story_point}</div>
-              <div className={`priority-box priority-${task.priority.toLowerCase()}`}>
-                <span>{task.priority}</span>
-              </div>
+                <div className="priority-tag">
+                  {console.log('Priority:', task.priority)}
+                  <div className={`priority-tag-item ${task.priority.toLowerCase()}`}>
+                    {task.priority}
+                  </div>
+                </div>
               <div className="tags-box">
                 {task.tag ? task.tag.split(',').map((tag, tagIndex) => (
                   <span key={tagIndex} className="tag">{tag.trim()}</span>
