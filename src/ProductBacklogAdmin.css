@@ -1,19 +1,22 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: #5C6C7B;
+  background-color: #A1887F; /* Updated */
   background-image: url('./background/animebg1.webp');
   background-size: cover;
   background-repeat: no-repeat;
   font-family: Arial, sans-serif;
 }
 
-.container {
-  width: 1512px;
+.containerproductbacklog {
+  width: 70%;
   height: 982px;
   position: relative;
-  background-color: #5C6C7B;
-  margin: 0 auto;
+  background-color: #A1887F; /* Updated */
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 10px;
+
 }
 
 .sidebar {
@@ -22,7 +25,7 @@ body {
   position: absolute;
   top: 46px;
   left: 41px;
-  background-color: #75A3AE;
+  background-color: #B2AC88; /* Updated */
   border-radius: 8px;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -45,7 +48,7 @@ body {
   left: 69px;
   width: 337px;
   height: 707px;
-  background-color: #91DDCD;
+  background-color: #D3D3D3; /* Updated */
   padding: 20px;
   box-sizing: border-box;
   border-radius: 8px;
@@ -63,7 +66,7 @@ body {
 .menu-item {
   width: 198px;
   height: 65px;
-  background-color: #F2FF9F;
+  background-color: #F5F5DC; /* Updated */
   margin-bottom: 20px;
   display: flex;
   align-items: center;
@@ -79,7 +82,7 @@ body {
 }
 
 .menu-item:hover {
-  background-color: #E1F7D5;
+  background-color: #D3D3D3; /* Updated */
 }
 
 .main-content {
@@ -106,7 +109,7 @@ body {
 .header .create-task {
   width: 166px;
   height: 65px;
-  background-color: #F2FF9F;
+  background-color: #F5F5DC;
   color: #1B1C1E;
   font-size: 24px;
   font-family: 'Inria Serif', serif;
@@ -123,7 +126,7 @@ body {
 }
 
 .header .create-task:hover {
-  background-color: #E1F7D5;
+  background-color: #D3D3D3;
 }
 
 .subheader {
@@ -151,7 +154,6 @@ body {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  color: #37474F;
   transition: transform 0.2s, box-shadow 0.2s;
   cursor: pointer;
 }
@@ -262,7 +264,7 @@ body {
 
 .dropdown-menu {
   display: block;
-  position: absolute;
+  position:absolute;
   background-color: white;
   border-radius: 5px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -287,6 +289,6 @@ body {
 
 .sorting-filter-container {
   display: flex;
-  flex-direction: column; /* Stacks sorting above filter */
-  gap: 10px; /* Adds space between the sorting and filter dropdowns */
+  flex-direction: column;
+  gap: 10px;
 }
