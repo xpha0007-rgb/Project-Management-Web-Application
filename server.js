@@ -24,8 +24,8 @@ connection.once('open', () => {
     console.log(`MongoDB database connection established successfully at ${uri}`);
 });
 
-const taskRouter = require('./routes/task');
-const adminRouter = require('./routes/admin');
+const taskRouter = require('./BackEnd/routes/task');
+const adminRouter = require('./BackEnd/routes/admin');
 
 app.use('/task', taskRouter);
 app.use('/admin', adminRouter);
