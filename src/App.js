@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import ProductBacklogAdmin from './ProductBacklogAdmin';
 import CreateTask from './CreateTask';
 import EditTask from './EditTask';
+import CreateSprint from './CreateSprint';
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <Route path="/" element={<ProductBacklogAdmin />} />
         <Route path="/create-task" element={<CreateTask />} />
         <Route path ="/edit-task/:id" element={<EditTask />}/>
+        <Route path ="/create-sprint/" element={<CreateSprint />}/>
       </Routes>
     </Router>
   );
