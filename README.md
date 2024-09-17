@@ -6,6 +6,10 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 In the project directory, you can run:
 
+### `npm install react@18.3.1 react-dom@18.3.1 react-router-dom@6.26.2 react-scripts@5.0.1 axios@1.7.7 lottie-react@2.4.0 react-select@5.8.0 web-vitals@2.1.4 @testing-library/react@13.4.0 @testing-library/jest-dom@5.17.0 @testing-library/user-event@13.5.0 express@4.20.0 mongoose@8.6.1 dotenv@16.4.5 cors@2.8.5`
+
+Install all these dependencies to run the code
+
 ### `npm start`
 
 Runs the app in the development mode.\
