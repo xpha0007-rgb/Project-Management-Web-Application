@@ -8,6 +8,11 @@ const userSchema = new Schema({
         required: true,
         trim: true // Removes whitespace around the string
     },
+    userEmail:{
+        type: String,
+        required: true,
+        trim: true
+    },
     password: {
         type: String,
         required: true
