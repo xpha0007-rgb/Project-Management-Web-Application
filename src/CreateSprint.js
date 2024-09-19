@@ -10,8 +10,21 @@ const CreateSprint = () => {
   const [status, setSprintStatus] = useState('Not started');
   const [startDate, setSprintStartDate] = useState('');
   const [endDate, setSprintEndDate] = useState('');
+  const [error, setError] = useState('');
+  const [showPopup, setShowPopup] = useState(false);
+
+  const closePopup = () => {
+    setShowPopup(false);
+  };
 
   const handleCreateSprint = (e) => {
+    
+    if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+      setError('End date cannot be earlier than start date.');
+      setShowPopup(true);
+      return;
+    }
+
     navigate('/');
     console.log("Sprint Created");
   };
@@ -63,6 +76,16 @@ const CreateSprint = () => {
             </div>
 
             <button type="submit" className="create-sprint-button" onClick={handleCreateSprint}>Create Sprint</button>
+
+            {showPopup && (
+              <div className="popup-overlay">
+                <div className="popup-content">
+                  <p>{error}</p>
+                  <button onClick={closePopup}>Close</button>
+                </div>
+              </div>
+            )}
+            
         </div>
     </div>
   );
