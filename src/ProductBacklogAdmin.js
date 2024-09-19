@@ -159,13 +159,17 @@ const ProductBacklogAdmin = () => {
 
       <div className="menu">
         <div className="menu-title">Menu:</div>
-        <button className="menu-item" id="Product-Backlog">
+        <button 
+          className="menu-item"
+          id="Product-Backlog"
+          onClick={() => navigate('/')}
+        >
           Product Backlog
         </button>
         <button 
           className="menu-item" 
           id="Sprint-Board"
-          onClick={() => navigate('/create-sprint')}
+          onClick={() => navigate('/sprint-backlog')}
         >
           Sprint Board
         </button>
