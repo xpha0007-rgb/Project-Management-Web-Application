@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import ProductBacklogAdmin from './ProductBacklogAdmin';
 import CreateTask from './CreateTask';
 import EditTask from './EditTask';
+import SprintBacklogDragAndDrop from './SprintBacklogDragAndDrop';
 import Login from './Login';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -36,6 +37,14 @@ function App() {
               <EditTask />
             </ProtectedRoute>
           } 
+        />
+        <Route
+          path="/sprint-backlog"
+          element={
+            <ProtectedRoute>
+              <SprintBacklogDragAndDrop />
+            </ProtectedRoute>
+          }
         />
       </Routes>
     </Router>
