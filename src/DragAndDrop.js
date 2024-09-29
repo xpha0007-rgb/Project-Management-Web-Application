@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import axios from 'axios';
-import './SprintBacklogDragAndDrop.css';
+import './DragAndDrop.css';
 
 const SprintBacklogDragAndDrop = () => {
   const [tasks, setTasks] = useState([]);

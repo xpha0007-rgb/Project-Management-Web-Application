@@ -14,7 +14,7 @@
   }
   
   .kanban-column {
-    background-color: #f4f4f4;
+    background-color: #ffffff;
     padding: 20px;
     border-radius: 8px;
     width: 30%;
@@ -22,7 +22,7 @@
   }
   
   .not-started {
-    background-color: #a47e7e;
+    background-color: #867676;
   }
   
   .in-progress {

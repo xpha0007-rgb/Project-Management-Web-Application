@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Select from 'react-select';
 import axios from 'axios';
 import TimeDisplay from './timeDisplay';
 import './ProductBacklogAdmin.css';
@@ -11,13 +10,13 @@ const SprintBacklog = () => {
   const [sprints, setSprints] = useState([]);
 
   useEffect(() => {
-      axios.get('http://localhost:5000/sprint')
-          .then(response => {
-              setSprints(response.data);
-          })
-          .catch(error => {
-              console.error('Error fetching sprints:', error);
-          });
+    axios.get('http://localhost:5000/sprint')
+        .then(response => {
+            setSprints(response.data);
+        })
+        .catch(error => {
+            console.error('Error fetching sprints:', error);
+        });
   }, []);
 
   const formatDate = (dateStr) => {
@@ -28,6 +27,15 @@ const SprintBacklog = () => {
     return `${day}/${month}/${year}`;
   };
 
+  const handleSprintClick = (sprint) => {
+    // Navigate based on the status of the sprint
+    if (sprint.sprintStatus === "Not started") {
+      navigate(`/DragAndDrop/${sprint._id}`);  // Adjust as per actual route
+    } else {
+      navigate(`/KanbanBoard/${sprint._id}`);
+    }
+  };
+
   return (
       <div className="containersprintbacklog">
           <div className="sidebar"></div>
@@ -36,25 +44,22 @@ const SprintBacklog = () => {
               <div className="menu-title">Menu:</div>
               <button
                 className="menu-item"
-                id="Product-Backlog"
                 onClick={() => navigate('/')}>
                   Product Backlog
               </button>
               <button 
                 className="menu-item" 
-                id="Sprint-Board" 
                 onClick={() => navigate('/sprint-backlog')}>
                   Sprint Board
               </button>
-              <button className="menu-item" id="Team-Board">Team Board</button>
-              <button className="menu-item" id="History-Log">History Log</button>
+              <button className="menu-item">Team Board</button>
+              <button className="menu-item">History Log</button>
           </div>
           <div className="main-content">
               <div className="header">
                   <h2>Sprint Board:</h2>
                   <button 
                     className="create-sprint" 
-                    id="Create-Sprint" 
                     onClick={() => navigate('/create-sprint')}>
                       Create Sprint
                   </button>
@@ -63,7 +68,7 @@ const SprintBacklog = () => {
                   {sprints.map((sprint, index) => (
                       <button 
                       className="sprint-box" 
-                      onClick={() => navigate(`/kanbanboard/${sprint._id}`)}
+                      onClick={() => handleSprintClick(sprint)}
                       key={index}>
                         <div>Sprint: {sprint.sprintName}</div>
                         <div>Start Date: {formatDate(sprint.startDate)}</div>

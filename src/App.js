@@ -9,6 +9,7 @@ import CreateSprint from './CreateSprint';
 import SprintBacklog from './SprintBacklog';
 import History from './History';
 import KanbanBoard from './KanbanBoard';
+import DragAndDrop from './DragAndDrop';
 
 function App() {
   return (
@@ -70,6 +71,14 @@ function App() {
           element={
             <ProtectedRoute>
               <KanbanBoard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/DragAndDrop/:id"
+          element={
+            <ProtectedRoute>
+              <DragAndDrop />
             </ProtectedRoute>
           }
         />
