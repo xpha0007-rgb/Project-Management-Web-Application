@@ -23,8 +23,9 @@ const Login = () => {
         try {
             const response = await axios.post('http://localhost:5000/admin/login', { username, password });
             const { token } = response.data;
-            // Store token in localStorage under 'authToken'
+            // Store token and username in localStorage
             localStorage.setItem('authToken', token);
+            localStorage.setItem('username', username);
             // Redirect to admin dashboard or desired page
             navigate('/');
         } catch (err) {
