@@ -53,7 +53,7 @@ const SprintBacklog = () => {
                   Sprint Board
               </button>
               <button className="menu-item">Team Board</button>
-              <button className="menu-item">History Log</button>
+              <button className="menu-item">History Log onClick={() => navigate('/history')} </button>
           </div>
           <div className="main-content">
               <div className="header">

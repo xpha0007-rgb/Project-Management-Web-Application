@@ -14,6 +14,7 @@ function CreateTask() {
   const [taskStatus, setTaskStatus] = useState('Pending');
   const [type, setType] = useState('Task');
   const [description, setDescription] = useState('');
+  const username = localStorage.getItem('username');
 
   const navigate = useNavigate();
 
@@ -28,12 +29,15 @@ function CreateTask() {
         taskStatus,
         type,
         description,
+        username: username,
       };
 
     try {
+        const username = localStorage.getItem('username');
         const response = await axios.post('http://localhost:5000/task/add', taskData, {
             headers: {
                 'Content-Type': 'application/json',
+                'username': username,
             },
         });
 

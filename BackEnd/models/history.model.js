@@ -1,33 +1,37 @@
 const mongoose = require('mongoose');
+const Schema = mongoose.Schema;
 
-const historyLogSchema = new mongoose.Schema({
-    action: { 
-        type: String, 
-        enum: ['create', 'edit', 'delete'], 
-        required: true 
-    },
-    entity: { 
-        type: String, 
-        enum: ['task', 'sprint'], 
-        required: true 
-    },
-    entityId: { 
-        type: mongoose.Schema.Types.ObjectId, 
-        required: true 
-    },
+const historySchema = new Schema({
     userId: { 
         type: mongoose.Schema.Types.ObjectId, 
-        ref: 'User', 
+        ref: 'User',
         required: true 
     },
-    details: { 
+    actionType: { 
+        type: String, 
+        required: true, 
+        enum: ['CREATE', 'UPDATE', 'DELETE'] 
+    },
+    resourceType: { 
+        type: String, 
+        required: true, 
+        enum: ['Task', 'Sprint'] 
+    },
+    resourceId: {
+        type: mongoose.Schema.Types.ObjectId, 
+        required: true 
+    },
+    resourceName: {
         type: String, 
         required: true 
+    },
+    timestamp: {
+        type: Date, 
+        default: Date.now
     }
-}, { 
-    timestamps: true 
+}, {
+    timestamps: true,
 });
 
-const HistoryLog = mongoose.model('HistoryLog', historyLogSchema);
-
-module.exports = HistoryLog;
+const History = mongoose.model('History', historySchema);
+module.exports = History;

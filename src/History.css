@@ -1,21 +1,48 @@
-.history-container {
+.history-log {
     padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.history-log h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+td {
+    color: #333;
+}
+
+tr:nth-child(even) {
     background-color: #f9f9f9;
 }
 
-.history-list {
-    list-style-type: none;
-    padding: 0;
-}
-
-.history-list li {
-    margin-bottom: 10px;
-    padding: 10px;
-    background-color: #fff;
-    border: 1px solid #ddd;
+.back-button {
+    background-color: #54472e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 16px;
     border-radius: 5px;
 }
 
-h1 {
-    color: #333;
+.back-button:hover {
+    background-color: #c6913c;
 }

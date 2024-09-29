@@ -14,6 +14,7 @@ function EditTask() {
   const [taskStatus, setTaskStatus] = useState('Pending');
   const [type, setType] = useState('Task');
   const [description, setDescription] = useState('');
+  const username = localStorage.getItem('username');
 
   const navigate = useNavigate();
   const { id } = useParams();
@@ -63,12 +64,15 @@ function EditTask() {
       taskStatus,
       type,
       description,
+      username: username,
     };
 
     try {
+      const username = localStorage.getItem('username');
       const response = await axios.put(`http://localhost:5000/task/update/${id}`, taskData, {
         headers: {
           'Content-Type': 'application/json',
+          'username': username,
         },
       });
 
@@ -99,15 +103,22 @@ function EditTask() {
   ];
 
   const handleDelete = async () => {
+    const username = localStorage.getItem('username');  // Get the username from localStorage
+
     try {
-      await axios.delete(`http://localhost:5000/task/${id}`);
-      alert('Task deleted successfully');
-      navigate('/');
+        await axios.delete(`http://localhost:5000/task/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                'username': username  // Pass the username in headers
+            },
+        });
+        alert('Task deleted successfully');
+        navigate('/');
     } catch (error) {
-      console.error('Error deleting task:', error);
-      alert('Failed to delete the task. Please check the console for errors.');
+        console.error('Error deleting task:', error);
+        alert('Failed to delete the task. Please check the console for errors.');
     }
-  };
+};
 
   return (
     <div>

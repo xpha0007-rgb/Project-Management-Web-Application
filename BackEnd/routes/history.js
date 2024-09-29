@@ -1,44 +1,27 @@
-const express = require('express');
-const router = express.Router();
-const HistoryLog = require('../models/history.model');
-const mongoose = require('mongoose');
+const router = require('express').Router();
+const History = require('../models/history.model');
+const User = require('../models/user.model');
+const Admin = require('../models/admin.model');
 
-// Log History Function
-const logHistory = async (action, entity, entityId, userId, details) => {
-    console.log('Attempting to save history log:', { action, entity, entityId, userId, details });
-
-    // Ensure entityId and userId are valid MongoDB ObjectIds
-    if (!mongoose.Types.ObjectId.isValid(entityId) || !mongoose.Types.ObjectId.isValid(userId)) {
-        console.error('Invalid ObjectId for entityId or userId');
-        return;
-    }
-
-    const log = new HistoryLog({
-        action,
-        entity,
-        entityId,
-        userId,
-        details
-    });
-
+router.route('/').get(async (req, res) => {
     try {
-        await log.save();
-        console.log('History log saved successfully');
-    } catch (error) {
-        console.error('Error logging history:', error);
-    }
-};
+        let histories = await History.find();
 
-// GET all history logs
-router.get('/', async (req, res) => {
-    try {
-        const logs = await HistoryLog.find().populate('userId', 'username'); // Fetch logs with user info
-        res.json(logs);
-    } catch (error) {
-        res.status(500).json({ error: 'Error fetching history logs' });
+        // Iterate through each history log and populate the username dynamically
+        histories = await Promise.all(histories.map(async log => {
+            let user = await User.findById(log.userId).select('username');
+            if (!user) {
+                user = await Admin.findById(log.userId).select('username'); // Check in Admin if not found in User
+            }
+            log = log.toObject(); // Convert Mongoose document to plain JavaScript object
+            log.username = user ? user.username : 'Unknown User';  // Add username or fallback to 'Unknown User'
+            return log;
+        }));
+
+        res.json(histories);
+    } catch (err) {
+        res.status(400).json('Error: ' + err);
     }
 });
 
-// Export both the router and logHistory function
 module.exports = router;
-module.exports.logHistory = logHistory;
