@@ -40,11 +40,22 @@ function App() {
             </ProtectedRoute>
           } 
         />
-        <Route path="/" element={<ProductBacklogAdmin />} />
-        <Route path="/create-task" element={<CreateTask />} />
-        <Route path ="/edit-task/:id" element={<EditTask />}/>
-        <Route path = "/sprint-backlog" element = {<SprintBacklog/>}/>
-        <Route path ="/create-sprint/" element={<CreateSprint />}/>
+        <Route 
+          path="/sprint-backlog" 
+          element={
+            <ProtectedRoute>
+              <SprintBacklog />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/create-sprint" 
+          element={
+            <ProtectedRoute>
+              <CreateSprint />
+            </ProtectedRoute>
+          } 
+        />
         <Route 
           path="/history" 
           element={
