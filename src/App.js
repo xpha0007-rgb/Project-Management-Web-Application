@@ -41,14 +41,6 @@ function App() {
             </ProtectedRoute>
           } 
         />
-<<<<<<< HEAD
-        <Route path="/" element={<ProductBacklogAdmin />} />
-        <Route path="/create-task" element={<CreateTask />} />
-        <Route path ="/edit-task/:id" element={<EditTask />}/>
-        <Route path ="/sprint-backlog" element = {<SprintBacklog/>}/>
-        <Route path ="/create-sprint/" element={<CreateSprint />}/>
-        <Route path ="/kanbanBoard/" element={<KanbanBoard />}/>
-=======
         <Route 
           path="/sprint-backlog" 
           element={
@@ -65,7 +57,6 @@ function App() {
             </ProtectedRoute>
           } 
         />
->>>>>>> ee68e3a3bcee1cec8ebe669b2acda2ff8fb8e003
         <Route 
           path="/history" 
           element={
@@ -73,6 +64,14 @@ function App() {
               <History />
             </ProtectedRoute>
           } 
+        />
+        <Route
+          path="/KanbanBoard/:id"
+          element={
+            <ProtectedRoute>
+              <KanbanBoard />
+            </ProtectedRoute>
+          }
         />
       </Routes>
     </Router>
