@@ -5,6 +5,7 @@ import CreateTask from './CreateTask';
 import EditTask from './EditTask';
 import Login from './Login';
 import ProtectedRoute from './ProtectedRoute';
+import History from './History';
 
 function App() {
   return (
@@ -34,6 +35,14 @@ function App() {
           element={
             <ProtectedRoute>
               <EditTask />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/history" 
+          element={
+            <ProtectedRoute>
+              <History />
             </ProtectedRoute>
           } 
         />
