@@ -51,6 +51,12 @@ router.route('/').get((req, res) => {
         .catch(err => res.status(400).json('Error: ' + err));
 });
 
+router.route('/notStarted').get((req, res) => {
+    Sprint.find({ sprintStatus: "Not started" })
+        .then(sprints => res.json(sprints))
+        .catch(err => res.status(400).json('Error: ' + err));
+});
+
 // POST to add a new sprint
 router.route('/add').post((req, res) => {
     const username = req.headers['username'];  // Extract username from headers
