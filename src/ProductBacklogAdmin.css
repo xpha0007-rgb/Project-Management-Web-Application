@@ -1,7 +1,7 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: #A1887F; /* Updated */
+  background-color: #A1887F;
   background-image: url('./background/animebg1.webp');
   background-size: cover;
   background-repeat: no-repeat;
@@ -12,7 +12,7 @@ body {
   width: 70%;
   height: 982px;
   position: relative;
-  background-color: #A1887F; /* Updated */
+  background-color: #A1887F;
   margin: 50px auto;
   padding: 30px;
   border-radius: 10px;
@@ -25,7 +25,7 @@ body {
   position: absolute;
   top: 46px;
   left: 41px;
-  background-color: #B2AC88; /* Updated */
+  background-color: #B2AC88;
   border-radius: 8px;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -48,7 +48,7 @@ body {
   left: 69px;
   width: 337px;
   height: 707px;
-  background-color: #D3D3D3; /* Updated */
+  background-color: #D3D3D3;
   padding: 20px;
   box-sizing: border-box;
   border-radius: 8px;
@@ -66,7 +66,7 @@ body {
 .menu-item {
   width: 198px;
   height: 65px;
-  background-color: #F5F5DC; /* Updated */
+  background-color: #F5F5DC;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
@@ -82,7 +82,7 @@ body {
 }
 
 .menu-item:hover {
-  background-color: #D3D3D3; /* Updated */
+  background-color: #D3D3D3;
 }
 
 .main-content {

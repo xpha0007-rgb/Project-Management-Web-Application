@@ -176,7 +176,7 @@ const ProductBacklogAdmin = () => {
         <button className="menu-item" id="Team-Board">
           Team Board
         </button>
-        <button className="menu-item" id="History-Log">
+        <button className="menu-item" id="History-Log" onClick={() => navigate('/history')}>
           History Log
         </button>
       </div>
