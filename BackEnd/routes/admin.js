@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const jwt = require('jsonwebtoken');
 const Admin = require('../models/admin.model');
-const verifyToken = require('./authMiddleware'); // Import the middleware
+const verifyToken = require('../middleware/authMiddleware'); // Import the middleware
 
 // Secret key for JWT (ensure to keep this secure and use environment variables in production)
 const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret_key';
