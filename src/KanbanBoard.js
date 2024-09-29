@@ -10,7 +10,7 @@ const KanbanBoard = () => {
 
   useEffect(() => {
     // Fetch tasks related to a specific sprint
-    axios.get(`http://localhost:5000/tasks/sprint/${sprintId}`)  // Adjusted endpoint
+    axios.get(`http://localhost:5000/sprint/${sprintId}`)  // Adjusted endpoint
       .then(response => {
         setTasks(response.data);  // Ensure response data is correctly structured
       })
