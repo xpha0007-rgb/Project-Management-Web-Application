@@ -1,43 +1,60 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import './History.css';
+const HistoryLog = () => {
+    const [historyLogs, setHistoryLogs] = useState([]);  // State to store the logs
+    const navigate = useNavigate();
 
-const History = () => {
-    const [logs, setLogs] = useState([]);
-    const [loading, setLoading] = useState(true); // To display a loading indicator
-
+    // Fetch the logs when the component mounts
     useEffect(() => {
-        // Fetch history logs from backend
-        const fetchLogs = async () => {
-        try {
-            const response = await fetch('http://localhost:5000/api/history');
-            const data = await response.json();
-            setLogs(data);
-            setLoading(false);
-        } catch (error) {
-            console.error('Error fetching history logs:', error);
-            setLoading(false);
-        }
-        };
+        axios.get('http://localhost:5000/history/')
+            .then(response => {
+                setHistoryLogs(response.data);  // Store logs in the state
+            })
+            .catch(error => {
+                console.error('Error fetching history logs:', error);
+            });
+    }, []);  // Empty array ensures this only runs once when the component mounts
 
-        fetchLogs();
-    }, []);
+    // Function to handle going back to ProductBacklog
+    const handleBackClick = () => {
+        navigate('/');  // Navigate back to the ProductBacklog page
+    };
 
     return (
-        <div className="history-container">
-            <h1>History Log</h1>
-            {loading ? (
-                <p>Loading history logs...</p>
-            ) : (
-                <ul className="history-list">
-                    {logs.map((log, index) => (
-                        <li key={index}>
-                            {log.createdAt}: {log.userId?.username || 'Unknown user'} {log.action} {log.entity} with ID {log.entityId}.
-                        </li>
+        <div className="history-log">
+            <h2>Activity Log</h2>
+            
+            {/* Back button */}
+            <button className="back-button" onClick={handleBackClick}>
+                Back to Product Backlog
+            </button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Action</th>
+                        <th>Resource</th>
+                        <th>Resource Name</th>
+                        <th>User ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {historyLogs.map(log => (
+                        <tr key={log._id}>
+                            <td>{new Date(log.timestamp).toLocaleString()}</td>
+                            <td>{log.actionType}</td>
+                            <td>{log.resourceType}</td>
+                            <td>{log.resourceName}</td>
+                            <td>{log.username}</td>
+                        </tr>
                     ))}
-                </ul>
-            )}
+                </tbody>
+            </table>
         </div>
     );
 };
 
-export default History;
+export default HistoryLog;

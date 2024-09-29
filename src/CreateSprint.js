@@ -12,6 +12,7 @@ const CreateSprint = () => {
   const [endDate, setSprintEndDate] = useState('');
   const [error, setError] = useState('');
   const [showPopup, setShowPopup] = useState(false);
+  const username = localStorage.getItem('username');
 
   const closePopup = () => {
     setShowPopup(false);
@@ -30,12 +31,14 @@ const CreateSprint = () => {
       startDate: startDate,
       endDate: endDate,
       sprintStatus: sprintStatus,
+      username: username,
       };
 
-    try {
+      try {
         const response = await axios.post('http://localhost:5000/sprint/add', sprintData, {
             headers: {
                 'Content-Type': 'application/json',
+                'username': username,  // Pass username in headers
             },
         });
 
@@ -46,7 +49,7 @@ const CreateSprint = () => {
         console.error('Error saving Sprint:', error);
         alert('Failed to save the Sprint. Please check the console for errors.');
     }
-  };
+};
 
 
   return (

@@ -27,10 +27,12 @@ connection.once('open', () => {
 const taskRouter = require('./BackEnd/routes/task');
 const adminRouter = require('./BackEnd/routes/admin');
 const sprintRouter = require('./BackEnd/routes/sprint');
+const historyRouter = require('./BackEnd/routes/history');
 
 app.use('/task', taskRouter);
 app.use('/admin', adminRouter);
 app.use('/sprint', sprintRouter);
+app.use('/history', historyRouter);
 
 // Starting the server
 app.listen(port, () => {
