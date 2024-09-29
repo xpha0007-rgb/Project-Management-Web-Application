@@ -38,11 +38,15 @@ router.route('/:username').delete((req, res) => {
 router.route('/update/:username').put((req, res) => { // Changed from post to put
     console.log('Updating Username:', req.params.username);  // Log task ID
     console.log('Received Data:', req.body);  // Log the task data  
-    User.findOne(req.params.username)
+    User.findOne({ username: req.params.username })
         .then(user => {
-            user.username = req.body.username;
-            user.userEmail = req.body.userEmail;
-            user.password = req.body.password;
+            if (!user) {
+                return res.status(404).json('User not found.');
+            }
+            user.username = req.body.username || user.username;
+            user.userEmail = req.body.userEmail || user.userEmail;
+            user.password = req.body.password || user.password;
+            user.isAdmin = req.body.isAdmin !== undefined ? req.body.isAdmin : user.isAdmin;
 
             user.save()
                 .then(() => res.json('User updated!'))
