@@ -1,0 +1,113 @@
+/* General layout of the Kanban board */
+.kanban-board {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 20px;
+    height: 100vh;
+    background-color: #f2f2f2;
+  }
+  
+  /* Styling for each column block */
+  .kanban-column {
+    width: 45%;
+    padding: 20px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+  }
+  
+  .column-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+    background-color: #4e4e4e;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  
+  /* Individual task card styling */
+  .kanban-card {
+    background-color: #f7f3f0;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+  }
+  
+  .task-header {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  
+  .task-info {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  
+  .start-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .backend-tag {
+    background-color: #6a5e4d;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  
+  .arrow-icon {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 18px;
+    color: #007BFF;
+    cursor: pointer;
+  }
+  
+  /* Scroll indicator */
+  .scroll-indicator {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #333;
+  }
+  
+  /* Styling for the start and backend buttons */
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+  }
+  
+  .start-button {
+    background-color: #6a5e4d;
+    color: white;
+    padding: 10px;
+    margin-top: 10px;
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .backend-tag {
+    background-color: #6a5e4d;
+    color: white;
+    padding: 5px;
+    text-align: center;
+    border-radius: 5px;
+    margin-top: 5px;
+  }
