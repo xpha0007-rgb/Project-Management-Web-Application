@@ -5,6 +5,8 @@ import CreateTask from './CreateTask';
 import EditTask from './EditTask';
 import Login from './Login';
 import ProtectedRoute from './ProtectedRoute';
+import CreateSprint from './CreateSprint';
+import SprintBacklog from './SprintBacklog';
 
 function App() {
   return (
@@ -37,6 +39,11 @@ function App() {
             </ProtectedRoute>
           } 
         />
+        <Route path="/" element={<ProductBacklogAdmin />} />
+        <Route path="/create-task" element={<CreateTask />} />
+        <Route path ="/edit-task/:id" element={<EditTask />}/>
+        <Route path = "/sprint-backlog" element = {<SprintBacklog/>}/>
+        <Route path ="/create-sprint/" element={<CreateSprint />}/>
       </Routes>
     </Router>
   );
