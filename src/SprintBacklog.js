@@ -62,13 +62,14 @@ const SprintBacklog = () => {
               <div className="sprint-box-container">
                   {sprints.map((sprint, index) => (
                       <button 
-                        className="sprint-box" 
-                        key={index}>
-                          <div>Sprint: {sprint.sprintName}</div>
-                          <div>Start Date: {formatDate(sprint.startDate)}</div>
-                          <div>End Date: {formatDate(sprint.endDate)}</div>
-                          <div>Status: {sprint.sprintStatus}</div>
-                      </button>
+                      className="sprint-box" 
+                      onClick={() => navigate(`/kanbanboard/${sprint._id}`)}
+                      key={index}>
+                        <div>Sprint: {sprint.sprintName}</div>
+                        <div>Start Date: {formatDate(sprint.startDate)}</div>
+                        <div>End Date: {formatDate(sprint.endDate)}</div>
+                        <div>Status: {sprint.sprintStatus}</div>
+                    </button>
                   ))}
               </div>
           </div>
