@@ -7,7 +7,7 @@ import './CreateSprint.css';
 const CreateSprint = () => {
   const navigate = useNavigate()
   const [sprintName, setSprintName] = useState('');
-  const [status, setSprintStatus] = useState('Not started');
+  const [sprintStatus, setSprintStatus] = useState('Not started');
   const [startDate, setSprintStartDate] = useState('');
   const [endDate, setSprintEndDate] = useState('');
   const [error, setError] = useState('');
@@ -16,18 +16,38 @@ const CreateSprint = () => {
   const closePopup = () => {
     setShowPopup(false);
   };
+  
+  const handleCreateSprint = async () => {
 
-  const handleCreateSprint = (e) => {
-    
     if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
       setError('End date cannot be earlier than start date.');
       setShowPopup(true);
       return;
     }
 
-    navigate('/');
-    console.log("Sprint Created");
+    const sprintData = {
+      sprintName: sprintName,
+      startDate: startDate,
+      endDate: endDate,
+      sprintStatus: sprintStatus,
+      };
+
+    try {
+        const response = await axios.post('http://localhost:5000/sprint/add', sprintData, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        console.log('Sprint saved successfully:', response.data);
+        alert('Sprint saved successfully!');
+        navigate('/sprint-backlog');
+    } catch (error) {
+        console.error('Error saving Sprint:', error);
+        alert('Failed to save the Sprint. Please check the console for errors.');
+    }
   };
+
 
   return (
     <div className="create-sprint-wrapper">
@@ -47,7 +67,7 @@ const CreateSprint = () => {
             
             <div className="sprint-field-container">
                 <label>Status:</label>
-                <select value={status} onChange={(e) => setSprintStatus(e.target.value)}>
+                <select value={sprintStatus} onChange={(e) => setSprintStatus(e.target.value)}>
                 <option value="Not started">Not started</option>
                 <option value="In progress">In progress</option>
                 <option value="Completed">Completed</option>
