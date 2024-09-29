@@ -8,6 +8,7 @@ import ProtectedRoute from './ProtectedRoute';
 import CreateSprint from './CreateSprint';
 import SprintBacklog from './SprintBacklog';
 import History from './History';
+import KanbanBoard from './KanbanBoard';
 
 function App() {
   return (
@@ -43,8 +44,9 @@ function App() {
         <Route path="/" element={<ProductBacklogAdmin />} />
         <Route path="/create-task" element={<CreateTask />} />
         <Route path ="/edit-task/:id" element={<EditTask />}/>
-        <Route path = "/sprint-backlog" element = {<SprintBacklog/>}/>
+        <Route path ="/sprint-backlog" element = {<SprintBacklog/>}/>
         <Route path ="/create-sprint/" element={<CreateSprint />}/>
+        <Route path ="/kanbanBoard/" element={<KanbanBoard />}/>
         <Route 
           path="/history" 
           element={
