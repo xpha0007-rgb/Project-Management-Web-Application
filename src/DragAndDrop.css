@@ -1,113 +1,64 @@
-/* General layout of the Kanban board */
-.sprint-backlog-container {
+.kanban-container {
+    padding: 20px;
+  }
+  
+  .sprint-name {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  
+  .kanban-board {
     display: flex;
     justify-content: space-around;
-    align-items: flex-start;
-    padding: 20px;
-    height: 100vh;
-    background-color: #ffffff;
+    gap: 20px;
   }
   
-  /* Styling for each column block */
   .kanban-column {
-    width: 45%;
+    background-color: #ffffff;
     padding: 20px;
-    background-color: #948f8f;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    overflow-y: auto;
-  }
-  
-  .column-header {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 15px;
-    text-align: center;
-    background-color: #af9595;
-    color: white;
-    padding: 10px;
     border-radius: 8px;
+    width: 30%;
+    min-height: 750px;
   }
   
-  /* Individual task card styling */
-  .kanban-card {
-    background-color: #f7f3f0;
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    position: relative;
+  .not-started {
+    background-color: #867676;
   }
   
-  .task-header {
-    font-size: 16px;
-    margin-bottom: 8px;
-    color: #333;
+  .in-progress {
+    background-color: #d8b16b;
   }
   
-  .task-info {
-    font-size: 14px;
-    margin-bottom: 5px;
+  .completed {
+    background-color: #9cb384;
   }
   
-  .start-button {
-    background-color: #4CAF50;
-    color: white;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  .backend-tag {
-    background-color: #6a5e4d;
-    color: white;
-    padding: 5px 10px;
-    border-radius: 3px;
-    display: inline-block;
-    font-size: 12px;
-    margin-top: 10px;
-  }
-  
-  .arrow-icon {
-    position: absolute;
-    right: 10px;
-    top: 10px;
-    font-size: 18px;
-    color: #007BFF;
-    cursor: pointer;
-  }
-  
-  /* Scroll indicator */
-  .scroll-indicator {
-    text-align: center;
-    margin-top: 10px;
-    font-size: 12px;
-    color: #333;
-  }
-  
-  /* Styling for the start and backend buttons */
-  button {
-    cursor: pointer;
-    border: none;
-    border-radius: 5px;
-  }
-  
-  .start-button {
-    background-color: #6a5e4d;
-    color: white;
-    padding: 10px;
-    margin-top: 10px;
-    display: block;
-    width: 100%;
-    text-align: center;
-  }
-  
-  .backend-tag {
-    background-color: #6a5e4d;
-    color: white;
+  .kanban-column h3 {
+    background-color: white;
+    color: black;
     padding: 5px;
+    border-radius: 4px;
     text-align: center;
-    border-radius: 5px;
-    margin-top: 5px;
   }
+  
+  .task-card {
+    background-color: white;
+    color: black;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .task-card:hover {
+    transform: scale(1.03);
+  }
+  
+  .task-card h4 {
+    margin: 0;
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+  
