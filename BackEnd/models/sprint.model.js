@@ -19,7 +19,7 @@ const sprintSchema = new Schema({
     sprintStatus: {
         type: String,
         required: true, 
-        enum: ['Not started', 'Active', 'Completed'], 
+        enum: ['Not started', 'In progress', 'Completed'], 
         default: 'Not started'
     }
     
