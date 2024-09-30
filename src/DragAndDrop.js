@@ -6,6 +6,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 const DragAndDrop = () => {
     const [tasks, setTasks] = useState([]); // Tasks available for dragging
     const [todoTasks, setTodoTasks] = useState([]); // Tasks in the sprint's to-do list
+    const [currentSprint, setCurrentSprint] = useState(null);
     const navigate = useNavigate();
     const { id } = useParams();
   
@@ -19,6 +20,7 @@ const DragAndDrop = () => {
           // Fetch the current sprint to get its tasks
           const sprintResponse = await axios.get(`http://localhost:5000/sprint/${id}`);
           const currentSprintData = sprintResponse.data;
+          setCurrentSprint(currentSprintData);
   
           // Fetch all sprints to check for tasks already assigned to other sprints
           const allSprintsResponse = await axios.get('http://localhost:5000/sprint');
@@ -99,9 +101,68 @@ const DragAndDrop = () => {
       }
     };
   
+    const handleForceStart = async () => {
+      const today = new Date().toISOString().split('T')[0];
+      try {
+        const username = localStorage.getItem('username');
+        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+          { 
+            ...currentSprint,
+            startDate: today,
+            sprintStatus: 'In progress'
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'username': username,
+            },
+          }
+        );
+        setCurrentSprint({...currentSprint, startDate: today, sprintStatus: 'In progress'});
+        alert('Sprint force started successfully!');
+      } catch (error) {
+        console.error('Error force starting sprint:', error);
+        alert('Failed to force start the sprint. Please check the console for errors.');
+      }
+    };
+
+    const handleForceEnd = async () => {
+      const today = new Date().toISOString().split('T')[0];
+      try {
+        const username = localStorage.getItem('username');
+        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+          { 
+            ...currentSprint,
+            endDate: today,
+            sprintStatus: 'Completed'
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'username': username,
+            },
+          }
+        );
+        setCurrentSprint({...currentSprint, endDate: today, sprintStatus: 'Completed'});
+        alert('Sprint force ended successfully!');
+      } catch (error) {
+        console.error('Error force ending sprint:', error);
+        alert('Failed to force end the sprint. Please check the console for errors.');
+      }
+    };
+
     return (
       <div className="dragdrop-container">
         <h1>Kanban Board for Sprint</h1>
+        {currentSprint && (
+          <div className="sprint-info">
+            <p>Start Date: {new Date(currentSprint.startDate).toLocaleDateString()}</p>
+            <p>End Date: {new Date(currentSprint.endDate).toLocaleDateString()}</p>
+            <p>Status: {currentSprint.sprintStatus}</p>
+            <button onClick={handleForceStart}>Force Start</button>
+            <button onClick={handleForceEnd}>Force End</button>
+          </div>
+        )}
         <div className="dragdrop-board">
           <div
             className="dragdrop-column not-started"
