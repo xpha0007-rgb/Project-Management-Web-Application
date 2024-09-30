@@ -31,7 +31,7 @@ const sprintSchema = new Schema({
         default: 'Not started'
     },
     tasks: {
-        type: [taskSchema], 
+        type: [String], 
         default: []
     }
     
