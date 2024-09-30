@@ -1,5 +1,5 @@
 const router = require('express').Router();
-let Sprint = require('../models/sprint.model');
+const Sprint = require('../models/sprint.model');
 const History = require('../models/history.model');
 const User = require('../models/user.model');
 const Admin = require('../models/admin.model');
@@ -65,6 +65,7 @@ router.route('/add').post((req, res) => {
         startDate,
         endDate,
         sprintStatus,
+        tasks
     });
 
     newSprint.save()
@@ -172,7 +173,6 @@ router.route('/saveTask/:id').put((req, res) => {
             });
         });
 });
-
 
 
 module.exports = router;
