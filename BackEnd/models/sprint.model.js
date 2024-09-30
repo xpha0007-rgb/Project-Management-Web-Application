@@ -21,6 +21,10 @@ const sprintSchema = new Schema({
         required: true, 
         enum: ['Not started', 'In progress', 'Completed'], 
         default: 'Not started'
+    },
+    tasks: {
+        type: [String], 
+        default: []
     }
     
 }, {
