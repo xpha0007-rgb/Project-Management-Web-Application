@@ -4,31 +4,50 @@ import './DragAndDrop.css';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const DragAndDrop = () => {
-    const [tasks, setTasks] = useState([]);
-    const [todoTasks, setTodoTasks] = useState([]);
+    const [tasks, setTasks] = useState([]); // Tasks available for dragging
+    const [todoTasks, setTodoTasks] = useState([]); // Tasks in the sprint's to-do list
     const navigate = useNavigate();
     const { id } = useParams();
   
     useEffect(() => {
-      const fetchTasks = async () => {
+      const fetchTasksAndSprints = async () => {
         try {
-          const response = await axios.get('http://localhost:5000/task');
-          setTasks(response.data);
+          // Fetch all tasks
+          const tasksResponse = await axios.get('http://localhost:5000/task');
+          const allTasks = tasksResponse.data;
   
+          // Fetch the current sprint to get its tasks
           const sprintResponse = await axios.get(`http://localhost:5000/sprint/${id}`);
-          const sprintData = sprintResponse.data;
+          const currentSprintData = sprintResponse.data;
   
-          const assignedTasks = response.data.filter(task => sprintData.tasks.includes(task._id));
-          const remainingTasks = response.data.filter(task => !sprintData.tasks.includes(task._id));
+          // Fetch all sprints to check for tasks already assigned to other sprints
+          const allSprintsResponse = await axios.get('http://localhost:5000/sprint');
+          const allSprints = allSprintsResponse.data;
   
-          setTodoTasks(assignedTasks);
-          setTasks(remainingTasks);
+          // Get the IDs of tasks already in other sprints
+          const tasksInOtherSprints = new Set();
+          allSprints.forEach(sprint => {
+            if (sprint._id !== id) {
+              sprint.tasks.forEach(taskId => tasksInOtherSprints.add(taskId));
+            }
+          });
+  
+          // Determine which tasks are already assigned to the current sprint
+          const assignedTasks = allTasks.filter(task => currentSprintData.tasks.includes(task._id));
+  
+          // Exclude tasks in the current sprint's to-do list from available tasks
+          const availableTasks = allTasks.filter(task => 
+            !tasksInOtherSprints.has(task._id) && !currentSprintData.tasks.includes(task._id)
+          );
+  
+          setTodoTasks(assignedTasks); // Tasks in current sprint's to-do list
+          setTasks(availableTasks); // Available tasks for dragging
         } catch (error) {
-          console.error('Error fetching tasks:', error);
+          console.error('Error fetching tasks or sprints:', error);
         }
       };
   
-      fetchTasks();
+      fetchTasksAndSprints();
     }, [id]);
   
     const handleDragStart = (e, task, sourceColumn) => {
@@ -58,7 +77,7 @@ const DragAndDrop = () => {
   
     const handleSave = async () => {
       const sprintData = {
-        tasks: todoTasks.map(task => task._id),  // Get the IDs of all tasks in the todoTasks array
+        tasks: todoTasks.map(task => task._id),
       };
   
       try {
@@ -156,4 +175,3 @@ const DragAndDrop = () => {
   };
   
   export default DragAndDrop;
-
