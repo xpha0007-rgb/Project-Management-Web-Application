@@ -28,11 +28,13 @@ const taskRouter = require('./BackEnd/routes/task');
 const adminRouter = require('./BackEnd/routes/admin');
 const sprintRouter = require('./BackEnd/routes/sprint');
 const historyRouter = require('./BackEnd/routes/history');
+const kanbanRouter = require('./BackEnd/routes/kanban')
 
 app.use('/task', taskRouter);
 app.use('/admin', adminRouter);
 app.use('/sprint', sprintRouter);
 app.use('/history', historyRouter);
+app.use('/KabanBoard/:id', kanbanRouter);
 
 // Starting the server
 app.listen(port, () => {
