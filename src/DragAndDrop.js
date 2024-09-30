@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import axios from 'axios';
-import './KanbanBoard.css';
 import './DragAndDrop.css';
+import './ProductBacklogAdmin.css'
 
 const DragAndDrop = () => {
     const [tasks, setTasks] = useState([]);
@@ -25,22 +26,38 @@ const DragAndDrop = () => {
     };
 
     return (
-        <div className="kanban-container">
+        <div className="dragdrop-container">
           <h1>Kanban Board for Sprint </h1>
-          <div className="kanban-board">
-            <div className="kanban-column not-started">
+          <div className="dragdrop-board">
+            <div className="dragdrop-column not-started">
               <h3>Task</h3>
-                {tasks.map((task, index) => (
-                          <button 
-                          className="task-box" 
-                          key={index}>
+                
+              {tasks.map((task, index) => (
+                        <button 
+                        className="dragdrop-box" 
+                        key={index}>
                           <div className="task-name">Task Name: {task.name}</div>
-                          <div className="story-point">Story Point: {task.story_point}</div>
-                        </button>
-                      ))}
+                        <div className="story-point">Story Point: {task.story_point}</div>
+                        <div className="tags-box">
+                          {task.tags && task.tags.length > 0 ? (
+                            task.tags.map((tag, tagIndex) => (
+                              <span key={tagIndex} className="tag">
+                                {tag}
+                              </span>
+                            ))
+                          ) : (
+                            <span>No Tags</span>
+                          )}
+                        </div>
+                      </button>
+                    ))}
+
             </div>
-            <div className="kanban-column completed">
+            <div className="dragdrop-column in-progress">
               <h3>Sprint To-do</h3>
+              
+
+              
             </div>
           </div>
         </div>
