@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
 const taskSchema = require('./task.model');
-<<<<<<< HEAD
-=======
-
->>>>>>> 300aad9e1a55c860224c8dc7cc1af6c9e8f0646a
 const Schema = mongoose.Schema;
 
 const sprintSchema = new Schema({
