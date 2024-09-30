@@ -94,3 +94,22 @@
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
   transition: background-color 0.3s ease;
 }
+
+.force-buttons {
+  position: fixed;
+  bottom: 20px;      
+  left: 20px;        
+}
+
+.force-buttons button {
+  padding: 10px 20px;
+  background-color: #F5F5DC;
+  color: black;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 10px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}

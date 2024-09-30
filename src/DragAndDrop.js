@@ -102,7 +102,7 @@ const DragAndDrop = () => {
     };
   
     const handleForceStart = async () => {
-      const today = new Date().toISOString().split('T')[0];
+      const today = new Date().toLocaleDateString('en-CA');
       try {
         const username = localStorage.getItem('username');
         await axios.put(`http://localhost:5000/sprint/update/${id}`, 
@@ -120,6 +120,7 @@ const DragAndDrop = () => {
         );
         setCurrentSprint({...currentSprint, startDate: today, sprintStatus: 'In progress'});
         alert('Sprint force started successfully!');
+        navigate('/sprint-backlog');
       } catch (error) {
         console.error('Error force starting sprint:', error);
         alert('Failed to force start the sprint. Please check the console for errors.');
@@ -127,7 +128,7 @@ const DragAndDrop = () => {
     };
 
     const handleForceEnd = async () => {
-      const today = new Date().toISOString().split('T')[0];
+      const today = new Date().toLocaleDateString('en-CA');
       try {
         const username = localStorage.getItem('username');
         await axios.put(`http://localhost:5000/sprint/update/${id}`, 
@@ -145,6 +146,7 @@ const DragAndDrop = () => {
         );
         setCurrentSprint({...currentSprint, endDate: today, sprintStatus: 'Completed'});
         alert('Sprint force ended successfully!');
+        navigate('/sprint-backlog');
       } catch (error) {
         console.error('Error force ending sprint:', error);
         alert('Failed to force end the sprint. Please check the console for errors.');
@@ -159,8 +161,6 @@ const DragAndDrop = () => {
             <p>Start Date: {new Date(currentSprint.startDate).toLocaleDateString()}</p>
             <p>End Date: {new Date(currentSprint.endDate).toLocaleDateString()}</p>
             <p>Status: {currentSprint.sprintStatus}</p>
-            <button onClick={handleForceStart}>Force Start</button>
-            <button onClick={handleForceEnd}>Force End</button>
           </div>
         )}
         <div className="dragdrop-board">
@@ -231,6 +231,10 @@ const DragAndDrop = () => {
         >
           Save Changes
         </button>
+        <div className="force-buttons">
+          <button onClick={handleForceStart}>Force Start</button>
+          <button onClick={handleForceEnd}>Force End</button>
+          </div>
       </div>
     );
   };
