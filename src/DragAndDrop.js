@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './DragAndDrop.css';
+import { useNavigate } from 'react-router-dom';
 
 const DragAndDrop = () => {
   const [tasks, setTasks] = useState([]);
   const [todoTasks, setTodoTasks] = useState([]);
+  const navigate = useNavigate()
 
   useEffect(() => {
       axios.get('http://localhost:5000/task')
@@ -105,6 +107,13 @@ const DragAndDrop = () => {
                   ))}
               </div>
           </div>
+          <button
+            className="save-changes-dragdrop"
+            id="save-changes-dragdrop"
+            onClick={() => navigate('/sprint-backlog')}
+          >
+            Save Changes
+          </button>
       </div>
   );
 };
