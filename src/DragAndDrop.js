@@ -4,143 +4,235 @@ import './DragAndDrop.css';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const DragAndDrop = () => {
-  const [tasks, setTasks] = useState([]);
-  const [todoTasks, setTodoTasks] = useState([]);
-  const navigate = useNavigate()
-  const { id } = useParams();
-
-  useEffect(() => {
-      axios.get('http://localhost:5000/task')
-          .then(response => {
-              setTasks(response.data);
-          })
-          .catch(error => {
-              console.error('Error fetching tasks:', error);
+    const [tasks, setTasks] = useState([]); // Tasks available for dragging
+    const [todoTasks, setTodoTasks] = useState([]); // Tasks in the sprint's to-do list
+    const [currentSprint, setCurrentSprint] = useState(null);
+    const navigate = useNavigate();
+    const { id } = useParams();
+  
+    useEffect(() => {
+      const fetchTasksAndSprints = async () => {
+        try {
+          // Fetch all tasks
+          const tasksResponse = await axios.get('http://localhost:5000/task');
+          const allTasks = tasksResponse.data;
+  
+          // Fetch the current sprint to get its tasks
+          const sprintResponse = await axios.get(`http://localhost:5000/sprint/${id}`);
+          const currentSprintData = sprintResponse.data;
+          setCurrentSprint(currentSprintData);
+  
+          // Fetch all sprints to check for tasks already assigned to other sprints
+          const allSprintsResponse = await axios.get('http://localhost:5000/sprint');
+          const allSprints = allSprintsResponse.data;
+  
+          // Get the IDs of tasks already in other sprints
+          const tasksInOtherSprints = new Set();
+          allSprints.forEach(sprint => {
+            if (sprint._id !== id) {
+              sprint.tasks.forEach(taskId => tasksInOtherSprints.add(taskId));
+            }
           });
-  }, []);
-
-  const handleDragStart = (e, task, sourceColumn) => {
+  
+          // Determine which tasks are already assigned to the current sprint
+          const assignedTasks = allTasks.filter(task => currentSprintData.tasks.includes(task._id));
+  
+          // Exclude tasks in the current sprint's to-do list from available tasks
+          const availableTasks = allTasks.filter(task => 
+            !tasksInOtherSprints.has(task._id) && !currentSprintData.tasks.includes(task._id)
+          );
+  
+          setTodoTasks(assignedTasks); // Tasks in current sprint's to-do list
+          setTasks(availableTasks); // Available tasks for dragging
+        } catch (error) {
+          console.error('Error fetching tasks or sprints:', error);
+        }
+      };
+  
+      fetchTasksAndSprints();
+    }, [id]);
+  
+    const handleDragStart = (e, task, sourceColumn) => {
       e.dataTransfer.setData('task', JSON.stringify(task));
       e.dataTransfer.setData('sourceColumn', sourceColumn);
-  };
-
-  const handleDrop = (e, destinationColumn) => {
+    };
+  
+    const handleDrop = (e, destinationColumn) => {
       e.preventDefault();
       const task = JSON.parse(e.dataTransfer.getData('task'));
       const sourceColumn = e.dataTransfer.getData('sourceColumn');
-
+  
       if (sourceColumn !== destinationColumn) {
-          if (destinationColumn === 'todoTasks') {
-              setTodoTasks([...todoTasks, task]);
-              setTasks(tasks.filter(t => t._id !== task._id));
-          } else if (destinationColumn === 'tasks') {
-              setTasks([...tasks, task]);
-              setTodoTasks(todoTasks.filter(t => t._id !== task._id));
-          }
+        if (destinationColumn === 'todoTasks') {
+          setTodoTasks([...todoTasks, task]);
+          setTasks(tasks.filter(t => t._id !== task._id));
+        } else if (destinationColumn === 'tasks') {
+          setTasks([...tasks, task]);
+          setTodoTasks(todoTasks.filter(t => t._id !== task._id));
+        }
       }
-  };
-
-  const handleDragOver = (e) => {
+    };
+  
+    const handleDragOver = (e) => {
       e.preventDefault();
-  };
-
-  const handleSave = async () => {
-    const sprintData = {
-        tasks: todoTasks.map(task => task._id),  // Get the IDs of all tasks in the todoTasks array
+    };
+  
+    const handleSave = async () => {
+      const sprintData = {
+        tasks: todoTasks.map(task => task._id),
+      };
+  
+      try {
+        const username = localStorage.getItem('username'); // Get username from localStorage
+        const response = await axios.put(`http://localhost:5000/sprint/saveTask/${id}`, sprintData, {
+          headers: {
+            'Content-Type': 'application/json',
+            'username': username,
+          },
+        });
+  
+        console.log('Sprint updated successfully:', response.data);
+        alert('Sprint updated successfully!');
+  
+        navigate('/sprint-backlog'); 
+      } catch (error) {
+        console.error('Error updating sprint:', error);
+        alert('Failed to update the sprint. Please check the console for errors.');
+      }
+    };
+  
+    const handleForceStart = async () => {
+      const today = new Date().toISOString().split('T')[0];
+      try {
+        const username = localStorage.getItem('username');
+        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+          { 
+            ...currentSprint,
+            startDate: today,
+            sprintStatus: 'In progress'
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'username': username,
+            },
+          }
+        );
+        setCurrentSprint({...currentSprint, startDate: today, sprintStatus: 'In progress'});
+        alert('Sprint force started successfully!');
+      } catch (error) {
+        console.error('Error force starting sprint:', error);
+        alert('Failed to force start the sprint. Please check the console for errors.');
+      }
     };
 
-    try {
-      const username = localStorage.getItem('username'); // Get username from localStorage
-      const response = await axios.put(`http://localhost:5000/sprint/saveTask/${id}`, sprintData, {
-        headers: {
-          'Content-Type': 'application/json',
-          'username': username,
-        },
-      });
+    const handleForceEnd = async () => {
+      const today = new Date().toISOString().split('T')[0];
+      try {
+        const username = localStorage.getItem('username');
+        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+          { 
+            ...currentSprint,
+            endDate: today,
+            sprintStatus: 'Completed'
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'username': username,
+            },
+          }
+        );
+        setCurrentSprint({...currentSprint, endDate: today, sprintStatus: 'Completed'});
+        alert('Sprint force ended successfully!');
+      } catch (error) {
+        console.error('Error force ending sprint:', error);
+        alert('Failed to force end the sprint. Please check the console for errors.');
+      }
+    };
 
-      console.log('Sprint updated successfully:', response.data);
-      alert('Sprint updated successfully!');
-      navigate('/sprint-backlog'); // Redirect to the sprint backlog page after saving
-    } catch (error) {
-      console.error('Error updating sprint:', error);
-      alert('Failed to update the sprint. Please check the console for errors.');
-    }
-  };
-
-
-  return (
+    return (
       <div className="dragdrop-container">
-          <h1>Kanban Board for Sprint</h1>
-          <div className="dragdrop-board">
-              <div
-                  className="dragdrop-column not-started"
-                  onDrop={(e) => handleDrop(e, 'tasks')}
-                  onDragOver={handleDragOver}
-              >
-                  <h3>Task</h3>
-                  {tasks.map((task, index) => (
-                      <div
-                          className="dragdrop-box"
-                          key={index}
-                          draggable
-                          onDragStart={(e) => handleDragStart(e, task, 'tasks')}
-                      >
-                          <div className="dragdrop-task-name">Task Name: {task.name}</div>
-                          <div className="dragdrop-story-point">Story Point: {task.story_point}</div>
-                          <div className="dragdrop-tags-box">
-                              {task.tags && task.tags.length > 0 ? (
-                                  task.tags.map((tag, tagIndex) => (
-                                      <span key={tagIndex} className="tag">
-                                          {tag}
-                                      </span>
-                                  ))
-                              ) : (
-                                  <span>No Tags</span>
-                              )}
-                          </div>
-                      </div>
-                  ))}
-              </div>
-
-              <div
-                  className="dragdrop-column in-progress"
-                  onDrop={(e) => handleDrop(e, 'todoTasks')}
-                  onDragOver={handleDragOver}
-              >
-                  <h3>Sprint To-do</h3>
-                  {todoTasks.map((task, index) => (
-                      <div
-                          className="dragdrop-box"
-                          key={index}
-                          draggable
-                          onDragStart={(e) => handleDragStart(e, task, 'todoTasks')}
-                      >
-                          <div className="dragdrop-task-name">Task Name: {task.name}</div>
-                          <div className="dragdrop-story-point">Story Point: {task.story_point}</div>
-                          <div className="dragdrop-tags-box">
-                              {task.tags && task.tags.length > 0 ? (
-                                  task.tags.map((tag, tagIndex) => (
-                                      <span key={tagIndex} className="tag">
-                                          {tag}
-                                      </span>
-                                  ))
-                              ) : (
-                                  <span>No Tags</span>
-                              )}
-                          </div>
-                      </div>
-                  ))}
-              </div>
+        <h1>Kanban Board for Sprint</h1>
+        {currentSprint && (
+          <div className="sprint-info">
+            <p>Start Date: {new Date(currentSprint.startDate).toLocaleDateString()}</p>
+            <p>End Date: {new Date(currentSprint.endDate).toLocaleDateString()}</p>
+            <p>Status: {currentSprint.sprintStatus}</p>
+            <button onClick={handleForceStart}>Force Start</button>
+            <button onClick={handleForceEnd}>Force End</button>
           </div>
-          <button
-            className="save-changes-dragdrop"
-            id="save-changes-dragdrop"
-            onClick={handleSave}>
-            Save Changes
-          </button>
+        )}
+        <div className="dragdrop-board">
+          <div
+            className="dragdrop-column not-started"
+            onDrop={(e) => handleDrop(e, 'tasks')}
+            onDragOver={handleDragOver}
+          >
+            <h3>Task</h3>
+            {tasks.map((task, index) => (
+              <div
+                className="dragdrop-box"
+                key={index}
+                draggable
+                onDragStart={(e) => handleDragStart(e, task, 'tasks')}
+              >
+                <div className="dragdrop-task-name">Task Name: {task.name}</div>
+                <div className="dragdrop-story-point">Story Point: {task.story_point}</div>
+                <div className="dragdrop-tags-box">
+                  {task.tags && task.tags.length > 0 ? (
+                    task.tags.map((tag, tagIndex) => (
+                      <span key={tagIndex} className="tag">
+                        {tag}
+                      </span>
+                    ))
+                  ) : (
+                    <span>No Tags</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+  
+          <div
+            className="dragdrop-column in-progress"
+            onDrop={(e) => handleDrop(e, 'todoTasks')}
+            onDragOver={handleDragOver}
+          >
+            <h3>Sprint To-do</h3>
+            {todoTasks.map((task, index) => (
+              <div
+                className="dragdrop-box"
+                key={index}
+                draggable
+                onDragStart={(e) => handleDragStart(e, task, 'todoTasks')}
+              >
+                <div className="dragdrop-task-name">Task Name: {task.name}</div>
+                <div className="dragdrop-story-point">Story Point: {task.story_point}</div>
+                <div className="dragdrop-tags-box">
+                  {task.tags && task.tags.length > 0 ? (
+                    task.tags.map((tag, tagIndex) => (
+                      <span key={tagIndex} className="tag">
+                        {tag}
+                      </span>
+                    ))
+                  ) : (
+                    <span>No Tags</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <button
+          className="save-changes-dragdrop"
+          id="save-changes-dragdrop"
+          onClick={handleSave}
+        >
+          Save Changes
+        </button>
       </div>
-  );
-};
-
-export default DragAndDrop;
-
+    );
+  };
+  
+  export default DragAndDrop;
