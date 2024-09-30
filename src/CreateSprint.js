@@ -19,34 +19,66 @@ const CreateSprint = () => {
   };
   
   const handleCreateSprint = async () => {
-
     if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
-      setError('End date cannot be earlier than start date.');
-      setShowPopup(true);
-      return;
+        setError('End date cannot be earlier than start date.');
+        setShowPopup(true);
+        return;
     }
 
-    const sprintData = {
-      sprintName: sprintName,
-      startDate: startDate,
-      endDate: endDate,
-      sprintStatus: sprintStatus,
-      username: username,
-      };
-
-      try {
-        const response = await axios.post('http://localhost:5000/sprint/add', sprintData, {
+    // Fetch existing sprints from the backend
+    try {
+        const response = await axios.get('http://localhost:5000/sprint', {
             headers: {
                 'Content-Type': 'application/json',
-                'username': username,  // Pass username in headers
+                'username': username,
             },
         });
 
-        console.log('Sprint saved successfully:', response.data);
+        const existingSprints = response.data;
+
+        // Check if the new sprint overlaps with any existing sprints
+        const hasOverlap = existingSprints.some(sprint => {
+            const existingStartDate = new Date(sprint.startDate);
+            const existingEndDate = new Date(sprint.endDate);
+            const newStartDate = new Date(startDate);
+            const newEndDate = new Date(endDate);
+
+            // Check if the new sprint overlaps with an existing sprint
+            return (
+                (newStartDate >= existingStartDate && newStartDate <= existingEndDate) || // New start date is within an existing sprint
+                (newEndDate >= existingStartDate && newEndDate <= existingEndDate) ||     // New end date is within an existing sprint
+                (newStartDate <= existingStartDate && newEndDate >= existingEndDate)      // New sprint completely overlaps an existing sprint
+            );
+        });
+
+        if (hasOverlap) {
+            setError('The new sprint overlaps with an existing sprint.');
+            setShowPopup(true);
+            return;
+        }
+
+        // If no overlap, create the new sprint
+        const sprintData = {
+            sprintName: sprintName,
+            startDate: startDate,
+            endDate: endDate,
+            sprintStatus: sprintStatus,
+            username: username,
+        };
+
+        const saveResponse = await axios.post('http://localhost:5000/sprint/add', sprintData, {
+            headers: {
+                'Content-Type': 'application/json',
+                'username': username,
+            },
+        });
+
+        console.log('Sprint saved successfully:', saveResponse.data);
         alert('Sprint saved successfully!');
         navigate('/sprint-backlog');
+
     } catch (error) {
-        console.error('Error saving Sprint:', error);
+        console.error('Error checking or saving sprint:', error);
         alert('Failed to save the Sprint. Please check the console for errors.');
     }
 };
