@@ -26,19 +26,27 @@ const SprintBacklog = () => {
 
   const checkAndUpdateSprintStatus = (sprints) => {
     const today = new Date();
-    // Normalize today's date to 'YYYY-MM-DD' format
-    const todayString = today.toISOString().split('T')[0];
+    const todayString = today.toISOString().split('T')[0]; // Normalize today's date to 'YYYY-MM-DD' format
 
     return sprints.map(sprint => {
       const startDate = new Date(sprint.startDate);
-      const startDateString = startDate.toISOString().split('T')[0]; // Normalize start date to 'YYYY-MM-DD' format
+      const startDateString = startDate.toISOString().split('T')[0]; // Normalize start date
+      const endDate = new Date(sprint.endDate);
+      const endDateString = endDate.toISOString().split('T')[0]; // Normalize end date
+
+      let updatedSprint = { ...sprint };
 
       if (startDateString === todayString && sprint.sprintStatus === 'Not started') {
-        // Update the sprint status to 'In progress'
-        updateSprintStatus(sprint._id, 'In progress'); // Call function to update status in the backend
-        return { ...sprint, sprintStatus: 'In progress' }; // Update status for frontend display
+        updatedSprint.sprintStatus = 'In progress';
+        updateSprintStatus(sprint._id, 'In progress');
+      } 
+      
+      if (endDateString === todayString && sprint.sprintStatus !== 'Completed') {
+        updatedSprint.sprintStatus = 'Completed';
+        updateSprintStatus(sprint._id, 'Completed');
       }
-      return sprint; // Return unchanged sprint if no update is necessary
+
+      return updatedSprint;
     });
   };
 
