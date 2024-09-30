@@ -64,7 +64,7 @@ router.route('/add').post((req, res) => {
         startDate,
         endDate,
         sprintStatus,
-        tasks
+        // tasks
     });
 
     newSprint.save()
@@ -143,34 +143,34 @@ router.route('/update/:id').put((req, res) => {
         .catch(err => res.status(400).json('Error finding sprint: ' + err));
 });
 
-router.route('/saveTask/:id').put((req, res) => {
-    Sprint.findById(req.params.id)
-        .then(sprint => {
-            if (!sprint) return res.status(404).json('Sprint not found');
+// router.route('/saveTask/:id').put((req, res) => {
+//     Sprint.findById(req.params.id)
+//         .then(sprint => {
+//             if (!sprint) return res.status(404).json('Sprint not found');
 
-            sprint.tasks = req.body.tasks || sprint.tasks;
+//             sprint.tasks = req.body.tasks || sprint.tasks;
 
-            sprint.save()
-                .then(updatedSprint => {
-                    res.json({
-                        message: 'Sprint updated successfully',
-                        updatedSprint: updatedSprint
-                    });
-                })
-                .catch(error => {
-                    res.status(500).json({
-                        message: 'Error saving sprint',
-                        error: error.message
-                    });
-                });
-        })
-        .catch(error => {
-            res.status(500).json({
-                message: 'Error finding sprint',
-                error: error.message
-            });
-        });
-});
+//             sprint.save()
+//                 .then(updatedSprint => {
+//                     res.json({
+//                         message: 'Sprint updated successfully',
+//                         updatedSprint: updatedSprint
+//                     });
+//                 })
+//                 .catch(error => {
+//                     res.status(500).json({
+//                         message: 'Error saving sprint',
+//                         error: error.message
+//                     });
+//                 });
+//         })
+//         .catch(error => {
+//             res.status(500).json({
+//                 message: 'Error finding sprint',
+//                 error: error.message
+//             });
+//         });
+// });
 
 
 module.exports = router;
