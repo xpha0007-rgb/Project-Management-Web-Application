@@ -5,20 +5,20 @@ import axios from 'axios';
 import './CreateSprint.css';
 
 const CreateSprint = () => {
-  const navigate = useNavigate()
-  const [sprintName, setSprintName] = useState('');
-  const [sprintStatus, setSprintStatus] = useState('Not started');
-  const [startDate, setSprintStartDate] = useState('');
-  const [endDate, setSprintEndDate] = useState('');
-  const [error, setError] = useState('');
-  const [showPopup, setShowPopup] = useState(false);
-  const username = localStorage.getItem('username');
+    const navigate = useNavigate()
+    const [sprintName, setSprintName] = useState('');
+    const [sprintStatus, setSprintStatus] = useState('Not started');
+    const [startDate, setSprintStartDate] = useState('');
+    const [endDate, setSprintEndDate] = useState('');
+    const [error, setError] = useState('');
+    const [showPopup, setShowPopup] = useState(false);
+    const username = localStorage.getItem('username');
 
-  const closePopup = () => {
+    const closePopup = () => {
     setShowPopup(false);
-  };
-  
-  const handleCreateSprint = async () => {
+    };
+
+const handleCreateSprint = async () => {
     if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
         setError('End date cannot be earlier than start date.');
         setShowPopup(true);
@@ -84,7 +84,7 @@ const CreateSprint = () => {
 };
 
 
-  return (
+return (
     <div className="create-sprint-wrapper">
         <div className="create-sprint-container">
         <h2>Create Sprint</h2>
@@ -133,17 +133,17 @@ const CreateSprint = () => {
             <button type="submit" className="create-sprint-button" onClick={handleCreateSprint}>Create Sprint</button>
 
             {showPopup && (
-              <div className="popup-overlay">
+                <div className="popup-overlay">
                 <div className="popup-content">
-                  <p>{error}</p>
-                  <button onClick={closePopup}>Close</button>
+                    <p>{error}</p>
+                    <button onClick={closePopup}>Close</button>
                 </div>
-              </div>
+                </div>
             )}
             
         </div>
     </div>
-  );
+    );
 };
 
 export default CreateSprint;

@@ -19,12 +19,12 @@ const HistoryLog = () => {
 
     // Function to handle going back to ProductBacklog
     const handleBackClick = () => {
-        navigate('/');  // Navigate back to the ProductBacklog page
+        navigate('/');
     };
 
     return (
         <div className="history-log">
-            <h2>Activity Log</h2>
+            <h2>History Log</h2>
             
             {/* Back button */}
             <button className="back-button" onClick={handleBackClick}>
@@ -37,7 +37,7 @@ const HistoryLog = () => {
                         <th>Timestamp</th>
                         <th>Action</th>
                         <th>Resource</th>
-                        <th>Resource Name</th>
+                        <th>Changes</th>
                         <th>User ID</th>
                     </tr>
                 </thead>

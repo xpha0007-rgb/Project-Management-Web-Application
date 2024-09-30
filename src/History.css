@@ -21,19 +21,19 @@ th, td {
 }
 
 th {
-    background-color: #f4f4f4;
+    background-color: #ece0ba;
+}
+
+tbody tr {
+    background-color: #f8f6e1;
 }
 
 td {
     color: #333;
 }
 
-tr:nth-child(even) {
-    background-color: #f9f9f9;
-}
-
 .back-button {
-    background-color: #54472e;
+    background-color: #4c350c;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -44,5 +44,5 @@ tr:nth-child(even) {
 }
 
 .back-button:hover {
-    background-color: #c6913c;
+    background-color: #806b48;
 }
