@@ -58,12 +58,14 @@ router.route('/add').post((req, res) => {
     const startDate = Date.parse(req.body.startDate);
     const endDate = Date.parse(req.body.endDate);
     const sprintStatus = req.body.sprintStatus;
+    const tasks = [];
 
     const newSprint = new Sprint({
         sprintName,
         startDate,
         endDate,
         sprintStatus,
+        tasks
     });
 
     newSprint.save()
