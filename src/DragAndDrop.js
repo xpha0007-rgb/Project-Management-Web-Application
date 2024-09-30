@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './DragAndDrop.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const DragAndDrop = () => {
   const [tasks, setTasks] = useState([]);
   const [todoTasks, setTodoTasks] = useState([]);
   const navigate = useNavigate()
+  const { id } = useParams();
 
   useEffect(() => {
       axios.get('http://localhost:5000/task')
@@ -42,6 +43,30 @@ const DragAndDrop = () => {
   const handleDragOver = (e) => {
       e.preventDefault();
   };
+
+  const handleSave = async () => {
+    const sprintData = {
+        tasks: todoTasks.map(task => task._id),  // Get the IDs of all tasks in the todoTasks array
+    };
+
+    try {
+      const username = localStorage.getItem('username'); // Get username from localStorage
+      const response = await axios.put(`http://localhost:5000/sprint/saveTask/${id}`, sprintData, {
+        headers: {
+          'Content-Type': 'application/json',
+          'username': username,
+        },
+      });
+
+      console.log('Sprint updated successfully:', response.data);
+      alert('Sprint updated successfully!');
+      navigate('/sprint-backlog'); // Redirect to the sprint backlog page after saving
+    } catch (error) {
+      console.error('Error updating sprint:', error);
+      alert('Failed to update the sprint. Please check the console for errors.');
+    }
+  };
+
 
   return (
       <div className="dragdrop-container">
@@ -110,8 +135,7 @@ const DragAndDrop = () => {
           <button
             className="save-changes-dragdrop"
             id="save-changes-dragdrop"
-            onClick={() => navigate('/sprint-backlog')}
-          >
+            onClick={handleSave}>
             Save Changes
           </button>
       </div>
