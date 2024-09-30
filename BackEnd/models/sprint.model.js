@@ -21,11 +21,11 @@ const sprintSchema = new Schema({
         required: true, 
         enum: ['Not started', 'In progress', 'Completed'], 
         default: 'Not started'
-    }
-    // tasks: {
-    //     type: [taskSchema], 
-    //     default: []
-    // }
+    },
+    tasks: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Task' // 'Task' refers to the Task schema
+    }]
     
 }, {
     timestamps: true,
