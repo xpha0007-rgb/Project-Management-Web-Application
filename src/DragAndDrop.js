@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import axios from 'axios';
 import './DragAndDrop.css';
-import './ProductBacklogAdmin.css'
 
 const DragAndDrop = () => {
     const [tasks, setTasks] = useState([]);
@@ -36,9 +35,9 @@ const DragAndDrop = () => {
                         <button 
                         className="dragdrop-box" 
                         key={index}>
-                          <div className="task-name">Task Name: {task.name}</div>
-                        <div className="story-point">Story Point: {task.story_point}</div>
-                        <div className="tags-box">
+                          <div className="dragdrop-task-name">Task Name: {task.name}</div>
+                        <div className="dragdrop-story-point">Story Point: {task.story_point}</div>
+                        <div className="dragdrop-tags-box">
                           {task.tags && task.tags.length > 0 ? (
                             task.tags.map((tag, tagIndex) => (
                               <span key={tagIndex} className="tag">
