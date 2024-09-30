@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const taskSchema = require('./task.model')
 const Schema = mongoose.Schema;
 
 const sprintSchema = new Schema({
@@ -22,7 +23,7 @@ const sprintSchema = new Schema({
         default: 'Not started'
     },
     tasks: {
-        type: [String], 
+        type: [taskSchema], 
         default: []
     }
     
