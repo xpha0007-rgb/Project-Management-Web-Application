@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const taskSchema = require('./task.model');
 
 const Schema = mongoose.Schema;
 
