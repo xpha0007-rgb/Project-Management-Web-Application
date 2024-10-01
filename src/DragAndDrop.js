@@ -8,11 +8,14 @@ const DragAndDrop = () => {
     const [todoTasks, setTodoTasks] = useState([]); // Tasks in the sprint's to-do list
     const [currentSprint, setCurrentSprint] = useState(null);
     const navigate = useNavigate();
-    const { id } = useParams();
+    const { id } = useParams(); // Extract sprint ID from URL
   
     useEffect(() => {
       const fetchTasksAndSprints = async () => {
         try {
+          // Log the sprint ID to ensure it's being captured correctly
+          console.log('Sprint ID:', id);
+
           // Fetch all tasks
           const tasksResponse = await axios.get('http://localhost:5000/task');
           const allTasks = tasksResponse.data;
@@ -20,6 +23,7 @@ const DragAndDrop = () => {
           // Fetch the current sprint to get its tasks
           const sprintResponse = await axios.get(`http://localhost:5000/sprint/${id}`);
           const currentSprintData = sprintResponse.data;
+          console.log('Sprint Data:', currentSprintData); // Log sprint data
           setCurrentSprint(currentSprintData);
   
           // Fetch all sprints to check for tasks already assigned to other sprints
@@ -227,9 +231,9 @@ const DragAndDrop = () => {
         <div className="force-buttons">
           <button onClick={handleForceStart}>Force Start</button>
           <button onClick={handleForceEnd}>Force End</button>
-          </div>
+        </div>
       </div>
     );
-  };
-  
-  export default DragAndDrop;
+};
+
+export default DragAndDrop;

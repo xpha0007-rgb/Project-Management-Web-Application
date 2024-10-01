@@ -23,13 +23,11 @@ const sprintSchema = new Schema({
     },
     tasks: [{
         type: Schema.Types.ObjectId,
-        ref: 'Task' // 'Task' refers to the Task schema
+        ref: 'Task'
     }]
-    
 }, {
     timestamps: true,
 });
 
 const Sprint = mongoose.model('Sprint', sprintSchema);
-
 module.exports = Sprint;
