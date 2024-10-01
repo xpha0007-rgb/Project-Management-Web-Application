@@ -106,28 +106,28 @@ const DragAndDrop = () => {
     };
   
     const handleForceStart = async () => {
-      const today = new Date().toLocaleDateString('en-CA');
       try {
-        const username = localStorage.getItem('username');
-        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
-          { 
-            ...currentSprint,
-            startDate: today,
-            sprintStatus: 'In progress'
-          },
-          {
-            headers: {
-              'Content-Type': 'application/json',
-              'username': username,
-            },
-          }
-        );
-        setCurrentSprint({...currentSprint, startDate: today, sprintStatus: 'In progress'});
-        alert('Sprint force started successfully!');
-        navigate('/sprint-backlog');
+        // Fetch all sprints to check for overlaps
+        const sprintsResponse = await axios.get('http://localhost:5000/sprint');
+        const sprints = sprintsResponse.data;
+    
+        const today = new Date().toISOString().split('T')[0]; // Format: YYYY-MM-DD
+    
+        const hasOverlap = sprints.some(sprint => {
+          const sprintStartDate = new Date(sprint.startDate).toISOString().split('T')[0];
+          const sprintEndDate = new Date(sprint.endDate).toISOString().split('T')[0];
+    
+          return today >= sprintStartDate && today <= sprintEndDate;
+        });
+    
+        if (hasOverlap) {
+          alert('Cannot force start sprint. Another sprint is currently active or scheduled for today.');
+          return; 
+        }
+    
       } catch (error) {
-        console.error('Error force starting sprint:', error);
-        alert('Failed to force start the sprint. Please check the console for errors.');
+        console.error('Error fetching sprints:', error.response ? error.response.data : error.message);
+        alert('Failed to fetch sprints. Please check the console for errors.');
       }
     };
 
