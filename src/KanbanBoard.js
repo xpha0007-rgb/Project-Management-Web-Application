@@ -142,6 +142,9 @@ const KanbanBoard = () => {
     }
   };
 
+  const handleCancel = () => {
+    navigate('/sprint-backlog')
+  }
 
   return (
     <div className="kanban-container">
@@ -242,6 +245,7 @@ const KanbanBoard = () => {
       </div>
 
       <button onClick={handleForceEnd} className="force-end-kanban">Force End Sprint</button>
+      <button onClick={handleCancel} className="cancel-kanban">Cancel</button>
       <button onClick={handleSaveChanges} className="save-changes-kanban">Save Changes</button>
     </div>
   );
