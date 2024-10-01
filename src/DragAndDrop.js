@@ -156,13 +156,6 @@ const DragAndDrop = () => {
     return (
       <div className="dragdrop-container">
         <h1>Kanban Board for Sprint</h1>
-        {currentSprint && (
-          <div className="sprint-info">
-            <p>Start Date: {new Date(currentSprint.startDate).toLocaleDateString()}</p>
-            <p>End Date: {new Date(currentSprint.endDate).toLocaleDateString()}</p>
-            <p>Status: {currentSprint.sprintStatus}</p>
-          </div>
-        )}
         <div className="dragdrop-board">
           <div
             className="dragdrop-column not-started"
