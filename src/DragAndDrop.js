@@ -168,7 +168,7 @@ const DragAndDrop = () => {
           },
         });
           alert('Sprint deleted successfully');
-          navigate('/');
+          navigate('/sprint-backlog');
       } catch (error){
          console.error('Error deleting task:', error);
          alert('Failed to delete the task. Please check the console for errors.');
