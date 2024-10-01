@@ -46,3 +46,10 @@ td {
 .back-button:hover {
     background-color: #806b48;
 }
+
+.loading-indicator {
+    text-align: center;
+    font-size: 18px;
+    margin: 20px 0;
+    color: #333;
+}
