@@ -118,10 +118,7 @@ const DragAndDrop = () => {
     
         // Check for overlapping sprints
         const hasOverlap = sprints.some(sprint => {
-          const sprintStartDate = new Date(sprint.startDate).toLocaleDateString('en-CA'); // Normalize start date
-          const sprintEndDate = new Date(sprint.endDate).toLocaleDateString('en-CA'); // Normalize end date
-    
-          return today >= sprintStartDate && today <= sprintEndDate;
+          return sprint.sprintStatus === 'In progress'
         });
     
         if (hasOverlap) {
