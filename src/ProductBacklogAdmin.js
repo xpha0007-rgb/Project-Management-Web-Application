@@ -246,6 +246,11 @@ const ProductBacklogAdmin = () => {
           ))}
         </div>
       </div>
+      <img 
+        src="./background/anime_char.webp" 
+        alt="Anime Character" 
+        className="anime-character" 
+      />
     </div>
   );
 };
