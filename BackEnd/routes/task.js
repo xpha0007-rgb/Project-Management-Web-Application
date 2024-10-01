@@ -5,7 +5,7 @@ const User = require('../models/user.model');
 const Admin = require('../models/admin.model');
 
 // Helper function to log history
-const logHistory = (userId, actionType, resourceType, resourceId, resourceName) => {
+const logHistory = (userId, actionType, resourceType, resourceId, resourceName, res) => {
     const newHistory = new History({
         userId: userId,  // Either from user or admin
         actionType: actionType,
@@ -14,7 +14,9 @@ const logHistory = (userId, actionType, resourceType, resourceId, resourceName) 
         resourceName: resourceName
     });
     
-    return newHistory.save(); // Return the promise instead of handling res here
+    newHistory.save()
+        .then(() => res.json(`${actionType} action logged!`))
+        .catch(err => res.status(400).json('Error logging action: ' + err));
 };
 
 // Function to find a user or admin by username

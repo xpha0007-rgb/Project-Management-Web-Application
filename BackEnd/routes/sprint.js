@@ -5,7 +5,7 @@ const User = require('../models/user.model');
 const Admin = require('../models/admin.model');
 
 // Helper function to log history
-const logHistory = (userId, actionType, resourceType, resourceId, resourceName) => {
+const logHistory = (userId, actionType, resourceType, resourceId, resourceName, res) => {
     const newHistory = new History({
         userId: userId,  // Either from user or admin
         actionType: actionType,
@@ -14,9 +14,10 @@ const logHistory = (userId, actionType, resourceType, resourceId, resourceName) 
         resourceName: resourceName
     });
     
-    return newHistory.save(); // Return the promise instead of handling res here
+    newHistory.save()
+        .then(() => res.json(`${actionType} action logged!`))
+        .catch(err => res.status(400).json('Error logging action: ' + err));
 };
-
 
 // Function to find a user or admin by username
 const findUserOrAdmin = (username) => {
@@ -86,7 +87,6 @@ router.route('/add').post((req, res) => {
 // GET sprint by ID
 router.route('/:id').get((req, res) => {
     Sprint.findById(req.params.id)
-        .populate('tasks')
         .then(sprint => {
             if (!sprint) {
                 return res.status(404).json('Sprint not found');
@@ -97,10 +97,12 @@ router.route('/:id').get((req, res) => {
 });
 
 
+// DELETE sprint by ID
 router.route('/:id').delete(async (req, res) => {
     const username = req.headers['username'];
     console.log('Username received for delete:', username);
 
+    // Check if username is provided
     if (!username) {
         return res.status(400).json({ message: 'Username is required' });
     }
@@ -108,27 +110,27 @@ router.route('/:id').delete(async (req, res) => {
     try {
         // Find and delete the sprint by ID
         const deletedSprint = await Sprint.findByIdAndDelete(req.params.id);
+        // Check if the sprint exists
         if (!deletedSprint) {
-        return res.status(404).json({ message: 'Sprint not found' });
+            return res.status(404).json({ message: 'Sprint not found' });
         }
 
         // Find the user or admin
         const user = await findUserOrAdmin(username);
         if (!user) {
-        return res.status(404).json({ message: 'User not found' });
+            return res.status(404).json({ message: 'User not found' });
         }
 
         // Log the deletion history
         await logHistory(user._id, 'DELETE', 'Sprint', deletedSprint._id, deletedSprint.sprintName);
 
-        // Send a success response once everything is completed
         res.status(200).json({ message: 'Sprint deleted successfully' });
-
     } catch (err) {
         console.error('Error deleting sprint:', err); // Log the error for debugging
         res.status(500).json({ message: 'Error: ' + err.message });
     }
 });
+
 
 
 // PUT to update a sprint by ID

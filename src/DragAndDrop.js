@@ -45,6 +45,9 @@ const DragAndDrop = () => {
           const availableTasks = allTasks.filter(task => 
             !tasksInOtherSprints.has(task._id) && !currentSprintData.tasks.includes(task._id)
           );
+
+          console.log(assignedTasks);
+          console.log(availableTasks);
   
           setTodoTasks(assignedTasks); // Tasks in current sprint's to-do list
           setTasks(availableTasks); // Available tasks for dragging

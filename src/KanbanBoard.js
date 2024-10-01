@@ -11,18 +11,35 @@ const KanbanBoard = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log("Sprint ID:", id);  // To verify the sprint ID is being passed
+    console.log("Sprint ID:", id);  // Verify the sprint ID is being passed
     axios.get(`http://localhost:5000/sprint/${id}`)
       .then((response) => {
-        console.log('Sprint data received:', response.data);  // Add this to see what is being returned
-        if (response.data && response.data.tasks) {
-          setTasks(response.data.tasks);
-          setUpdatedTasks(response.data.tasks); // Initialize updatedTasks with the fetched tasks
-          setSprintStatus(response.data.sprintStatus); // Set the sprint status
+        console.log('Sprint data received:', response.data);  // Log the sprint data
+        const sprintData = response.data;
+  
+        if (sprintData && sprintData.tasks.length > 0) {
+          // Fetch task details for the tasks in the sprint
+          const taskPromises = sprintData.tasks.map(taskId => 
+            axios.get(`http://localhost:5000/task/${taskId}`)
+          );
+  
+          Promise.all(taskPromises)
+            .then((taskResponses) => {
+              const taskDetails = taskResponses.map(res => res.data);
+              setTasks(taskDetails); // Set the full task details in state
+              setUpdatedTasks(taskDetails); // Initialize updatedTasks with full task details
+              setSprintStatus(sprintData.sprintStatus); // Set the sprint status
+            })
+            .catch((error) => {
+              console.error('Error fetching task details:', error);
+            });
+        } else {
+          setTasks([]); // Handle case where there are no tasks in the sprint
+          setUpdatedTasks([]); // Handle case where there are no tasks
         }
       })
       .catch((error) => {
-        console.error('Error fetching tasks:', error);
+        console.error('Error fetching sprint:', error);
       });
   }, [id]);
 
