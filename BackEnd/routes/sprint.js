@@ -87,9 +87,19 @@ router.route('/add').post((req, res) => {
 // GET sprint by ID
 router.route('/:id').get((req, res) => {
     Sprint.findById(req.params.id)
-        .then(sprint => res.json(sprint))
-        .catch(err => res.status(400).json('Error: ' + err));
+        .populate('tasks')
+        .then(sprint => {
+            if (!sprint) {
+                return res.status(404).json('Sprint not found');
+            }
+            if (!sprint.tasks || sprint.tasks.length === 0) {
+                return res.status(404).json('No tasks found in this sprint');
+            }
+            res.json(sprint);
+        })
+        .catch(err => res.status(400).json('Error fetching sprint: ' + err.message));
 });
+
 
 // DELETE sprint by ID
 router.route('/:id').delete((req, res) => {
