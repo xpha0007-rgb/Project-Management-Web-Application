@@ -7,6 +7,7 @@ const KanbanBoard = () => {
   const { id } = useParams();
   const [tasks, setTasks] = useState([]);
   const [updatedTasks, setUpdatedTasks] = useState([]); // Temporary state for tracking task updates
+  const [sprintStatus, setSprintStatus] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -17,6 +18,7 @@ const KanbanBoard = () => {
         if (response.data && response.data.tasks) {
           setTasks(response.data.tasks);
           setUpdatedTasks(response.data.tasks); // Initialize updatedTasks with the fetched tasks
+          setSprintStatus(response.data.sprintStatus); // Set the sprint status
         }
       })
       .catch((error) => {
@@ -31,7 +33,11 @@ const KanbanBoard = () => {
 
   // Function to handle drag start
   const handleDragStart = (event, task) => {
-    event.dataTransfer.setData('taskId', task._id);
+    if (sprintStatus === 'Completed') {
+      event.preventDefault(); // Prevent dragging if sprint is completed
+    } else {
+      event.dataTransfer.setData('taskId', task._id);
+    }
   };
 
   // Function to handle drag over
@@ -161,7 +167,7 @@ const KanbanBoard = () => {
             <div
               key={task._id}
               className="kanban-box"
-              draggable
+              draggable={sprintStatus !== 'Completed'} // Conditionally set draggable
               onDragStart={(event) => handleDragStart(event, task)}
             >
               <div className="dragdrop-task-name">Task Name: {task.name}</div>
@@ -192,7 +198,7 @@ const KanbanBoard = () => {
             <div
               key={task._id}
               className="kanban-box"
-              draggable
+              draggable={sprintStatus !== 'Completed'} // Conditionally set draggable
               onDragStart={(event) => handleDragStart(event, task)}
             >
               <div className="dragdrop-task-name">Task Name: {task.name}</div>
@@ -223,7 +229,7 @@ const KanbanBoard = () => {
             <div
               key={task._id}
               className="kanban-box"
-              draggable
+              draggable={sprintStatus !== 'Completed'} // Conditionally set draggable
               onDragStart={(event) => handleDragStart(event, task)}
             >
               <div className="dragdrop-task-name">Task Name: {task.name}</div>
