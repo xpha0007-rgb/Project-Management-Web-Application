@@ -155,7 +155,7 @@ const DragAndDrop = () => {
 
     return (
       <div className="dragdrop-container">
-        <h1>Kanban Board for Sprint</h1>
+        <h1>Drag Tasks to Sprint</h1>
         <div className="dragdrop-board">
           <div
             className="dragdrop-column not-started"

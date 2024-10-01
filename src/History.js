@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './History.css';
+
 const HistoryLog = () => {
     const [historyLogs, setHistoryLogs] = useState([]);  // State to store the logs
     const navigate = useNavigate();
@@ -17,9 +18,9 @@ const HistoryLog = () => {
             });
     }, []);  // Empty array ensures this only runs once when the component mounts
 
-    // Function to handle going back to ProductBacklog
+    // Function to handle going back to the previous page
     const handleBackClick = () => {
-        navigate('/');
+        navigate(-1);
     };
 
     return (
@@ -28,7 +29,7 @@ const HistoryLog = () => {
             
             {/* Back button */}
             <button className="back-button" onClick={handleBackClick}>
-                Back to Product Backlog
+                Back
             </button>
 
             <table>

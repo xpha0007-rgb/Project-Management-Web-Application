@@ -10,7 +10,7 @@ const historySchema = new Schema({
     actionType: { 
         type: String, 
         required: true, 
-        enum: ['CREATE', 'UPDATE', 'DELETE'] 
+        enum: ['CREATE', 'UPDATE', 'DELETE', 'ADDED_TASKS'] 
     },
     resourceType: { 
         type: String, 

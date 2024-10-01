@@ -51,7 +51,7 @@ router.route('/').get((req, res) => {
         .catch(err => res.status(400).json('Error: ' + err));
 });
 
-// fetch unassigned tasks
+// GET unassigned tasks
 router.route('/unassigned').get((req, res) => {
     Task.find({ sprint: null })  // Find tasks where sprint is null
         .then(tasks => res.json(tasks))
@@ -165,35 +165,5 @@ router.route('/update/:id').put((req, res) => {
         })
         .catch(err => res.status(400).json('Error finding task: ' + err));
 });
-
-// PUT to update multiple tasks' sprint assignments
-router.route('/update-multiple').put((req, res) => {
-    const tasksToUpdate = req.body;  // The body should contain an array of tasks with updated sprint fields
-    const username = req.headers['username'];  // Extract username from headers
-
-    // First, find the user or admin by username
-    findUserOrAdmin(username)
-        .then(user => {
-            // If user is found, proceed to update tasks and log history
-            Promise.all(tasksToUpdate.map(task => {
-                return Task.findById(task._id)
-                    .then(dbTask => {
-                        if (!dbTask) {
-                            return res.status(404).json(`Task with ID ${task._id} not found`);
-                        }
-                        // Log history for sprint update before saving
-                        logHistory(user._id, 'UPDATE', 'Task', dbTask._id, dbTask.name, res);
-
-                        // Update the sprint field
-                        dbTask.sprint = task.sprint;
-                        return dbTask.save();  // Save changes
-                    });
-            }))
-            .then(() => res.json('Tasks updated and history logged successfully'))  // Success response
-            .catch(err => res.status(400).json('Error updating tasks: ' + err));  // Error handling
-        })
-      .catch(err => res.status(400).json('Error finding user: ' + err));  // Error finding user
-});
-
 
 module.exports = router;

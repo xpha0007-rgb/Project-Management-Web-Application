@@ -145,6 +145,8 @@ router.route('/update/:id').put((req, res) => {
 });
 
 router.route('/saveTask/:id').put((req, res) => {
+    const username = req.headers['username'];  // Extract username from headers
+
     Sprint.findById(req.params.id)
         .then(sprint => {
             if (!sprint) return res.status(404).json('Sprint not found');
@@ -153,10 +155,15 @@ router.route('/saveTask/:id').put((req, res) => {
 
             sprint.save()
                 .then(updatedSprint => {
-                    res.json({
-                        message: 'Sprint updated successfully',
-                        updatedSprint: updatedSprint
-                    });
+                    // Find the user or admin by username
+                    findUserOrAdmin(username)
+                        .then(user => {
+                            // Log history after sprint is updated with new tasks
+                            logHistory(user._id, 'ADDED_TASKS', 'Sprint', updatedSprint._id, updatedSprint.sprintName, res);
+                        })
+                        .catch(err => res.status(400).json(err));
+
+                    // No need to send a response here! It is already handled in logHistory.
                 })
                 .catch(error => {
                     res.status(500).json({
@@ -172,6 +179,5 @@ router.route('/saveTask/:id').put((req, res) => {
             });
         });
 });
-
 
 module.exports = router;

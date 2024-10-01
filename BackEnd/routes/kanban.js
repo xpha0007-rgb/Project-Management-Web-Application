@@ -6,6 +6,46 @@ const History = require('../models/history.model');
 const User = require('../models/user.model');
 const Admin = require('../models/admin.model');
 
+// Helper function to log history
+const logHistory = (userId, actionType, resourceType, resourceId, resourceName, res) => {
+    const newHistory = new History({
+        userId: userId,  // Either from user or admin
+        actionType: actionType,
+        resourceType: resourceType,
+        resourceId: resourceId,
+        resourceName: resourceName
+    });
+    
+    newHistory.save()
+        .then(() => res.json(`${actionType} action logged!`))
+        .catch(err => res.status(400).json('Error logging action: ' + err));
+};
+
+// Function to find a user or admin by username
+const findUserOrAdmin = (username) => {
+    return new Promise((resolve, reject) => {
+        // First, check the User model
+        User.findOne({ username: username })
+            .then(user => {
+                if (user) {
+                    resolve(user);
+                } else {
+                    // If no user found, check the Admin model
+                    Admin.findOne({ username: username })
+                        .then(admin => {
+                            if (admin) {
+                                resolve(admin);
+                            } else {
+                                reject('User or Admin not found');
+                            }
+                        })
+                        .catch(err => reject('Error finding admin: ' + err));
+                }
+            })
+            .catch(err => reject('Error finding user: ' + err));
+    });
+};
+
 // Get all Kanban boards
 router.get('/', (req, res) => {
     Kanban.find()
@@ -58,7 +98,15 @@ router.post('/add', (req, res) => {
     newKanban.save()
         .then(kanban => {
             console.log(`Kanban board created by ${username}:`, kanban);
-            // Log history if needed
+
+            // Find the user or admin by username
+            findUserOrAdmin(username)
+                .then(user => {
+                    // Log history after Kanban board is created
+                    logHistory(user._id, 'CREATE', 'Kanban', kanban._id, 'Kanban Board', res);
+                })
+                .catch(err => res.status(400).json('Error logging action: ' + err));
+
             res.status(201).json({ message: 'Kanban board created successfully', kanban });
         })
         .catch(err => {
@@ -69,6 +117,8 @@ router.post('/add', (req, res) => {
 
 // Update an existing Kanban board
 router.put('/saveKanban/:id', (req, res) => {
+    const username = req.headers['username'];
+
     Kanban.findById(req.params.id)
         .then(kanban => {
             if (!kanban) return res.status(404).json({ message: 'Kanban board not found' });
@@ -79,6 +129,14 @@ router.put('/saveKanban/:id', (req, res) => {
 
             kanban.save()
                 .then(updatedKanban => {
+                    // Find the user or admin by username
+                    findUserOrAdmin(username)
+                        .then(user => {
+                            // Log history after Kanban board is updated
+                            logHistory(user._id, 'UPDATE', 'Kanban', updatedKanban._id, 'Kanban Board', res);
+                        })
+                        .catch(err => res.status(400).json('Error logging action: ' + err));
+
                     res.json({ message: 'Kanban updated successfully', updatedKanban });
                 })
                 .catch(error => {
