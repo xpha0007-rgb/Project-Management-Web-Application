@@ -157,6 +157,24 @@ const DragAndDrop = () => {
       }
     };
 
+    const handleDelete = async () => {
+      const username = localStorage.getItem('username');
+
+      try{
+        await axios.delete(`http://localhost:5000/sprint/${id}`, {
+          headers: {
+              'Content-Type': 'application/json',
+              'username': username  // Pass the username in headers
+          },
+        });
+          alert('Sprint deleted successfully');
+          navigate('/');
+      } catch (error){
+         console.error('Error deleting task:', error);
+         alert('Failed to delete the task. Please check the console for errors.');
+      }
+    };
+
     return (
       <div className="dragdrop-container">
         <h1>Drag Tasks to Sprint</h1>

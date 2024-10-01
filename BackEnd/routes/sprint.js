@@ -102,28 +102,40 @@ router.route('/:id').get((req, res) => {
 
 
 // DELETE sprint by ID
-router.route('/:id').delete((req, res) => {
-    const username = req.headers['username'];  // Extract username from headers
+router.route('/:id').delete(async (req, res) => {
+    const username = req.headers['username'];
     console.log('Username received for delete:', username);
 
+    // Check if username is provided
     if (!username) {
-        return res.status(400).json('Username is required');
+        return res.status(400).json({ message: 'Username is required' });
     }
 
-    Sprint.findByIdAndDelete(req.params.id)
-        .then(deletedSprint => {
-            if (!deletedSprint) return res.status(404).json('Sprint not found');
+    try {
+        // Find and delete the sprint by ID
+        const deletedSprint = await Sprint.findByIdAndDelete(req.params.id);
+        // Check if the sprint exists
+        if (!deletedSprint) {
+            return res.status(404).json({ message: 'Sprint not found' });
+        }
 
-            // Find the user or admin by username
-            findUserOrAdmin(username)
-                .then(user => {
-                    // Log history after sprint is deleted
-                    logHistory(user._id, 'DELETE', 'Sprint', deletedSprint._id, deletedSprint.sprintName, res);
-                })
-                .catch(err => res.status(400).json(err));
-        })
-        .catch(err => res.status(400).json('Error: ' + err));
+        // Find the user or admin
+        const user = await findUserOrAdmin(username);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        // Log the deletion history
+        await logHistory(user._id, 'DELETE', 'Sprint', deletedSprint._id, deletedSprint.sprintName);
+
+        res.status(200).json({ message: 'Sprint deleted successfully' });
+    } catch (err) {
+        console.error('Error deleting sprint:', err); // Log the error for debugging
+        res.status(500).json({ message: 'Error: ' + err.message });
+    }
 });
+
+
 
 // PUT to update a sprint by ID
 router.route('/update/:id').put((req, res) => {
