@@ -239,6 +239,7 @@ const DragAndDrop = () => {
             ))}
           </div>
         </div>
+        <button onClick={handleDelete} className="delete-sprint-dragdrop">Delete</button>
         <button
           className="save-changes-dragdrop"
           id="save-changes-dragdrop"
@@ -249,7 +250,6 @@ const DragAndDrop = () => {
         <div className="force-buttons">
           <button onClick={handleForceStart}>Force Start</button>
           <button onClick={handleForceEnd}>Force End</button>
-          <button onClick={handleDelete} className="delete-sprint">Delete</button>
         </div>
       </div>
     );

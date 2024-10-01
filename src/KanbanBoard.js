@@ -96,7 +96,7 @@ const KanbanBoard = () => {
         },
       });
         alert('Sprint deleted successfully');
-        navigate('/');
+        navigate('/sprint-backlog');
     } catch (error){
        console.error('Error deleting task:', error);
        alert('Failed to delete the task. Please check the console for errors.');
@@ -272,7 +272,7 @@ const KanbanBoard = () => {
       <button onClick={handleForceEnd} className="force-end-kanban">Force End Sprint</button>
       <button onClick={handleCancel} className="cancel-kanban">Cancel</button>
       <button onClick={handleSaveChanges} className="save-changes-kanban">Save Changes</button>
-      <button onClick={handleDelete} className="delete-sprint">Delete</button>
+      <button onClick={handleDelete} className="delete-sprint-kanban">Delete</button>
     </div>
   );
 };
