@@ -114,11 +114,12 @@ const DragAndDrop = () => {
         const sprintsResponse = await axios.get('http://localhost:5000/sprint');
         const sprints = sprintsResponse.data;
     
-        const today = new Date().toISOString().split('T')[0]; // Format: YYYY-MM-DD
+        const today = new Date().toLocaleDateString('en-CA'); // Format: YYYY-MM-DD
     
+        // Check for overlapping sprints
         const hasOverlap = sprints.some(sprint => {
-          const sprintStartDate = new Date(sprint.startDate).toISOString().split('T')[0];
-          const sprintEndDate = new Date(sprint.endDate).toISOString().split('T')[0];
+          const sprintStartDate = new Date(sprint.startDate).toLocaleDateString('en-CA'); // Normalize start date
+          const sprintEndDate = new Date(sprint.endDate).toLocaleDateString('en-CA'); // Normalize end date
     
           return today >= sprintStartDate && today <= sprintEndDate;
         });
@@ -128,9 +129,29 @@ const DragAndDrop = () => {
           return; 
         }
     
+        // Proceed to force start the sprint
+        const username = localStorage.getItem('username');
+        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+          { 
+            ...currentSprint,
+            startDate: today,
+            sprintStatus: 'In progress'
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'username': username,
+            },
+          }
+        );
+    
+        setCurrentSprint({ ...currentSprint, startDate: today, sprintStatus: 'In progress' });
+        alert('Sprint force started successfully!');
+        navigate('/sprint-backlog');
+    
       } catch (error) {
-        console.error('Error fetching sprints:', error.response ? error.response.data : error.message);
-        alert('Failed to fetch sprints. Please check the console for errors.');
+        console.error('Error:', error.response ? error.response.data : error.message);
+        alert('Failed to process the request. Please check the console for errors.');
       }
     };
 
