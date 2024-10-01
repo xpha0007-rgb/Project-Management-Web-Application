@@ -5,7 +5,7 @@ const Admin = require('../models/admin.model');
 
 router.route('/').get(async (req, res) => {
     try {
-        let histories = await History.find();
+        let histories = await History.find().sort({ timestamp: -1 });
 
         // Iterate through each history log and populate the username dynamically
         histories = await Promise.all(histories.map(async log => {
