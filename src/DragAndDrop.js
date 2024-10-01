@@ -17,8 +17,8 @@ const DragAndDrop = () => {
           const tasksResponse = await axios.get('http://localhost:5000/task');
           const allTasks = tasksResponse.data;
   
-          // Fetch the current sprint to get its tasks
-          const sprintResponse = await axios.get(`http://localhost:5000/sprint/${id}`);
+          // Fetch the current sprint without populating tasks
+          const sprintResponse = await axios.get(`http://localhost:5000/sprint/${id}?populate=false`);
           const currentSprintData = sprintResponse.data;
           setCurrentSprint(currentSprintData);
   

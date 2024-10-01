@@ -9,7 +9,7 @@ const KanbanBoard = () => {
 
   useEffect(() => {
     // Fetch tasks for the sprint
-    axios.get(`http://localhost:5000/sprint/${id}`)
+    axios.get(`http://localhost:5000/sprint/${id}?populate=true`)
       .then((response) => {
         if (response.data && response.data.tasks) {
           setTasks(response.data.tasks);
