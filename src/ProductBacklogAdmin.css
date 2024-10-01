@@ -313,5 +313,5 @@ body {
   width: 1px; /* Adjust width as needed */
   height: 1px; /* Maintain aspect ratio */
   display: block;
-  margin: 1px auto; /* Center the image */
+  margin: -100px auto; /* Center the image */
 }
