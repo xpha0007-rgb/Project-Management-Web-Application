@@ -310,8 +310,8 @@ body {
 }
 
 .anime-character {
-  width: 1px; /* Adjust width as needed */
-  height: 1px; /* Maintain aspect ratio */
   display: block;
-  margin: 1px auto; /* Center the image */
+  transform: scale(0.7);
+  top: 600px; /* Moves the image 50px down */
+  margin: 1px auto;
 }
