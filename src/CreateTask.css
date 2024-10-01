@@ -115,10 +115,4 @@
     margin-left: 10px;
 }
 
-.anime-character {
-    display: block;
-    transform: scale(0.7);
-    top: 450px; /* Moves the image down */
-    margin: 1px auto; /* Centers the image */
-    margin-left: 150px; 
-}
+

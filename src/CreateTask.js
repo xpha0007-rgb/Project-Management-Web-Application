@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
 import axios from 'axios';
 import './CreateTask.css';
-import animeChar from './background/anime_char.jpg';
 
 function CreateTask() {
   const [taskName, setTaskName] = useState('');
@@ -141,7 +140,6 @@ function CreateTask() {
           </div>
         </div>
       </div>
-      <img src={animeChar} alt="Anime character" className="anime-character" />
     </div>
   );
 }
