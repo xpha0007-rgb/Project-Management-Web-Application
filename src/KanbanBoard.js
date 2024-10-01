@@ -272,6 +272,7 @@ const KanbanBoard = () => {
       <button onClick={handleForceEnd} className="force-end-kanban">Force End Sprint</button>
       <button onClick={handleCancel} className="cancel-kanban">Cancel</button>
       <button onClick={handleSaveChanges} className="save-changes-kanban">Save Changes</button>
+      <button onClick={handleDelete} className="delete-sprint">Delete</button>
     </div>
   );
 };

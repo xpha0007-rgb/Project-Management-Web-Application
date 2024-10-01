@@ -100,12 +100,13 @@
     background-color: #d32f2f;
   }
 
-  .cancel-kanban {
+
+  .delete-sprint {
     position: fixed;
     bottom: 20px;
-    right: 180px;
+    right: 20px;
     padding: 10px 20px;
-    background-color: #f44336;
+    background-color: #F5F5DC;
     color: black;
     border: none;
     border-radius: 5px;
