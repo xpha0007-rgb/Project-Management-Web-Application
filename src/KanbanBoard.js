@@ -72,11 +72,76 @@ const KanbanBoard = () => {
       await Promise.all(updateTasks);
       console.log("All tasks updated successfully!");
       alert('All tasks updated successfully!');
+      navigate('/sprint-backlog')
     } catch (error) {
       console.error("Error updating tasks:", error);
       alert('Failed to update tasks. Please check the console for errors.');
     }
   };
+
+  const handleForceEnd = async () => {
+    try {
+      console.log('Fetching current sprint data...'); // Debug log
+      const sprintResponse = await axios.get(`http://localhost:5000/sprint/${id}`);
+      const sprintData = sprintResponse.data;
+
+      console.log('Updating sprint...'); // Debug log
+      // Update the sprint status to 'Completed'
+      const sprintUpdate = await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+        { 
+          sprintName: sprintData.sprintName, // Ensure sprintName is included
+          startDate: sprintData.startDate, // Ensure startDate is correctly passed
+          endDate: new Date().toISOString().split('T')[0], // Set end date to today
+          sprintStatus: 'Completed'
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'username': localStorage.getItem('username'),
+          },
+        }
+      );
+      console.log('Sprint update response:', sprintUpdate.data); // Debug log
+
+      // Move all tasks to completed
+      const updatedTasks = tasks.map(task => ({
+        ...task, 
+        taskStatus: 'Completed',
+        name: task.name,
+        required: task.required,
+        assignee: task.assignee,
+        priority: task.priority,
+        type: task.type,
+        description: task.description
+      }));
+
+      console.log('Updating tasks...'); // Debug log
+      // Update all tasks
+      const taskUpdates = updatedTasks.map(task => 
+        axios.put(`http://localhost:5000/task/update/${task._id}`, 
+          task,
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'username': localStorage.getItem('username'),
+            },
+          }
+        )
+      );
+
+      const taskUpdateResults = await Promise.all(taskUpdates);
+      console.log('Task update results:', taskUpdateResults); // Debug log
+
+      // Update local state
+      setTasks(updatedTasks);
+      alert('Sprint force ended successfully!');
+      navigate('/sprint-backlog')
+    } catch (error) {
+      console.error('Error force ending sprint:', error.response ? error.response.data : error.message);
+      alert('Failed to force end the sprint. Please check the console for errors.');
+    }
+  };
+
 
   return (
     <div className="kanban-container">
@@ -96,8 +161,19 @@ const KanbanBoard = () => {
               draggable
               onDragStart={(event) => handleDragStart(event, task)}
             >
-              <div className="kanban-task-name">Task Name: {task.name}</div>
-              <div className="kanban-story-point">Story Point: {task.story_point}</div>
+              <div className="dragdrop-task-name">Task Name: {task.name}</div>
+              <div className="dragdrop-story-point">Story Point: {task.story_point}</div>
+              <div className="dragdrop-tags-box">
+                {task.tags && task.tags.length > 0 ? (
+                  task.tags.map((tag, tagIndex) => (
+                    <span key={tagIndex} className="tag">
+                      {tag}
+                    </span>
+                  ))
+                ) : (
+                  <span>No Tags</span>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -116,8 +192,19 @@ const KanbanBoard = () => {
               draggable
               onDragStart={(event) => handleDragStart(event, task)}
             >
-              <div className="kanban-task-name">Task Name: {task.name}</div>
-              <div className="kanban-story-point">Story Point: {task.story_point}</div>
+              <div className="dragdrop-task-name">Task Name: {task.name}</div>
+              <div className="dragdrop-story-point">Story Point: {task.story_point}</div>
+              <div className="dragdrop-tags-box">
+                {task.tags && task.tags.length > 0 ? (
+                  task.tags.map((tag, tagIndex) => (
+                    <span key={tagIndex} className="tag">
+                      {tag}
+                    </span>
+                  ))
+                ) : (
+                  <span>No Tags</span>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -136,17 +223,26 @@ const KanbanBoard = () => {
               draggable
               onDragStart={(event) => handleDragStart(event, task)}
             >
-              <div className="kanban-task-name">Task Name: {task.name}</div>
-              <div className="kanban-story-point">Story Point: {task.story_point}</div>
+              <div className="dragdrop-task-name">Task Name: {task.name}</div>
+              <div className="dragdrop-story-point">Story Point: {task.story_point}</div>
+              <div className="dragdrop-tags-box">
+                {task.tags && task.tags.length > 0 ? (
+                  task.tags.map((tag, tagIndex) => (
+                    <span key={tagIndex} className="tag">
+                      {tag}
+                    </span>
+                  ))
+                ) : (
+                  <span>No Tags</span>
+                )}
+              </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Save Changes Button */}
-      <button onClick={handleSaveChanges} className="save-changes-kanban">
-        Save Changes
-      </button>
+      <button onClick={handleForceEnd} className="force-end-kanban">Force End Sprint</button>
+      <button onClick={handleSaveChanges} className="save-changes-kanban">Save Changes</button>
     </div>
   );
 };
