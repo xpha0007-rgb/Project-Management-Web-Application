@@ -92,9 +92,6 @@ router.route('/:id').get((req, res) => {
             if (!sprint) {
                 return res.status(404).json('Sprint not found');
             }
-            if (!sprint.tasks || sprint.tasks.length === 0) {
-                return res.status(404).json('No tasks found in this sprint');
-            }
             res.json(sprint);
         })
         .catch(err => res.status(400).json('Error fetching sprint: ' + err.message));
