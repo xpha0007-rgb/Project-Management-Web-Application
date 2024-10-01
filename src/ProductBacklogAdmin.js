@@ -4,6 +4,7 @@ import Select from 'react-select';
 import axios from 'axios';
 import TimeDisplay from './timeDisplay';
 import './ProductBacklogAdmin.css';
+import animeChar from './background/anime_char.jpg';
 
 const CustomDropdown = ({ options, onSelect }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -246,11 +247,7 @@ const ProductBacklogAdmin = () => {
           ))}
         </div>
       </div>
-      <img 
-        src="./background/anime_char.webp" 
-        alt="Anime Character" 
-        className="anime-character" 
-      />
+      <img src={animeChar} alt="Anime character" className="anime-character" />
     </div>
   );
 };

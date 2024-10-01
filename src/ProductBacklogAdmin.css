@@ -308,3 +308,10 @@ body {
   flex-direction: column;
   gap: 10px;
 }
+
+.anime-character {
+  width: 1px; /* Adjust width as needed */
+  height: 1px; /* Maintain aspect ratio */
+  display: block;
+  margin: 1px auto; /* Center the image */
+}
