@@ -27,13 +27,13 @@ const SprintBacklog = () => {
 
   const checkAndUpdateSprintStatus = (sprints) => {
     const today = new Date();
-    const todayString = today.toISOString().split('T')[0]; // Normalize today's date to 'YYYY-MM-DD' format
+    const todayString = today.toLocaleDateString('en-CA'); // Normalize today's date to 'YYYY-MM-DD' format
 
     return sprints.map(sprint => {
       const startDate = new Date(sprint.startDate);
-      const startDateString = startDate.toISOString().split('T')[0]; // Normalize start date
+      const startDateString = startDate.toLocaleDateString('en-CA'); // Normalize start date
       const endDate = new Date(sprint.endDate);
-      const endDateString = endDate.toISOString().split('T')[0]; // Normalize end date
+      const endDateString = endDate.toLocaleDateString('en-CA'); // Normalize end date
 
       let updatedSprint = { ...sprint };
 
