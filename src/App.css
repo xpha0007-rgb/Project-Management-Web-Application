@@ -1,29 +1,93 @@
 .App {
   font-family: Arial, sans-serif;
-}
-
-.App-header {
+  height: 100%;
   display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-.sidebar {
-  background-color: #b3cde0;
-  padding: 20px;
-  width: 200px;
-}
-
-.menu button {
-  display: block;
-  margin: 10px 0;
-}
-
-.main-content {
+.app-container {
   flex-grow: 1;
-  padding: 20px;
-  background-color: #d1e0e0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.product-backlog {
-  background-color: #e6eff5;
-  padding: 20px;
+/* Light background */
+.light {
+  background-image: url('./background/light.jpeg');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  height: 100%;
+}
+
+/* Dark background */
+.dark {
+  background-image: url('./background/dark.jpeg');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  height: 100%;
+}
+
+/* Beach background */
+.beach {
+  background-image: url('./background/beach.jpeg');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  height: 100%;
+}
+
+/* Forest background */
+.forest {
+  background-image: url('./background/forest.jpeg');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  height: 100%;
+}
+
+/* Anime background */
+.anime {
+  background-image: url('./background/anime.jpeg');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  height: 100%;
+}
+
+.background-selector {
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.8);
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+}
+
+.background-selector label {
+  margin-right: 10px;
+}
+
+.background-selector select {
+  padding: 5px;
+  font-size: 1rem;
+}
+
+.reset-background button {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  background-color: #393535b0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.reset-background button:hover {
+  background-color: #ddd;
 }

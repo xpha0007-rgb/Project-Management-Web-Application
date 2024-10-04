@@ -6,6 +6,7 @@
 .history-log h2 {
     text-align: center;
     margin-bottom: 20px;
+    color: #e9e2e2;
 }
 
 table {
@@ -16,16 +17,16 @@ table {
 
 th, td {
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid #dddddd;
     text-align: left;
 }
 
 th {
-    background-color: #ece0ba;
+    background-color: #ece0bac2;
 }
 
 tbody tr {
-    background-color: #f8f6e1;
+    background-color: #f8f6e1cb;
 }
 
 td {

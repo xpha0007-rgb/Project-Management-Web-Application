@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import ProductBacklogAdmin from './ProductBacklogAdmin';
 import CreateTask from './CreateTask';
@@ -10,80 +10,135 @@ import SprintBacklog from './SprintBacklog';
 import History from './History';
 import KanbanBoard from './KanbanBoard';
 import DragAndDrop from './DragAndDrop';
+import './App.css';
 
 function App() {
+  // State to store the selected background
+  const [selectedBackground, setSelectedBackground] = useState(() => {
+    // Retrieve stored background from localStorage, default to "light"
+    return localStorage.getItem('background') || 'light';
+  });
+
+  // State to track if background has been selected
+  const [isBackgroundSelected, setIsBackgroundSelected] = useState(false);
+
+  useEffect(() => {
+    // Store the selected background in localStorage
+    localStorage.setItem('background', selectedBackground);
+  }, [selectedBackground]);
+
+  // Handler for changing the background
+  const handleBackgroundChange = (e) => {
+    setSelectedBackground(e.target.value);
+    setIsBackgroundSelected(true);  // Set to true once background is selected
+  };
+
+  // Handler to reset background selection and show the background selector again
+  const resetBackgroundSelection = () => {
+    setIsBackgroundSelected(false); // Show background selector
+  };
+
   return (
-    <Router>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        
-        {/* Protected Routes */}
-        <Route 
-          path="/" 
-          element={
-            <ProtectedRoute>
-              <ProductBacklogAdmin />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/create-task" 
-          element={
-            <ProtectedRoute>
-              <CreateTask />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/edit-task/:id" 
-          element={
-            <ProtectedRoute>
-              <EditTask />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/sprint-backlog" 
-          element={
-            <ProtectedRoute>
-              <SprintBacklog />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/create-sprint" 
-          element={
-            <ProtectedRoute>
-              <CreateSprint />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/history" 
-          element={
-            <ProtectedRoute>
-              <History />
-            </ProtectedRoute>
-          } 
-        />
-        <Route
-          path="/KanbanBoard/:id"
-          element={
-            <ProtectedRoute>
-              <KanbanBoard />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/DragAndDrop/:id"
-          element={
-            <ProtectedRoute>
-              <DragAndDrop />
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
-    </Router>
+    <div className={`app-container ${selectedBackground}`}>
+      <Router>
+        {/* Background Selector */}
+        {!isBackgroundSelected && (
+          <div className="background-selector">
+            <label htmlFor="background">Select Background:</label>
+            <select
+              id="background"
+              value={selectedBackground}
+              onChange={handleBackgroundChange}
+            >
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="beach">Beach</option>
+              <option value="forest">Forest</option>
+              <option value="anime">Anime</option>
+            </select>
+          </div>
+        )}
+
+        {/* Reset background selection button */}
+        {isBackgroundSelected && (
+          <div className="reset-background">
+            <button onClick={resetBackgroundSelection}>
+              Change Background
+            </button>
+          </div>
+        )}
+
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          
+          {/* Protected Routes */}
+          <Route 
+            path="/" 
+            element={
+              <ProtectedRoute>
+                <ProductBacklogAdmin />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/create-task" 
+            element={
+              <ProtectedRoute>
+                <CreateTask />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/edit-task/:id" 
+            element={
+              <ProtectedRoute>
+                <EditTask />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/sprint-backlog" 
+            element={
+              <ProtectedRoute>
+                <SprintBacklog />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/create-sprint" 
+            element={
+              <ProtectedRoute>
+                <CreateSprint />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/history" 
+            element={
+              <ProtectedRoute>
+                <History />
+              </ProtectedRoute>
+            } 
+          />
+          <Route
+            path="/KanbanBoard/:id"
+            element={
+              <ProtectedRoute>
+                <KanbanBoard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/DragAndDrop/:id"
+            element={
+              <ProtectedRoute>
+                <DragAndDrop />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </Router>
+    </div>
   );
 }
 

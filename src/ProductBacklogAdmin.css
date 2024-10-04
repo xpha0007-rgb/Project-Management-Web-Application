@@ -1,7 +1,7 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: #A1887F;
+  background-color: #a1887f49;
   font-family: Arial, sans-serif;
   position: relative;
 }
@@ -19,7 +19,7 @@ body {
   width: 80%;
   height: 982px;
   position: relative;
-  background-color: #A1887F;
+  background-color: #a1887f6d;
   margin: 50px auto;
   padding: 30px;
   border-radius: 10px;
@@ -32,7 +32,7 @@ body {
   position: absolute;
   top: 46px;
   left: 41px;
-  background-color: #B2AC88;
+  background-color: #b2ac883f;
   border-radius: 8px;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -55,7 +55,7 @@ body {
   left: 69px;
   width: 337px;
   height: 707px;
-  background-color: #D3D3D3;
+  background-color: #d3d3d3;
   padding: 20px;
   box-sizing: border-box;
   border-radius: 8px;
@@ -73,7 +73,7 @@ body {
 .menu-item {
   width: 198px;
   height: 65px;
-  background-color: #F5F5DC;
+  background-color: #f5f5dc;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
@@ -116,7 +116,7 @@ body {
 .header .create-task {
   width: 180px;
   height: 65px;
-  background-color: #F5F5DC;
+  background-color: #f5f5dce9;
   color: #1B1C1E;
   font-size: 24px;
   font-family: 'Inria Serif', serif;
@@ -133,7 +133,7 @@ body {
 }
 
 .header .create-task:hover {
-  background-color: #D3D3D3;
+  background-color: #d3d3d3;
 }
 
 .subheader {
