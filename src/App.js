@@ -10,6 +10,7 @@ import SprintBacklog from './SprintBacklog';
 import History from './History';
 import KanbanBoard from './KanbanBoard';
 import DragAndDrop from './DragAndDrop';
+import TeamBoardLogin from './TeamBoardLogin';
 import './App.css';
 
 function App() {
@@ -133,6 +134,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <DragAndDrop />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/TeamBoardLogin"
+            element={
+              <ProtectedRoute>
+                <TeamBoardLogin />
               </ProtectedRoute>
             }
           />
