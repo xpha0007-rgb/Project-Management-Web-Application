@@ -13,6 +13,8 @@ import DragAndDrop from './DragAndDrop';
 import TeamBoardLogin from './TeamBoardLogin';
 import TeamBoardAdminLogin from './TeamBoardAdminLogin';
 import TeamBoardAdmin from './TeamBoardAdmin';
+import TeamDashBoard from './TeamDashBoard';
+import TeamAverageWorkingHours from './TeamAverageWorkingHours';
 import './App.css';
 
 function App() {
@@ -163,6 +165,15 @@ function App() {
               </ProtectedRoute>
             } 
           />
+          <Route 
+            path="/TeamDashBoard" 
+            element={
+              <ProtectedRoute>
+                <TeamDashBoard />
+              </ProtectedRoute>
+            } 
+          />
+          <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours />} />
         </Routes>
       </Router>
     </div>

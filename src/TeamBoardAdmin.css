@@ -6,7 +6,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: #708090; /* SlateGray background */
+
 }
 
 .team-board-container h1 {
@@ -21,7 +21,7 @@
 }
 
 .team-board-container button {
-    background-color: #f5deb3; /* Wheat background for buttons */
+    background-color: #474747; /* Wheat background for buttons */
     border: none;
     border-radius: 5px;
     padding: 10px 20px;

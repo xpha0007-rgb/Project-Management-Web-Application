@@ -15,7 +15,7 @@ const TeamBoardAdmin = () => {
             <h1>Team Board</h1>
             <p>Admin choose action:</p>
             <button onClick={() => handleNavigation('/create-manage-team')}>Create & Manage Team</button>
-            <button onClick={() => handleNavigation('/team-dashboard')}>Team Dashboard</button>
+            <button onClick={() => handleNavigation('/TeamDashBoard')}>Team Dashboard</button>
         </div>
     );
 };
