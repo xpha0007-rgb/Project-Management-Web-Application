@@ -1,0 +1,35 @@
+/* TeamBoard.css */
+.team-board-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #708090; /* SlateGray background */
+}
+
+.team-board-container h1 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.team-board-container p {
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #f0f8ff; /* AliceBlue for slightly lighter text */
+}
+
+.team-board-container button {
+    background-color: #f5deb3; /* Wheat background for buttons */
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.team-board-container button:hover {
+    background-color: #deb887; /* BurlyWood for hover effect */
+}

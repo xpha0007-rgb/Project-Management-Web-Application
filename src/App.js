@@ -11,6 +11,8 @@ import History from './History';
 import KanbanBoard from './KanbanBoard';
 import DragAndDrop from './DragAndDrop';
 import TeamBoardLogin from './TeamBoardLogin';
+import TeamBoardAdminLogin from './TeamBoardAdminLogin';
+import TeamBoardAdmin from './TeamBoardAdmin';
 import './App.css';
 
 function App() {
@@ -145,6 +147,25 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/TeamBoardAdminLogin" element={<TeamBoardAdminLogin />} />
+          
+          {/* Protected Routes */}
+          <Route 
+            path="/" 
+            element={
+              <ProtectedRoute>
+                <TeamBoardAdmin />
+              </ProtectedRoute>
+            } 
+          />
+          {/* <Route 
+            path="/TeamBoardAdmin" 
+            element={
+              <ProtectedRoute>
+                <TeamBoardAdmin />
+              </ProtectedRoute>
+            } 
+          /> */}
         </Routes>
       </Router>
     </div>
