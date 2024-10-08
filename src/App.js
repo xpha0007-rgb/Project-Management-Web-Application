@@ -147,25 +147,22 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/TeamBoardAdminLogin" element={<TeamBoardAdminLogin />} />
-          
-          {/* Protected Routes */}
-          <Route 
-            path="/" 
+          <Route
+            path="/TeamBoardAdminLogin"
             element={
               <ProtectedRoute>
-                <TeamBoardAdmin />
+                <TeamBoardAdminLogin />
               </ProtectedRoute>
-            } 
+            }
           />
-          {/* <Route 
+          <Route 
             path="/TeamBoardAdmin" 
             element={
               <ProtectedRoute>
                 <TeamBoardAdmin />
               </ProtectedRoute>
             } 
-          /> */}
+          />
         </Routes>
       </Router>
     </div>

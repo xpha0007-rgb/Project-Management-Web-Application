@@ -25,7 +25,7 @@ const TeamBoardAdminLogin = () => {
             const { token } = response.data;
             localStorage.setItem('authToken', token);
             localStorage.setItem('username', username);
-            navigate('/admin/dashboard'); // Adjust the redirect as needed
+            navigate('/TeamBoardAdmin');
         } catch (err) {
             setError(err.response?.data.message || 'An error occurred during login.');
         }
