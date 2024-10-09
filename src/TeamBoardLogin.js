@@ -11,7 +11,7 @@ function TeamBoardLogin() {
                 <h1>Team Board</h1>
                 <p>Login as:</p>
                 <button onClick={() => navigate('/TeamBoardAdminLogin')}>Admin</button>
-                <button onClick={() => navigate('/TeamBoardAdminLogin')}>Team Member</button>
+                <button onClick={() => navigate('/TeamBoardUserLogin')}>Team Member</button>
             </div>
         </div>
     );
