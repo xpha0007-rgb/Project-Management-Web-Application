@@ -11,7 +11,7 @@ const TeamBoardUser = () => {
                 <h1>Team Board</h1>
                 <p>User Action:</p>
                 <button onClick={() =>  navigate('/MemberDashBoard')}>Member Dashboard</button>
-                <button onClick={() =>  navigate('/')}>Reset Password</button>
+                <button onClick={() =>  navigate('/UserResetPassword')}>Reset Password</button>
             </div>
         </div>
     );

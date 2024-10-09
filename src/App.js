@@ -20,6 +20,7 @@ import AddMemberTeamBoard from './AddMemberTeamBoard';
 import RemoveMemberTeamBoard from './RemoveMemberTeamBoard';
 import TeamDashBoard from './TeamDashBoard';
 import MemberDashBoard from './MemberDashBoard';
+import UserResetPassword from './UserResetPassword';
 import TeamAverageWorkingHours from './TeamAverageWorkingHours';
 import './App.css';
 
@@ -225,7 +226,15 @@ function App() {
                 <ProtectedRoute>
                   <MemberDashBoard />
                 </ProtectedRoute>
-              }  
+              }
+            />
+            <Route
+              path="/UserResetPassword" 
+              element={
+                <ProtectedRoute>
+                  <UserResetPassword />
+                </ProtectedRoute>
+              }    
           />
           <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours />} />
         </Routes>
