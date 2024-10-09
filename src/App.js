@@ -16,6 +16,8 @@ import TeamBoardAdmin from './TeamBoardAdmin';
 import CreateManageTeam from './CreateManageTeam';
 import AddMemberTeamBoard from './AddMemberTeamBoard';
 import RemoveMemberTeamBoard from './RemoveMemberTeamBoard';
+import TeamDashBoard from './TeamDashBoard';
+import TeamAverageWorkingHours from './TeamAverageWorkingHours';
 import './App.css';
 
 function App() {
@@ -190,6 +192,15 @@ function App() {
               </ProtectedRoute>
             } 
           />
+          <Route
+            path="/TeamDashBoard" 
+            element={
+              <ProtectedRoute>
+                <TeamDashBoard />
+              </ProtectedRoute>
+            } 
+          />
+          <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours />} />
         </Routes>
       </Router>
     </div>
