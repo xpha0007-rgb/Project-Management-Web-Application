@@ -12,11 +12,14 @@ import KanbanBoard from './KanbanBoard';
 import DragAndDrop from './DragAndDrop';
 import TeamBoardLogin from './TeamBoardLogin';
 import TeamBoardAdminLogin from './TeamBoardAdminLogin';
+import TeamBoardUserLogin from './TeamBoardUserLogin';
 import TeamBoardAdmin from './TeamBoardAdmin';
+import TeamBoardUser from './TeamBoardUser';
 import CreateManageTeam from './CreateManageTeam';
 import AddMemberTeamBoard from './AddMemberTeamBoard';
 import RemoveMemberTeamBoard from './RemoveMemberTeamBoard';
 import TeamDashBoard from './TeamDashBoard';
+import MemberDashBoard from './MemberDashBoard';
 import TeamAverageWorkingHours from './TeamAverageWorkingHours';
 import './App.css';
 
@@ -159,6 +162,14 @@ function App() {
                 <TeamBoardAdminLogin />
               </ProtectedRoute>
             }
+            />
+          <Route
+            path="/TeamBoardUserLogin"
+            element={
+              <ProtectedRoute>
+                <TeamBoardUserLogin />
+              </ProtectedRoute>
+            }
           />
           <Route 
             path="/TeamBoardAdmin" 
@@ -167,6 +178,14 @@ function App() {
                 <TeamBoardAdmin />
               </ProtectedRoute>
             } 
+            />
+            <Route 
+              path="/TeamBoardUser" 
+              element={
+                <ProtectedRoute>
+                  <TeamBoardUser />
+                </ProtectedRoute>
+              } 
           />
           <Route 
             path="/CreateManageTeam" 
@@ -198,7 +217,15 @@ function App() {
               <ProtectedRoute>
                 <TeamDashBoard />
               </ProtectedRoute>
-            } 
+            }
+            />
+            <Route
+              path="/MemberDashBoard" 
+              element={
+                <ProtectedRoute>
+                  <MemberDashBoard />
+                </ProtectedRoute>
+              }  
           />
           <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours />} />
         </Routes>
