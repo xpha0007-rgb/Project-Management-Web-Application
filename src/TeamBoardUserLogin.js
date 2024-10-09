@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './TeamBoardUserLogin.css'; // Ensure this path is correct for your CSS file
 
-const TeamBoardAdminLogin = () => {
+const TeamBoardUserLogin = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -62,4 +62,4 @@ const TeamBoardAdminLogin = () => {
     );
 };
 
-export default TeamBoardAdminLogin;
+export default TeamBoardUserLogin;
