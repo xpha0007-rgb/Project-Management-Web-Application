@@ -34,43 +34,43 @@ const UserResetPassword = () => {
         }
     };
 
- return (
-    <div className="reset-password-container">
-    <div className="reset-password-box">
-        <h1>Reset Password</h1>
-        <p>Please enter your new password</p>
-
+    return (
+        <div className="reset-password-container">
+            <div className="reset-password-box">
+                <h1>Reset Password</h1>
+                <p>Please enter your new password</p>
+            
                 <form onSubmit={handleSubmit}>
 
                     {error && <div className="error">{error}</div>}
 
                     {successMessage && <div className="success">{successMessage}</div>}
-        
-        <div className="input-field">
-            <label htmlFor="username">Username</label>
+            
+                    <div className="input-field">
+                        <label htmlFor="username">Username</label>
                         <input type="text" id="username" name="username" value={username} onChange={(e) => setUsername(e.target.value)} required 
                         placeholder="Please enter your username" />
-        </div>
+                    </div>
 
-        <div className="input-field">
-            <label htmlFor="new-password">New Password</label>
+                    <div className="input-field">
+                        <label htmlFor="new-password">New Password</label>
                         <input type="password" id="new-password" name="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required 
                         placeholder="Please enter new password" />
-        </div>
+                    </div>
 
-        <div className="input-field">
-            <label htmlFor="confirm-password">Confirm Password</label>
+                    <div className="input-field">
+                        <label htmlFor="confirm-password">Confirm Password</label>
                         <input type="password" id="confirm-password" name="confirm-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required 
                         placeholder="Please confirm new password" />
-        </div>
+                    </div>
 
-        <div className="reset-button">
-            <button type="submit">Reset Password</button>
+                    <div className="reset-button">
+                        <button type="submit">Reset Password</button>
+                    </div>
+                </form>
+            </div>
         </div>
-</form>
-    </div>
-</div>
- );
+    );
 };
 
 export default UserResetPassword;
