@@ -1,5 +1,9 @@
 const router = require('express').Router();
 let User = require('../models/user.model');
+const jwt = require('jsonwebtoken');
+const verifyToken = require('../middleware/authMiddleware'); // Import the middleware
+
+const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret_key';
 
 router.route('/').get((req, res) => {
     User.find()
@@ -53,6 +57,38 @@ router.route('/update/:username').put((req, res) => { // Changed from post to pu
                 .catch(err => res.status(400).json('Error: ' + err));
         })
         .catch(err => res.status(400).json('Error: ' + err));
+});
+
+// Route for admin login
+router.route('/login').post(async (req, res) => {
+    try {
+        const { username, password } = req.body;
+
+        // Find admin by username
+        const user = await User.findOne({ username });
+        if (!user) {
+            return res.status(400).json('Invalid username or password.');
+        }
+
+        // Compare passwords directly
+        if (user.password !== password) {
+            return res.status(400).json('Invalid username or password.');
+        }
+
+        // Create JWT payload
+        const payload = {
+            id: user._id,
+            username: user.username,
+            isAdmin: user.isAdmin
+        };
+
+        // Sign token
+        const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '1h' });
+
+        res.json({ token });
+    } catch (err) {
+        res.status(500).json('Server error: ' + err.message);
+    }
 });
 
 module.exports = router;
