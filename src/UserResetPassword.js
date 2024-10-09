@@ -48,20 +48,21 @@ const UserResetPassword = () => {
         
         <div className="input-field">
             <label htmlFor="username">Username</label>
-            <input type="text" id="username" name="username" required />
+                        <input type="text" id="username" name="username" value={username} onChange={(e) => setUsername(e.target.value)} required 
+                        placeholder="Please enter your username" />
         </div>
 
         <div className="input-field">
             <label htmlFor="new-password">New Password</label>
-            <input type="password" id="new-password" name="new-password" required />
+                        <input type="password" id="new-password" name="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required 
+                        placeholder="Please enter new password" />
         </div>
 
         <div className="input-field">
             <label htmlFor="confirm-password">Confirm Password</label>
-            <input type="password" id="confirm-password" name="confirm-password" required />
+                        <input type="password" id="confirm-password" name="confirm-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required 
+                        placeholder="Please confirm new password" />
         </div>
-
-        <div className="error" id="error-message"></div>
 
         <div className="reset-button">
             <button type="submit">Reset Password</button>
@@ -69,10 +70,7 @@ const UserResetPassword = () => {
 </form>
     </div>
 </div>
-
-
  );
 };
 
 export default UserResetPassword;
-    
