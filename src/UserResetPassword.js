@@ -11,6 +11,28 @@ const UserResetPassword = () => {
     const [successMessage, setSuccessMessage] = useState('');
     const navigate = useNavigate();
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError('');
+        setSuccessMessage('');
+    
+        // Check if newPassword and confirmPassword match
+        if (newPassword !== confirmPassword) {
+            setError("Passwords do not match. Please try again.");
+            return;
+        }
+    
+        try {
+            // Send the reset password request to the backend
+            const response = await axios.post('http://localhost:5000/user/reset-password', { username, newPassword }); // Check this!!!!!!!!!!!!!
+            setSuccessMessage(response.data.message || 'Password reset successful! You can now log in with your new password.');
+            setTimeout(() => {
+                navigate('/TeamBoardUserLogin'); // Redirect to the login page after successful reset
+            }, 2000); // Redirect after 2 seconds
+        } catch (err) {
+            setError(err.response?.data.message || 'An error occurred during password reset.');
+        }
+    };
 
  return (
     <div className="reset-password-container">
