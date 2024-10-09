@@ -13,6 +13,9 @@ import DragAndDrop from './DragAndDrop';
 import TeamBoardLogin from './TeamBoardLogin';
 import TeamBoardAdminLogin from './TeamBoardAdminLogin';
 import TeamBoardAdmin from './TeamBoardAdmin';
+import CreateManageTeam from './CreateManageTeam';
+import AddMemberTeamBoard from './AddMemberTeamBoard';
+import RemoveMemberTeamBoard from './RemoveMemberTeamBoard';
 import './App.css';
 
 function App() {
@@ -160,6 +163,30 @@ function App() {
             element={
               <ProtectedRoute>
                 <TeamBoardAdmin />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/CreateManageTeam" 
+            element={
+              <ProtectedRoute>
+                <CreateManageTeam />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/AddMemberTeamBoard" 
+            element={
+              <ProtectedRoute>
+                <AddMemberTeamBoard />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/RemoveMemberTeamBoard" 
+            element={
+              <ProtectedRoute>
+                <RemoveMemberTeamBoard />
               </ProtectedRoute>
             } 
           />

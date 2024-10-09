@@ -1,0 +1,56 @@
+.remove-member-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+.remove-member-box {
+    padding: 30px;
+    background-color: transparent;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Stronger shadow for 3D effect */
+    width: 400px;
+}
+
+.remove-member-box h1 {
+    margin-bottom: 20px;
+    color: #333; /* Dark text */
+    font-size: 22px;
+}
+
+.remove-member-box label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+.remove-member-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.remove-member-box button {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff; /* White text */
+    background-color: #8B0000; /* Dark red background for "Remove" */
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.remove-member-box button:hover {
+    background-color: #DC143C; /* Crimson red background on hover */
+}
