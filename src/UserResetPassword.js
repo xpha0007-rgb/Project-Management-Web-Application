@@ -15,24 +15,44 @@ const UserResetPassword = () => {
         e.preventDefault();
         setError('');
         setSuccessMessage('');
+
     
         // Check if newPassword and confirmPassword match
         if (newPassword !== confirmPassword) {
             setError("Passwords do not match. Please try again.");
             return;
         }
+
+        if (username !== localStorage.getItem('username')){
+            setError("Invalid username.");
+            return;
+        }
+
     
         try {
-            // Send the reset password request to the backend
-            const response = await axios.post('http://localhost:5000/user/reset-password', { username, newPassword }); // Check this!!!!!!!!!!!!!
-            setSuccessMessage(response.data.message || 'Password reset successful! You can now log in with your new password.');
-            setTimeout(() => {
-                navigate('/TeamBoardUserLogin'); // Redirect to the login page after successful reset
-            }, 2000); // Redirect after 2 seconds
+            const currentUser = localStorage.getItem('username');
+            const userData = await axios.get(`http://localhost:5000/user/${currentUser}`);
+
+            const newData = {
+                username : currentUser,
+                useremail : userData.data.useremail,
+                password : newPassword,
+            };
+
+            try{
+                const response = await axios.put(`http://localhost:5000/user/update/${currentUser}`, newData);
+                console.log('Password updated successfully:', response.data);
+                setSuccessMessage( 'Password reset successful! You can now log in with your new password.');
+                navigate('/TeamBoardUser'); 
+                
+            }catch (err){
+                setError('Cannot saved the new password.')
+            }
         } catch (err) {
-            setError(err.response?.data.message || 'An error occurred during password reset.');
+            setError('Couldn\'t fetch the data.');
         }
     };
+
 
     return (
         <div className="reset-password-container">
@@ -65,7 +85,7 @@ const UserResetPassword = () => {
                     </div>
 
                     <div className="reset-button">
-                        <button type="submit">Reset Password</button>
+                        <button type="submit" onClick={handleSubmit}>Reset Password</button>
                     </div>
                 </form>
             </div>
