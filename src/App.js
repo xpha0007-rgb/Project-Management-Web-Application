@@ -22,6 +22,7 @@ import TeamDashBoard from './TeamDashBoard';
 import MemberDashBoard from './MemberDashBoard';
 import UserResetPassword from './UserResetPassword';
 import TeamAverageWorkingHours from './TeamAverageWorkingHours';
+import MemberAverageWorkingHours from './MemberAverageWorkingHours';
 import './App.css';
 import LogTime from './LogTime';  // Adjust the path if necessary depending on your file structure
 
@@ -234,6 +235,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <UserResetPassword />
+                </ProtectedRoute>
+              } 
+              />
+            <Route
+              path="/MemberAverageWorkingHours" 
+              element={
+                <ProtectedRoute>
+                  <MemberAverageWorkingHours />
                 </ProtectedRoute>
               }    
           />
