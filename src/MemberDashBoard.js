@@ -11,7 +11,7 @@ const MemberDashBoard = () => {
         e.preventDefault();
         // Logic here, after which you navigate
         console.log('Start Date:', startDate, 'End Date:', endDate);
-        navigate('/'); // Navigate to the desired route
+        navigate('/MemberAverageWorkingHours'); // Navigate to the desired route
     };
 
     return (

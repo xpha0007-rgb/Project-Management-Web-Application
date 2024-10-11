@@ -1,0 +1,59 @@
+.user-board {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f0e68c;
+    font-family: Arial, sans-serif;
+}
+
+.user-board h1 {
+    color: #fff;
+    margin-bottom: 30px; /* Spacing between the dashboard title and the boxes */
+}
+
+/* Box container to keep label above the box */
+.box-container {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Align label and box to the left */
+}
+
+/* Labels for name and time */
+.name-label, .time-label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #fff; /* Label color */
+}
+
+/* Style for the boxes (for both name and time) */
+.info-box {
+    background-color: #8c7351;
+    border-radius: 10px; /* Rounded corners */
+    padding: 20px;
+    width: 250px;
+    text-align: left;
+    margin-right: 300px;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+/* Ensure text is aligned properly within each box */
+.name-box, .time-box {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 5px 10px;
+    margin-top: 80px;
+    cursor: pointer;
+    background-color: #8c7351;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+}
