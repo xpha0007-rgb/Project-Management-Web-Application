@@ -9,7 +9,12 @@ const UserResetPassword = () => {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
+    const [showPopup, setShowPopup] = useState(false);
     const navigate = useNavigate();
+
+    const closePopup = () => {
+        setShowPopup(false);
+        };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -20,11 +25,13 @@ const UserResetPassword = () => {
         // Check if newPassword and confirmPassword match
         if (newPassword !== confirmPassword) {
             setError("Passwords do not match. Please try again.");
+            setShowPopup(true);
             return;
         }
 
         if (username !== localStorage.getItem('username')){
             setError("Invalid username.");
+            setShowPopup(true);
             return;
         }
 
@@ -46,9 +53,11 @@ const UserResetPassword = () => {
                 navigate('/TeamBoardUser'); 
                 
             }catch (err){
+                setShowPopup(true);
                 setError('Cannot saved the new password.')
             }
         } catch (err) {
+            setShowPopup(true);
             setError('Couldn\'t fetch the data.');
         }
     };
@@ -60,9 +69,6 @@ const UserResetPassword = () => {
                 <h1>Reset Password</h1>
                 <p>Please enter your new password</p>
             
-                <form onSubmit={handleSubmit}>
-
-                    {error && <div className="error">{error}</div>}
 
                     {successMessage && <div className="success">{successMessage}</div>}
             
@@ -86,8 +92,15 @@ const UserResetPassword = () => {
 
                     <div className="reset-button">
                         <button type="submit" onClick={handleSubmit}>Reset Password</button>
+                        {showPopup && (
+                            <div className="popup-overlay">
+                            <div className="popup-content">
+                                <p>{error}</p>
+                                <button onClick={closePopup}>Close</button>
+                            </div>
+                            </div>
+                        )}
                     </div>
-                </form>
             </div>
         </div>
     );
