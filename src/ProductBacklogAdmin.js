@@ -235,7 +235,7 @@ const ProductBacklogAdmin = () => {
                     </span>
                   ))
                 ) : (
-                  <span>No Tags</span>
+                  <span></span>
                 )}
               </div>
               <div className="date">
