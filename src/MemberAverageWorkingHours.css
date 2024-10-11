@@ -15,7 +15,7 @@
 }
 
 /* Box container to keep label above the box */
-.box-container {
+.user-box-container {
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
@@ -23,7 +23,7 @@
 }
 
 /* Labels for name and time */
-.name-label, .time-label {
+.user-name-label, .user-time-label {
     font-size: 1.2rem;
     font-weight: bold;
     margin-bottom: 5px;
@@ -31,7 +31,7 @@
 }
 
 /* Style for the boxes (for both name and time) */
-.info-box {
+.user-info-box {
     background-color: #8c7351;
     border-radius: 10px; /* Rounded corners */
     padding: 20px;
@@ -39,15 +39,15 @@
     text-align: left;
     margin-right: 300px;
     color: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /*Subtle shadow*/
 }
 
 /* Ensure text is aligned properly within each box */
-.name-box, .time-box {
+.user-name-box, .user-time-box {
     margin-bottom: 20px;
 }
 
-button {
+user-button {
     padding: 5px 10px;
     margin-top: 80px;
     cursor: pointer;
