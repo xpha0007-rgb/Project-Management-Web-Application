@@ -7,9 +7,37 @@ const AddMemberTeamBoard = () => {
     const [memberName, setMemberName] = useState('');
     const [memberEmail, setMemberEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setErrorMessage('');
+
+        const newUser = {
+            username: memberName,
+            userEmail: memberEmail,
+            password: password,
+            isAdmin: false,
+        };
+
+        try {
+            const response = await fetch('http://localhost:5000/user/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(newUser),
+            });
+
+            if (response.ok) {
+                navigate('/CreateManageTeam');
+            } else {
+                const data = await response.json();
+                setErrorMessage(`Error: ${data}`);
+            }
+        } catch (error) {
+            setErrorMessage(`Error: ${error.message}`);
+        }
     };
 
     return (
