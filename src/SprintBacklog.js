@@ -77,6 +77,14 @@ const SprintBacklog = () => {
     }
   };
 
+  const handleLogTimeClick = (sprint) => {
+    if (sprint) {
+      console.log("Navigating to log time with sprint ID:", sprint._id);
+      navigate(`/log-time/${sprint._id}`);
+    } else {
+      console.error("No sprint selected for logging time");
+    }
+  };
 
   return (
     <div className="containersprintbacklog">
@@ -90,12 +98,18 @@ const SprintBacklog = () => {
         <button className="menu-item" onClick={() => navigate('/sprint-backlog')}>
           Sprint Board
         </button>
-        <button className="menu-item" onClick={() => navigate('/TeamBoardLogin')}
-          >Team Board
+        <button className="menu-item" onClick={() => navigate('/TeamBoardLogin')}>
+          Team Board
         </button>
         <button className="menu-item" onClick={() => navigate('/history')}>
           History Log
         </button>
+        {/* Only show Log Time button if there's an active sprint */}
+        {sprints.some(sprint => sprint.sprintStatus === 'In progress') && (
+          <button className="menu-item" onClick={() => handleLogTimeClick(sprints.find(s => s.sprintStatus === 'In progress'))}>
+            Daily Log Time
+          </button>
+        )}
       </div>
       <div className="main-content">
         <div className="header">

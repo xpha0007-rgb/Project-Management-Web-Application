@@ -23,6 +23,7 @@ import MemberDashBoard from './MemberDashBoard';
 import UserResetPassword from './UserResetPassword';
 import TeamAverageWorkingHours from './TeamAverageWorkingHours';
 import './App.css';
+import LogTime from './LogTime';  // Adjust the path if necessary depending on your file structure
 
 function App() {
   // State to store the selected background
@@ -237,6 +238,7 @@ function App() {
               }    
           />
           <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours />} />
+          <Route path="/log-time/:sprintId" element={<LogTime />} />
         </Routes>
       </Router>
     </div>
