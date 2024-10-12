@@ -30,7 +30,16 @@ router.get('/logs/:sprintId', async (req, res) => {
 router.post('/log/:sprintId', async (req, res) => {
     const { time, userId, username } = req.body; // Extract additional fields if needed
     const { sprintId } = req.params;
-  
+
+    // Validate time format
+    const isValidTimeFormat = (time) => {
+        return /^([0-1]?[0-9]|2[0-3]):([0-5]?[0-9]):([0-5]?[0-9])$/.test(time);
+    };
+
+    if (!isValidTimeFormat(time)) {
+        return res.status(400).json({ message: 'Invalid time format. Please use HH:MM:SS.' });
+    }
+
     try {
       // Validate sprintId format
       if (!mongoose.Types.ObjectId.isValid(sprintId)) {
