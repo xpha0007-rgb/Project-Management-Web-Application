@@ -23,6 +23,8 @@ import MemberDashBoard from './MemberDashBoard';
 import UserResetPassword from './UserResetPassword';
 import TeamAverageWorkingHours from './TeamAverageWorkingHours';
 import MemberAverageWorkingHours from './MemberAverageWorkingHours';
+import ProductBacklogUser from './ProductBacklogUser';
+import SprintBoardUser from './SprintBoardUser';
 import './App.css';
 import LogTime from './LogTime';  // Adjust the path if necessary depending on your file structure
 
@@ -94,6 +96,14 @@ function App() {
               </ProtectedRoute>
             } 
           />
+          <Route
+              path="/ProductBacklogUser" 
+              element={
+                <ProtectedRoute>
+                  <ProductBacklogUser />
+                </ProtectedRoute>
+              } 
+          />
           <Route 
             path="/create-task" 
             element={
@@ -115,6 +125,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <SprintBacklog />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/SprintBoardUser" 
+            element={
+              <ProtectedRoute>
+                <SprintBoardUser />
               </ProtectedRoute>
             } 
           />
@@ -237,7 +255,7 @@ function App() {
                   <UserResetPassword />
                 </ProtectedRoute>
               } 
-              />
+            />
             <Route
               path="/MemberAverageWorkingHours" 
               element={
@@ -245,7 +263,7 @@ function App() {
                   <MemberAverageWorkingHours />
                 </ProtectedRoute>
               }    
-          />
+            />
           <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours />} />
           <Route path="/log-time/:sprintId" element={<LogTime />} />
         </Routes>

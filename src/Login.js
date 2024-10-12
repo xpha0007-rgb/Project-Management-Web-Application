@@ -21,15 +21,26 @@ const Login = () => {
         setError('');
 
         try {
-            const response = await axios.post('http://localhost:5000/admin/login', { username, password });
-            const { token } = response.data;
-            // Store token and username in localStorage
-            localStorage.setItem('authToken', token);
+            // First check for admin login
+            const adminResponse = await axios.post('http://localhost:5000/admin/login', { username, password });
+            const { token: adminToken } = adminResponse.data;
+            // If admin login is successful, store the token and redirect to admin page
+            localStorage.setItem('authToken', adminToken);
             localStorage.setItem('username', username);
-            // Redirect to admin dashboard or desired page
             navigate('/');
-        } catch (err) {
-            setError(err.response?.data || 'An error occurred.');
+        } catch (adminError) {
+            // If admin login fails, try user login
+            try {
+                const userResponse = await axios.post('http://localhost:5000/user/login', { username, password });
+                const { token: userToken } = userResponse.data;
+                // If user login is successful, store the token and redirect to user dashboard
+                localStorage.setItem('authToken', userToken);
+                localStorage.setItem('username', username);
+                navigate('/ProductBacklogUser');
+            } catch (userError) {
+                // If both admin and user login fail, show an error message
+                setError(userError.response?.data || 'Invalid credentials for both admin and user.');
+            }
         }
     };
 
