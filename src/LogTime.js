@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom'; // Import useNavigate
 import axios from 'axios';
+import './LogTime.css'; // Import the CSS file
 
 function LogTime() {
   const { sprintId } = useParams();
+  const navigate = useNavigate(); // Initialize navigate hook
   const [time, setTime] = useState('');
   const [error, setError] = useState('');
   const [logs, setLogs] = useState([]);
@@ -14,11 +16,9 @@ function LogTime() {
   useEffect(() => {
     const fetchLogs = async () => {
       try {
-        // Fetch all time logs for the sprint
         const response = await axios.get(`http://localhost:5000/time/logs/${sprintId}`);
         setLogs(response.data);
 
-        // Fetch the total logged time for the current user
         const totalResponse = await axios.get(`http://localhost:5000/time/total-time/${sprintId}/${username}`);
         setTotalTime(totalResponse.data.totalLoggedTime);
       } catch (error) {
@@ -76,7 +76,6 @@ function LogTime() {
     }
 
     try {
-      // Post the logged time to the server
       await axios.post(`http://localhost:5000/time/log/${sprintId}`, 
         { time, username },  // Pass the username in the request body
         { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
@@ -85,7 +84,6 @@ function LogTime() {
       setTime(''); // Clear input after submission
       setError('');
 
-      // Refetch logs and total time after logging new time
       const fetchLogs = async () => {
         const response = await axios.get(`http://localhost:5000/time/logs/${sprintId}`);
         setLogs(response.data);
@@ -101,20 +99,29 @@ function LogTime() {
     }
   };
 
+  // Back button handler
+  const handleBackClick = () => {
+    navigate(-1); // Navigate back to the previous page
+  };
+
   return (
-    <div>
+    <div className="log-time-container">
       <h1>Log Time for Sprint</h1>
+
+      {/* Total Logged Time just below the header */}
+      <h2 className="total-logged-time">Total Logged Time of {username}: {formatTime(totalTime)}</h2>
+
       <input
         type="text"
         value={time}
         onChange={handleTimeChange}
         placeholder="Enter time as HH:MM:SS"
+        className="time-input"  // Apply CSS class for input box
       />
-      <button onClick={handleSubmit}>Submit</button>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      <button onClick={handleSubmit} className="submit-button">Submit</button>
+      {error && <p className="error-message">{error}</p>}
       
-      <h2>Time Logs</h2>
-      <table>
+      <table className="table">
         <thead>
           <tr>
             <th>Date</th>
@@ -133,9 +140,7 @@ function LogTime() {
         </tbody>
       </table>
 
-
-      {/* Show total logged time with username */}
-      <h2>Total Logged Time of {username}: {formatTime(totalTime)}</h2>
+      <button onClick={handleBackClick} className="back-button">Back</button>
     </div>
   );
 }
