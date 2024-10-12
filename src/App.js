@@ -31,33 +31,44 @@ import LogTime from './LogTime';  // Adjust the path if necessary depending on y
 function App() {
   // State to store the selected background
   const [selectedBackground, setSelectedBackground] = useState(() => {
-    // Retrieve stored background from localStorage, default to "light"
-    return localStorage.getItem('background') || 'light';
+    return localStorage.getItem('background') || 'beach'; // Default to 'beach'
   });
 
-  // State to track if background has been selected
+  // State to store the selected theme (light or dark)
+  const [selectedTheme, setSelectedTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'light'; // Default to 'light'
+  });
+
+  // Track whether the user has selected a background and theme
   const [isBackgroundSelected, setIsBackgroundSelected] = useState(false);
 
   useEffect(() => {
-    // Store the selected background in localStorage
+    // Store the selected background and theme in localStorage
     localStorage.setItem('background', selectedBackground);
-  }, [selectedBackground]);
+    localStorage.setItem('theme', selectedTheme);
+  }, [selectedBackground, selectedTheme]);
 
   // Handler for changing the background
   const handleBackgroundChange = (e) => {
     setSelectedBackground(e.target.value);
-    setIsBackgroundSelected(true);  // Set to true once background is selected
+    setIsBackgroundSelected(true); // Set as selected
   };
 
-  // Handler to reset background selection and show the background selector again
+  // Handler for changing the theme
+  const handleThemeChange = (e) => {
+    setSelectedTheme(e.target.value);
+    setIsBackgroundSelected(true); // Set as selected
+  };
+
+  // Handler to reset background selection
   const resetBackgroundSelection = () => {
-    setIsBackgroundSelected(false); // Show background selector
+    setIsBackgroundSelected(false); // Show background and theme selectors
   };
 
   return (
-    <div className={`app-container ${selectedBackground}`}>
+    <div className={`app-container ${selectedBackground}-${selectedTheme}`}>
       <Router>
-        {/* Background Selector */}
+        {/* Background and Theme Selectors */}
         {!isBackgroundSelected && (
           <div className="background-selector">
             <label htmlFor="background">Select Background:</label>
@@ -66,11 +77,19 @@ function App() {
               value={selectedBackground}
               onChange={handleBackgroundChange}
             >
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
               <option value="beach">Beach</option>
               <option value="forest">Forest</option>
               <option value="anime">Anime</option>
+            </select>
+
+            <label htmlFor="theme">Select Theme:</label>
+            <select
+              id="theme"
+              value={selectedTheme}
+              onChange={handleThemeChange}
+            >
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
             </select>
           </div>
         )}

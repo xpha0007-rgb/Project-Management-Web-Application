@@ -6,58 +6,73 @@
   min-height: 100vh;
 }
 
+/* General Styles */
 .app-container {
-  flex-grow: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Light background */
-.light {
-  background-image: url('./background/light.jpeg');
-  background-size: cover;
-  background-position: center;
-  min-height: 100vh;
-  height: 100%;
-}
-
-/* Dark background */
-.dark {
-  background-image: url('./background/dark.jpeg');
-  background-size: cover;
-  background-position: center;
-  min-height: 100vh;
-  height: 100%;
-}
-
 /* Beach background */
-.beach {
-  background-image: url('./background/beach.jpeg');
+.beach-light {
+  background-image: url('./background/beach-light.jpeg');
   background-size: cover;
   background-position: center;
-  min-height: 100vh;
-  height: 100%;
+}
+
+.beach-dark {
+  background-image: url('./background/beach-dark.jpeg');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Forest background */
-.forest {
-  background-image: url('./background/forest.jpeg');
+.forest-light {
+  background-image: url('./background/forest-light.jpeg');
   background-size: cover;
   background-position: center;
-  min-height: 100vh;
-  height: 100%;
+}
+
+.forest-dark {
+  background-image: url('./background/forest-dark.jpeg');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Anime background */
-.anime {
-  background-image: url('./background/anime.jpeg');
+.anime-light {
+  background-image: url('./background/anime-light.jpeg');
   background-size: cover;
   background-position: center;
-  min-height: 100vh;
-  height: 100%;
 }
 
+.anime-dark {
+  background-image: url('./background/anime-dark.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Light mode button styles */
+.light button {
+  background-color: #f0f0f0;
+  color: #000;
+}
+
+.light button:hover {
+  background-color: #ddd;
+}
+
+/* Dark mode button styles */
+.dark button {
+  background-color: #393535b0;
+  color: #fff;
+}
+
+.dark button:hover {
+  background-color: #555;
+}
+
+/* Background Selector Styles */
 .background-selector {
   padding: 10px;
   background-color: rgba(255, 255, 255, 0.8);
@@ -76,6 +91,7 @@
   font-size: 1rem;
 }
 
+/* Reset background button */
 .reset-background button {
   position: fixed;
   top: 10px;
