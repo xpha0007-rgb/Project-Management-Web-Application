@@ -7,8 +7,17 @@ const timeLoggedSchema = new Schema({
         ref: 'Sprint',
         required: true
     },
+    username: {
+        type: String,
+        required: true
+    },
     time: {
-        type: String, // Storing time as string (e.g., "02:05:30" for 2 hours, 5 minutes, 30 seconds)
+        type: String, // Storing time as a string (e.g., "02:05:30")
+        required: true
+    },
+    date: {
+        type: Date,
+        default: Date.now,
         required: true
     }
 }, {
