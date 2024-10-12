@@ -30,6 +30,7 @@ const AddMemberTeamBoard = () => {
             });
 
             if (response.ok) {
+                alert('Member added successfully');
                 navigate('/CreateManageTeam');
             } else {
                 const data = await response.json();
