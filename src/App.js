@@ -48,6 +48,12 @@ function App() {
     localStorage.setItem('theme', selectedTheme);
   }, [selectedBackground, selectedTheme]);
 
+  // Update the body class based on the theme
+  useEffect(() => {
+    document.body.classList.toggle('dark-mode', selectedTheme === 'dark');
+    document.body.classList.toggle('light-mode', selectedTheme === 'light');
+  }, [selectedTheme]);
+
   // Handler for changing the background
   const handleBackgroundChange = (e) => {
     setSelectedBackground(e.target.value);
@@ -82,15 +88,29 @@ function App() {
               <option value="anime">Anime</option>
             </select>
 
-            <label htmlFor="theme">Select Theme:</label>
-            <select
-              id="theme"
-              value={selectedTheme}
-              onChange={handleThemeChange}
-            >
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
+            <div style={{alignItems: 'center', margin: '0' }}>
+              <div style={{alignItems: 'center' , marginLeft: '0'}}>
+                <input
+                  type="checkbox"
+                  id="light-mode"
+                  checked={selectedTheme === 'light'}
+                  onChange={() => setSelectedTheme('light')}
+                  style={{ margin: '0', padding: '0' }} // No margin or padding
+                />
+                <label htmlFor="light-mode" style={{ margin: '0', padding: '0' }}>Light Mode</label>
+              </div>
+
+              <div style={{alignItems: 'center', marginLeft: '0' }}> {/* Remove margin */}
+                <input
+                  type="checkbox"
+                  id="dark-mode"
+                  checked={selectedTheme === 'dark'}
+                  onChange={() => setSelectedTheme('dark')}
+                  style={{ margin: '0', padding: '0' }} // No margin or padding
+                />
+                <label htmlFor="dark-mode" style={{ margin: '0', padding: '0' }}>Dark Mode</label>
+              </div>
+            </div>
           </div>
         )}
 
