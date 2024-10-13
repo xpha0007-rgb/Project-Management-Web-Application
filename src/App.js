@@ -284,7 +284,7 @@ function App() {
               }    
             />
           <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours />} />
-          <Route path="/log-time/:sprintId" element={<LogTime />} />
+          <Route path="/log-time/:sprintId" element={<LogTime theme={selectedTheme} />} />
         </Routes>
       </Router>
     </div>

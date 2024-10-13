@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'; // Import useNavigate
 import axios from 'axios';
 import './LogTime.css'; // Import the CSS file
 
-function LogTime() {
+function LogTime({ theme }) {
   const { sprintId } = useParams();
   const navigate = useNavigate(); // Initialize navigate hook
   const [time, setTime] = useState('');
@@ -105,7 +105,7 @@ function LogTime() {
   };
 
   return (
-    <div className="log-time-container">
+    <div className={`log-time-container ${theme === 'dark' ? 'dark-theme' : ''}`}>
       <h1>Log Time for Sprint</h1>
 
       {/* Total Logged Time just below the header */}
