@@ -52,26 +52,38 @@
   background-position: center;
 }
 
-/* Light mode button styles */
-.light button {
-  background-color: #f0f0f0;
-  color: #000;
+
+/* Light Mode Styles */
+.light-mode .button {
+  background-color: #e9e0a7;
+  color: #000000;
+  border: 1px solid #000000;
 }
 
-.light button:hover {
-  background-color: #ddd;
+.light-mode .button:hover {
+  background-color: #e9e0a7;
 }
 
-/* Dark mode button styles */
-.dark button {
-  background-color: #393535b0;
-  color: #fff;
+.light-mode .container {
+  background-color: #e9e0a7;
+  border: 1px solid #000000;
 }
 
-.dark button:hover {
-  background-color: #555;
+/* Dark Mode Styles */
+.dark-mode .button {
+  background-color: #444444;
+  color: #ffffff;
+  border: 1px solid #ffffff;
 }
 
+.dark-mode .button:hover {
+  background-color: #444444;
+}
+
+.dark-mode .container {
+  background-color: #444444;
+  border: 1px solid #ffffff;
+}
 /* Background Selector Styles */
 .background-selector {
   padding: 10px;

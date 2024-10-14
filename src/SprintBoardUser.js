@@ -4,7 +4,6 @@ import axios from 'axios';
 import TimeDisplay from './timeDisplay';
 import './ProductBacklogAdmin.css';
 import './SprintBacklog.css';
-import animeChar from './background/anime_char.jpg';
 
 const SprintBoardUser = () => {
   const navigate = useNavigate();
@@ -126,7 +125,6 @@ const SprintBoardUser = () => {
           ))}
         </div>
       </div>
-      <img src={animeChar} alt="Anime character" className="anime-character" />
     </div>
   );
 };
