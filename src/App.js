@@ -131,7 +131,9 @@ function App() {
             path="/" 
             element={
               <ProtectedRoute>
-                <ProductBacklogAdmin />
+                <ProductBacklogAdmin 
+                  selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme} />
               </ProtectedRoute>
             } 
           />
@@ -139,7 +141,9 @@ function App() {
               path="/ProductBacklogUser" 
               element={
                 <ProtectedRoute>
-                  <ProductBacklogUser />
+                  <ProductBacklogUser 
+                  selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme} />
                 </ProtectedRoute>
               } 
           />
@@ -147,7 +151,10 @@ function App() {
             path="/create-task" 
             element={
               <ProtectedRoute>
-                <CreateTask />
+                <CreateTask 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -155,7 +162,10 @@ function App() {
             path="/edit-task/:id" 
             element={
               <ProtectedRoute>
-                <EditTask />
+                <EditTask 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -163,7 +173,10 @@ function App() {
             path="/sprint-backlog" 
             element={
               <ProtectedRoute>
-                <SprintBacklog />
+                <SprintBacklog 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -171,7 +184,10 @@ function App() {
             path="/SprintBoardUser" 
             element={
               <ProtectedRoute>
-                <SprintBoardUser />
+                <SprintBoardUser 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -179,7 +195,10 @@ function App() {
             path="/create-sprint" 
             element={
               <ProtectedRoute>
-                <CreateSprint />
+                <CreateSprint 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -187,7 +206,10 @@ function App() {
             path="/history" 
             element={
               <ProtectedRoute>
-                <History />
+                <History 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -195,7 +217,10 @@ function App() {
             path="/KanbanBoard/:id"
             element={
               <ProtectedRoute>
-                <KanbanBoard />
+                <KanbanBoard 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             }
           />
@@ -203,7 +228,10 @@ function App() {
             path="/DragAndDrop/:id"
             element={
               <ProtectedRoute>
-                <DragAndDrop />
+                <DragAndDrop 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             }
           />
@@ -211,7 +239,10 @@ function App() {
             path="/TeamBoardLogin"
             element={
               <ProtectedRoute>
-                <TeamBoardLogin />
+                <TeamBoardLogin 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             }
           />
@@ -219,7 +250,10 @@ function App() {
             path="/TeamBoardAdminLogin"
             element={
               <ProtectedRoute>
-                <TeamBoardAdminLogin />
+                <TeamBoardAdminLogin 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             }
             />
@@ -227,7 +261,10 @@ function App() {
             path="/TeamBoardUserLogin"
             element={
               <ProtectedRoute>
-                <TeamBoardUserLogin />
+                <TeamBoardUserLogin 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             }
           />
@@ -235,7 +272,10 @@ function App() {
             path="/TeamBoardAdmin" 
             element={
               <ProtectedRoute>
-                <TeamBoardAdmin />
+                <TeamBoardAdmin 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
             />
@@ -243,7 +283,10 @@ function App() {
               path="/TeamBoardUser" 
               element={
                 <ProtectedRoute>
-                  <TeamBoardUser />
+                  <TeamBoardUser 
+                  selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme}
+                  />
                 </ProtectedRoute>
               } 
           />
@@ -251,7 +294,10 @@ function App() {
             path="/CreateManageTeam" 
             element={
               <ProtectedRoute>
-                <CreateManageTeam />
+                <CreateManageTeam 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -259,7 +305,10 @@ function App() {
             path="/AddMemberTeamBoard" 
             element={
               <ProtectedRoute>
-                <AddMemberTeamBoard />
+                <AddMemberTeamBoard 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -267,7 +316,10 @@ function App() {
             path="/RemoveMemberTeamBoard" 
             element={
               <ProtectedRoute>
-                <RemoveMemberTeamBoard />
+                <RemoveMemberTeamBoard 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             } 
           />
@@ -275,7 +327,10 @@ function App() {
             path="/TeamDashBoard" 
             element={
               <ProtectedRoute>
-                <TeamDashBoard />
+                <TeamDashBoard 
+                selectedBackground={selectedBackground} 
+                selectedTheme={selectedTheme}
+                />
               </ProtectedRoute>
             }
             />
@@ -283,7 +338,10 @@ function App() {
               path="/MemberDashBoard" 
               element={
                 <ProtectedRoute>
-                  <MemberDashBoard />
+                  <MemberDashBoard 
+                  selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme}
+                  />
                 </ProtectedRoute>
               }
             />
@@ -291,7 +349,10 @@ function App() {
               path="/UserResetPassword" 
               element={
                 <ProtectedRoute>
-                  <UserResetPassword />
+                  <UserResetPassword 
+                  selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme}
+                  />
                 </ProtectedRoute>
               } 
             />
@@ -299,12 +360,17 @@ function App() {
               path="/MemberAverageWorkingHours" 
               element={
                 <ProtectedRoute>
-                  <MemberAverageWorkingHours />
+                  <MemberAverageWorkingHours 
+                  selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme}
+                  />
                 </ProtectedRoute>
               }    
             />
-          <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours />} />
-          <Route path="/log-time/:sprintId" element={<LogTime theme={selectedTheme} />} />
+          <Route path="/TeamAverageWorkingHours" element={<TeamAverageWorkingHours selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme}/>} />
+          <Route path="/log-time/:sprintId" element={<LogTime theme={selectedTheme} selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme}/>} />
         </Routes>
       </Router>
     </div>
