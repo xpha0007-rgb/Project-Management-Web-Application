@@ -2,8 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import './KanbanBoard.css';
+import animeChar1 from './characters/anime_char_1.jpg';
+import animeChar2 from './characters/anime_char_2.png';
+import animeChar3 from './characters/anime_char_3.png';
+import animeChar4 from './characters/anime_char_4.png';
+import animeChar5 from './characters/anime_char_5.png';
+import animeChar6 from './characters/anime_char_6.png';
 
-const KanbanBoard = () => {
+const KanbanBoard = ({selectedBackground}) => {
   const { id } = useParams();
   const [tasks, setTasks] = useState([]);
   const [updatedTasks, setUpdatedTasks] = useState([]); // Temporary state for tracking task updates
@@ -290,6 +296,95 @@ const KanbanBoard = () => {
       <button onClick={handleCancel} className="cancel-kanban">Cancel</button>
       <button onClick={handleSaveChanges} className="save-changes-kanban">Save Changes</button>
       <button onClick={handleDelete} className="delete-sprint-kanban">Delete</button>
+
+      {selectedBackground === 'anime' && (
+          <>
+            <img 
+              src={animeChar1} 
+              alt="Anime Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '600px',
+                left: '470px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar2} 
+              alt="Anime Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '470px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar3} 
+              alt="Anime Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '350px',
+                left: '470px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar4} 
+              alt="Anime Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '350px',
+                left: '960px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar5} 
+              alt="Anime Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '600px',
+                left: '950px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar6} 
+              alt="Anime Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '955px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
     </div>
   );
 };

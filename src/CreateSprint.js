@@ -3,8 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
 import axios from 'axios';
 import './CreateSprint.css';
+import animeChar1 from './characters/anime_char_1.jpg';
+import animeChar2 from './characters/anime_char_2.png';
+import animeChar3 from './characters/anime_char_3.png';
+import animeChar4 from './characters/anime_char_4.png';
+import animeChar5 from './characters/anime_char_5.png';
+import animeChar6 from './characters/anime_char_6.png';
 
-const CreateSprint = () => {
+
+const CreateSprint = ({selectedBackground}) => {
     const navigate = useNavigate()
     const [sprintName, setSprintName] = useState('');
     const [sprintStatus, setSprintStatus] = useState('Not started');
@@ -144,6 +151,95 @@ return (
             )}
             
         </div>
+
+      {selectedBackground === 'anime' && (
+        <>
+          <img 
+            src={animeChar1} 
+            alt="Anime Character 1" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '550px',
+              left: '250px',
+              transform: 'scale(2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar2} 
+            alt="Anime Character 2" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '200px',
+              left: '250px',
+              transform: 'scale(2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar3} 
+            alt="Anime Character 3" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '200px',
+              left: '1170px',
+              transform: 'scale(2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar4} 
+            alt="Anime Character 4" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '630px',
+              left: '710px',
+              transform: 'scale(2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar5} 
+            alt="Anime Character 5" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '590px',
+              left: '1100px',
+              transform: 'scale(2.5)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar6} 
+            alt="Anime Character 6" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '170px',
+              left: '710px',
+              transform: 'scale(2.2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+        </>
+      )}
     </div>
     );
 };

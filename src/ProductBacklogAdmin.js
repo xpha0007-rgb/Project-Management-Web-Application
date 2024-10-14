@@ -4,6 +4,12 @@ import Select from 'react-select';
 import axios from 'axios';
 import TimeDisplay from './timeDisplay';
 import './ProductBacklogAdmin.css';
+import animeChar1 from './characters/anime_char_1.jpg';
+import animeChar2 from './characters/anime_char_2.png';
+import animeChar3 from './characters/anime_char_3.png';
+import animeChar4 from './characters/anime_char_4.png';
+import animeChar5 from './characters/anime_char_5.png';
+import animeChar6 from './characters/anime_char_6.png';
 
 const CustomDropdown = ({ options, onSelect }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,7 +43,7 @@ const CustomDropdown = ({ options, onSelect }) => {
   );
 };
 
-const ProductBacklogAdmin = () => {
+const ProductBacklogAdmin = ({selectedBackground}) => {
   const [tasks, setTasks] = useState([]);
   const [filteredTasks, setFilteredTasks] = useState([]);
   const [selectedFilters, setSelectedFilters] = useState([]);
@@ -244,6 +250,95 @@ const ProductBacklogAdmin = () => {
           ))}
         </div>
       </div>
+      
+      {selectedBackground === 'anime' && (
+          <>
+            <img 
+              src={animeChar1} 
+              alt="Anime Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '720px',
+                left: '100px',
+                transform: 'scale(3)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar2} 
+              alt="Anime Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '350px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar3} 
+              alt="Anime Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '600px',
+                left: '675px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar4} 
+              alt="Anime Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '365px',
+                left: '905px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar5} 
+              alt="Anime Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '800px',
+                left: '1100px',
+                transform: 'scale(4)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar6} 
+              alt="Anime Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '60px',
+                left: '720px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
     </div>
   );
 };

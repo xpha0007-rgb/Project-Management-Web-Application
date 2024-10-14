@@ -1,5 +1,11 @@
 import React from 'react';
 import './TeamAverageWorkingHours.css';  // Ensure CSS file is correctly linked
+import animeChar1 from './characters/anime_char_1.jpg';
+import animeChar2 from './characters/anime_char_2.png';
+import animeChar3 from './characters/anime_char_3.png';
+import animeChar4 from './characters/anime_char_4.png';
+import animeChar5 from './characters/anime_char_5.png';
+import animeChar6 from './characters/anime_char_6.png';
 
 const teamData = [
     { id: 1, name: "Alvin Ng Tze Yong", hours: 18.6 },
@@ -10,7 +16,7 @@ const teamData = [
     { id: 6, name: "Cassandra Fung Mei Ching", hours: 5.7 }
 ];
 
-const TeamAverageWorkingHours = () => {
+const TeamAverageWorkingHours = ({selectedBackground}) => {
     const handleShowGraph = (name) => {
         alert(`Show graph for ${name}`);
         // Here you would ideally handle graph display logic or navigation.
@@ -42,6 +48,94 @@ const TeamAverageWorkingHours = () => {
                     ))}
                 </tbody>
             </table>
+            {selectedBackground === 'anime' && (
+                <>
+                    <img 
+                    src={animeChar1} 
+                    alt="Anime Character 1" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '160px',
+                        left: '350px',
+                        transform: 'scale(2)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar2} 
+                    alt="Anime Character 2" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '220px',
+                        left: '550px',
+                        transform: 'scale(2)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar3} 
+                    alt="Anime Character 3" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '220px',
+                        left: '160px',
+                        transform: 'scale(1.8)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar4} 
+                    alt="Anime Character 4" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '220px',
+                        left: '1100px',
+                        transform: 'scale(1.8)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar5} 
+                    alt="Anime Character 5" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '220px',
+                        left: '1280px',
+                        transform: 'scale(2)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar6} 
+                    alt="Anime Character 6" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '230px',
+                        left: '900px',
+                        transform: 'scale(2.5)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                />
+            </>
+            )}
         </div>
     );
 };

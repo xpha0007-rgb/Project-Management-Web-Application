@@ -2,8 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom'; // Import useNavigate
 import axios from 'axios';
 import './LogTime.css'; // Import the CSS file
+import animeChar1 from './characters/anime_char_1.jpg';
+import animeChar2 from './characters/anime_char_2.png';
+import animeChar3 from './characters/anime_char_3.png';
+import animeChar4 from './characters/anime_char_4.png';
+import animeChar5 from './characters/anime_char_5.png';
+import animeChar6 from './characters/anime_char_6.png';
 
-function LogTime({ theme }) {
+function LogTime({ theme, selectedBackground }) {
   const { sprintId } = useParams();
   const navigate = useNavigate(); // Initialize navigate hook
   const [time, setTime] = useState('');
@@ -141,6 +147,95 @@ function LogTime({ theme }) {
       </table>
 
       <button onClick={handleBackClick} className="back-button">Back</button>
+
+      {selectedBackground === 'anime' && (
+                <>
+                    <img 
+                    src={animeChar1} 
+                    alt="Anime Character 1" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '220px',
+                        left: '450px',
+                        transform: 'scale(2)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar2} 
+                    alt="Anime Character 2" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '460px',
+                        left: '450px',
+                        transform: 'scale(2)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar3} 
+                    alt="Anime Character 3" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '50px',
+                        left: '450px',
+                        transform: 'scale(1.8)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar4} 
+                    alt="Anime Character 4" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '50px',
+                        left: '1000px',
+                        transform: 'scale(1.8)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar5} 
+                    alt="Anime Character 5" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '250px',
+                        left: '1000px',
+                        transform: 'scale(2)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                    />
+                    <img 
+                    src={animeChar6} 
+                    alt="Anime Character 6" 
+                    style={{
+                        position: 'absolute',
+                        width: '50px',
+                        height: 'auto',
+                        top: '480px',
+                        left: '1000px',
+                        transform: 'scale(2.5)',
+                        margin: '0',
+                        zIndex: 1000
+                    }} 
+                />
+            </>
+            )}
     </div>
   );
 }
