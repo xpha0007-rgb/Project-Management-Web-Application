@@ -67,7 +67,7 @@ const KanbanBoard = () => {
     const taskId = event.dataTransfer.getData('taskId');
     const updatedTasksCopy = updatedTasks.map((task) => {
       if (task._id === taskId) {
-        return { ...task, taskStatus: status }; // Update task status in temporary state
+        return { ...task, taskStatus: status, timeCompleted: new Date().toISOString(), }; // Update task status in temporary state
       }
       return task;
     });
@@ -93,6 +93,7 @@ const KanbanBoard = () => {
 
     try {
       await Promise.all(updateTasks);
+      console.log(updateTasks)
       console.log("All tasks updated successfully!");
       alert('All tasks updated successfully!');
       navigate('/sprint-backlog')
@@ -149,6 +150,7 @@ const KanbanBoard = () => {
       const updatedTasks = tasks.map(task => ({
         ...task, 
         taskStatus: 'Completed',
+        timeCompleted: new Date().toISOString(),
         name: task.name,
         required: task.required,
         assignee: task.assignee,
