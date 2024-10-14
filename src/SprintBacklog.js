@@ -27,28 +27,35 @@ const SprintBacklog = () => {
 
   const checkAndUpdateSprintStatus = (sprints) => {
     const today = new Date();
-    const todayString = today.toLocaleDateString('en-CA'); // Normalize today's date to 'YYYY-MM-DD' format
+    const todayString = today.toLocaleDateString('en-CA');
 
-    return sprints.map(sprint => {
+    const sprintUpdates = []; // Array to hold updates
+
+    const updatedSprints = sprints.map(sprint => {
       const startDate = new Date(sprint.startDate);
-      const startDateString = startDate.toLocaleDateString('en-CA'); // Normalize start date
+      const startDateString = startDate.toLocaleDateString('en-CA');
       const endDate = new Date(sprint.endDate);
-      const endDateString = endDate.toLocaleDateString('en-CA'); // Normalize end date
+      const endDateString = endDate.toLocaleDateString('en-CA');
 
       let updatedSprint = { ...sprint };
 
       if (startDateString === todayString && sprint.sprintStatus === 'Not started') {
         updatedSprint.sprintStatus = 'In progress';
-        updateSprintStatus(sprint._id, 'In progress');
+        sprintUpdates.push({ id: sprint._id, status: 'In progress' });
       } 
       
       if (endDateString === todayString && sprint.sprintStatus !== 'Completed') {
         updatedSprint.sprintStatus = 'Completed';
-        updateSprintStatus(sprint._id, 'Completed');
+        sprintUpdates.push({ id: sprint._id, status: 'Completed' });
       }
 
       return updatedSprint;
     });
+
+    // Now update the statuses outside of the map function
+    sprintUpdates.forEach(({ id, status }) => updateSprintStatus(id, status));
+
+    return updatedSprints;
   };
 
   const updateSprintStatus = async (sprintId, newStatus) => {
@@ -111,6 +118,7 @@ const SprintBacklog = () => {
           </button>
         )}
       </div>
+      
       <div className="main-content">
         <div className="header">
           <h2>Sprint Board:</h2>
@@ -118,20 +126,33 @@ const SprintBacklog = () => {
             Create Sprint
           </button>
         </div>
+        
         <div className="sprint-box-container">
           {sprints.map((sprint, index) => (
-            <button className="sprint-box" onClick={() => handleSprintClick(sprint)} key={index}>
-              <div>Sprint: {sprint.sprintName}</div>
-              <div>Start Date: {formatDate(sprint.startDate)}</div>
-              <div>End Date: {formatDate(sprint.endDate)}</div>
-              <div>Status: {sprint.sprintStatus}</div>
-            </button>
+            <div className="sprint-item" key={index}>
+              {/* Sprint Details Button */}
+              <button className="sprint-box" onClick={() => handleSprintClick(sprint)}>
+                <div>Sprint: {sprint.sprintName}</div>
+                <div>Start Date: {formatDate(sprint.startDate)}</div>
+                <div>End Date: {formatDate(sprint.endDate)}</div>
+                <div>Status: {sprint.sprintStatus}</div>
+              </button>
+              
+              {/* Show Graph Button */}
+              <button 
+                className="show-graph-button" 
+                onClick={() => navigate(`/BurnDownChart/${sprint._id}`)} // Pass an arrow function
+              >
+                Show Graph
+              </button>
+            </div>
           ))}
         </div>
       </div>
+      
       <img src={animeChar} alt="Anime character" className="anime-character" />
     </div>
   );
-};
+}; 
 
 export default SprintBacklog;
