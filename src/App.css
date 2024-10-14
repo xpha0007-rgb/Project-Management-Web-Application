@@ -119,3 +119,69 @@
 .reset-background button:hover {
   background-color: #ddd;
 }
+
+/* .anime-character-1 {
+  position: absolute;
+  width: 50px;
+  height: auto;
+  top: 430px;
+  left: 10px;
+  transform: scale(0.45);
+  margin: 0;
+  z-index: 1000;
+}
+
+.anime-character-2 {
+  position: absolute;
+  width: 20px;
+  height: auto;
+  bottom: 300px;
+  left: 10px;
+  transform: scale(0.09);
+  margin: 0;
+  z-index: 1000;
+}
+
+.anime-character-3 {
+  position: absolute;
+  width: 50px;
+  height: auto;
+  bottom: 300px;
+  left: 10px;
+  transform: scale(0.08);
+  margin: 0;
+  z-index: 1000;
+}
+
+.anime-character-4 {
+  position: absolute;
+  width: 50px;
+  height: auto;
+  top: 430px;
+  left: 10px;
+  transform: scale(0.45);
+  margin: 0;
+  z-index: 1000;
+}
+
+.anime-character-5 {
+  position: absolute;
+  width: 50px;
+  height: auto;
+  top: 430px;
+  left: 10px;
+  transform: scale(0.45);
+  margin: 0;
+  z-index: 1000;
+}
+
+.anime-character-6 {
+  position: absolute;
+  width: 50px;
+  height: auto;
+  bottom: 560px;
+  left: 10px;
+  transform: scale(0.1);
+  margin: 0;
+  z-index: 1000;
+} */
