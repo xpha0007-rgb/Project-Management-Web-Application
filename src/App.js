@@ -124,7 +124,8 @@ function App() {
         )}
 
         <Routes>
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login selectedBackground={selectedBackground} 
+                  selectedTheme={selectedTheme}/>} />
           
           {/* Protected Routes */}
           <Route 
