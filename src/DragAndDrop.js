@@ -8,6 +8,18 @@ import animeChar3 from './characters/anime_char_3.png';
 import animeChar4 from './characters/anime_char_4.png';
 import animeChar5 from './characters/anime_char_5.png';
 import animeChar6 from './characters/anime_char_6.png';
+import beachChar1 from './characters/beach_char_1.png';
+import beachChar2 from './characters/beach_char_2.png';
+import beachChar3 from './characters/beach_char_3.png';
+import beachChar4 from './characters/beach_char_4.png';
+import beachChar5 from './characters/beach_char_5.png';
+import beachChar6 from './characters/beach_char_6.png';
+import forestChar1 from './characters/forest_char_1.png';
+import forestChar2 from './characters/forest_char_2.png';
+import forestChar3 from './characters/forest_char_3.png';
+import forestChar4 from './characters/forest_char_4.png';
+import forestChar5 from './characters/forest_char_5.png';
+import forestChar6 from './characters/forest_char_6.png';
 
 const DragAndDrop = ({selectedBackground}) => {
     const [tasks, setTasks] = useState([]); // Tasks available for dragging
@@ -288,9 +300,9 @@ const DragAndDrop = ({selectedBackground}) => {
                 position: 'absolute',
                 width: '50px',
                 height: 'auto',
-                top: '720px',
-                left: '100px',
-                transform: 'scale(3)',
+                top: '100px',
+                left: '700px',
+                transform: 'scale(2)',
                 margin: '0',
                 zIndex: 1000
               }} 
@@ -302,8 +314,8 @@ const DragAndDrop = ({selectedBackground}) => {
                 position: 'absolute',
                 width: '50px',
                 height: 'auto',
-                top: '100px',
-                left: '350px',
+                top: '330px',
+                left: '700px',
                 transform: 'scale(2)',
                 margin: '0',
                 zIndex: 1000
@@ -316,8 +328,8 @@ const DragAndDrop = ({selectedBackground}) => {
                 position: 'absolute',
                 width: '50px',
                 height: 'auto',
-                top: '600px',
-                left: '675px',
+                top: '465px',
+                left: '700px',
                 transform: 'scale(1.8)',
                 margin: '0',
                 zIndex: 1000
@@ -330,8 +342,8 @@ const DragAndDrop = ({selectedBackground}) => {
                 position: 'absolute',
                 width: '50px',
                 height: 'auto',
-                top: '365px',
-                left: '905px',
+                top: '600px',
+                left: '700px',
                 transform: 'scale(1.8)',
                 margin: '0',
                 zIndex: 1000
@@ -344,9 +356,9 @@ const DragAndDrop = ({selectedBackground}) => {
                 position: 'absolute',
                 width: '50px',
                 height: 'auto',
-                top: '800px',
-                left: '1100px',
-                transform: 'scale(4)',
+                top: '750px',
+                left: '700px',
+                transform: 'scale(2)',
                 margin: '0',
                 zIndex: 1000
               }} 
@@ -358,8 +370,184 @@ const DragAndDrop = ({selectedBackground}) => {
                 position: 'absolute',
                 width: '50px',
                 height: 'auto',
-                top: '60px',
-                left: '720px',
+                top: '870px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
+        {selectedBackground === 'beach' && (
+          <>
+            <img 
+              src={beachChar1} 
+              alt="Beach Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar2} 
+              alt="Beach Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '250px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar3} 
+              alt="Beach Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '400px',
+                left: '700px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar4} 
+              alt="Beach Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '550px',
+                left: '700px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar5} 
+              alt="Beach Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '700px',
+                left: '700px',
+                transform: 'scale(1.7)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar6} 
+              alt="Beach Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '850px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
+        {selectedBackground === 'forest' && (
+          <>
+            <img 
+              src={forestChar1} 
+              alt="Forest Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '700px',
+                transform: 'scale(3)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar2} 
+              alt="Forest Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '230px',
+                left: '700px',
+                transform: 'scale(3)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar3} 
+              alt="Forest Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '400px',
+                left: '700px',
+                transform: 'scale(2.5)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar4} 
+              alt="Forest Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '550px',
+                left: '700px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar5} 
+              alt="Forest Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '700px',
+                left: '700px',
+                transform: 'scale(4)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar6} 
+              alt="Forest Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '880px',
+                left: '700px',
                 transform: 'scale(2)',
                 margin: '0',
                 zIndex: 1000

@@ -8,6 +8,18 @@ import animeChar3 from './characters/anime_char_3.png';
 import animeChar4 from './characters/anime_char_4.png';
 import animeChar5 from './characters/anime_char_5.png';
 import animeChar6 from './characters/anime_char_6.png';
+import beachChar1 from './characters/beach_char_1.png';
+import beachChar2 from './characters/beach_char_2.png';
+import beachChar3 from './characters/beach_char_3.png';
+import beachChar4 from './characters/beach_char_4.png';
+import beachChar5 from './characters/beach_char_5.png';
+import beachChar6 from './characters/beach_char_6.png';
+import forestChar1 from './characters/forest_char_1.png';
+import forestChar2 from './characters/forest_char_2.png';
+import forestChar3 from './characters/forest_char_3.png';
+import forestChar4 from './characters/forest_char_4.png';
+import forestChar5 from './characters/forest_char_5.png';
+import forestChar6 from './characters/forest_char_6.png';
 
 const KanbanBoard = ({selectedBackground}) => {
   const { id } = useParams();
@@ -378,6 +390,182 @@ const KanbanBoard = ({selectedBackground}) => {
                 height: 'auto',
                 top: '100px',
                 left: '955px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
+        {selectedBackground === 'beach' && (
+          <>
+            <img 
+              src={beachChar1} 
+              alt="Beach Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '600px',
+                left: '460px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar2} 
+              alt="Beach Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '460px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar3} 
+              alt="Beach Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '350px',
+                left: '460px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar4} 
+              alt="Beach Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '350px',
+                left: '940px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar5} 
+              alt="Beach Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '600px',
+                left: '940px',
+                transform: 'scale(1.5)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar6} 
+              alt="Beach Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '940px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
+        {selectedBackground === 'forest' && (
+          <>
+            <img 
+              src={forestChar1} 
+              alt="Forest Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '600px',
+                left: '450px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar2} 
+              alt="Forest Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '450px',
+                transform: 'scale(2.5)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar3} 
+              alt="Forest Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '350px',
+                left: '450px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar4} 
+              alt="Forest Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '350px',
+                left: '940px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar5} 
+              alt="Forest Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '600px',
+                left: '940px',
+                transform: 'scale(3)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar6} 
+              alt="Forest Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '940px',
                 transform: 'scale(2)',
                 margin: '0',
                 zIndex: 1000
