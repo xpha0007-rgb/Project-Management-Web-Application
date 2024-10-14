@@ -18,6 +18,9 @@ const taskSchema = new Schema({
         enum: ['Pending', 'In-progress', 'Completed'], 
         default: 'Pending'
     },
+    timeCompleted: {
+        type: Date,
+    },
     type: { 
         type: String, 
         required: true, 
