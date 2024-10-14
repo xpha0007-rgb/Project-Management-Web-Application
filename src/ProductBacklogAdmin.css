@@ -6,15 +6,6 @@ body {
   position: relative;
 }
 
-.anime-character {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200px;
-  height: auto;
-  z-index: 1000;
-}
-
 .containerproductbacklog {
   width: 80%;
   height: 982px;
@@ -307,11 +298,4 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.anime-character {
-  display: block;
-  transform: scale(0.7);
-  top: 600px; /* Moves the image 50px down */
-  margin: 1px auto;
 }
