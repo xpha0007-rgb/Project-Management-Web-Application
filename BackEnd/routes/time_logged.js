@@ -23,6 +23,13 @@ router.get('/logs/:sprintId', async (req, res) => {
   }
 });
 
+router.route('/').get((req, res) => {
+  TimeLogged.find()
+      .then(time => res.json(time)) // Changed tasks to time to match the resolved variable
+      .catch(err => res.status(400).json('Error: ' + err));
+});
+
+
 // POST route to log time
 router.post('/log/:sprintId', async (req, res) => {
   const { time, username } = req.body; // Only username is required now

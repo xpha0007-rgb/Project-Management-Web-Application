@@ -1,19 +1,36 @@
-import React from 'react';
-import './TeamAverageWorkingHours.css';  // Ensure CSS file is correctly linked
-
-const teamData = [
-    { id: 1, name: "Alvin Ng Tze Yong", hours: 18.6 },
-    { id: 2, name: "Desmond Wong Zi Heng", hours: 12.4 },
-    { id: 3, name: "Amanda Tey Qi En", hours: 10.3 },
-    { id: 4, name: "Jasper Chung Jia Wei", hours: 9.6 },
-    { id: 5, name: "Jupiter Lee Wei Fung", hours: 7.1 },
-    { id: 6, name: "Cassandra Fung Mei Ching", hours: 5.7 }
-];
+import React, { useState } from 'react';
+import { Bar } from 'react-chartjs-2';
+import { useLocation } from 'react-router-dom'; // Import to use location state
+import './TeamAverageWorkingHours.css';
 
 const TeamAverageWorkingHours = () => {
-    const handleShowGraph = (name) => {
-        alert(`Show graph for ${name}`);
-        // Here you would ideally handle graph display logic or navigation.
+    const [selectedUser, setSelectedUser] = useState(null);
+    const location = useLocation(); // To access route state
+    const timeLogs = location.state?.timeLogs || []; // Ensure timeLogs is an array
+
+    const handleShowGraph = (userIndex) => {
+        setSelectedUser(userIndex);
+    };
+
+    const data = {
+        labels: selectedUser !== null ? timeLogs[selectedUser]?.map(log => log.date) : [],
+        datasets: [
+            {
+                label: 'Hours Logged',
+                data: selectedUser !== null ? timeLogs[selectedUser]?.map(log => log.hours) : [],
+                backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                borderColor: 'rgba(255, 99, 132, 1)',
+                borderWidth: 1,
+            },
+        ],
+    };
+
+    const options = {
+        scales: {
+            y: {
+                beginAtZero: true,
+            },
+        },
     };
 
     return (
@@ -25,23 +42,24 @@ const TeamAverageWorkingHours = () => {
                     <tr>
                         <th>Count</th>
                         <th>Name</th>
-                        <th>Average Work Hour Per Day Over the Past 7 Days</th>
+                        <th>Average Work Hour Per Day Over the Period of Time</th>
                         <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {teamData.map((member, index) => (
-                        <tr key={member.id}>
+                    {timeLogs.map((member, index) => (
+                        <tr key={member.id || index}>
                             <td>{index + 1}</td>
                             <td>{member.name}</td>
                             <td>{member.hours}</td>
-                            <td>
-                                <button onClick={() => handleShowGraph(member.name)}>Show Graph</button>
-                            </td>
+                            <td><button onClick={() => handleShowGraph(index)}>Show Graph</button></td>
                         </tr>
                     ))}
                 </tbody>
             </table>
+            {selectedUser !== null && (
+                <Bar data={data} options={options} />
+            )}
         </div>
     );
 };
