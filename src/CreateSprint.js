@@ -3,8 +3,26 @@ import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
 import axios from 'axios';
 import './CreateSprint.css';
+import animeChar1 from './characters/anime_char_1.jpg';
+import animeChar2 from './characters/anime_char_2.png';
+import animeChar3 from './characters/anime_char_3.png';
+import animeChar4 from './characters/anime_char_4.png';
+import animeChar5 from './characters/anime_char_5.png';
+import animeChar6 from './characters/anime_char_6.png';
+import beachChar1 from './characters/beach_char_1.png';
+import beachChar2 from './characters/beach_char_2.png';
+import beachChar3 from './characters/beach_char_3.png';
+import beachChar4 from './characters/beach_char_4.png';
+import beachChar5 from './characters/beach_char_5.png';
+import beachChar6 from './characters/beach_char_6.png';
+import forestChar1 from './characters/forest_char_1.png';
+import forestChar2 from './characters/forest_char_2.png';
+import forestChar3 from './characters/forest_char_3.png';
+import forestChar4 from './characters/forest_char_4.png';
+import forestChar5 from './characters/forest_char_5.png';
+import forestChar6 from './characters/forest_char_6.png';
 
-const CreateSprint = () => {
+const CreateSprint = ({selectedBackground}) => {
     const navigate = useNavigate()
     const [sprintName, setSprintName] = useState('');
     const [sprintStatus, setSprintStatus] = useState('Not started');
@@ -75,9 +93,14 @@ const CreateSprint = () => {
                 },
             });
     
-            console.log('Sprint saved successfully:', saveResponse.data);
-            alert('Sprint saved successfully!');
-            navigate('/sprint-backlog');
+            if (saveResponse.data.sprint) {
+                console.log('Sprint saved successfully:', saveResponse.data.sprint);
+                alert(saveResponse.data.message); // This will show any warnings if there were issues logging history
+                navigate('/sprint-backlog');
+            } else {
+                console.error('Error saving sprint:', saveResponse.data.message);
+                alert('Failed to save the Sprint. Please check the console for errors.');
+            }
     
         } catch (error) {
             console.error('Error checking or saving sprint:', error);
@@ -144,6 +167,271 @@ return (
             )}
             
         </div>
+
+      {selectedBackground === 'anime' && (
+        <>
+          <img 
+            src={animeChar1} 
+            alt="Anime Character 1" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '550px',
+              left: '250px',
+              transform: 'scale(2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar2} 
+            alt="Anime Character 2" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '200px',
+              left: '250px',
+              transform: 'scale(2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar3} 
+            alt="Anime Character 3" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '200px',
+              left: '1170px',
+              transform: 'scale(2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar4} 
+            alt="Anime Character 4" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '630px',
+              left: '710px',
+              transform: 'scale(2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar5} 
+            alt="Anime Character 5" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '590px',
+              left: '1100px',
+              transform: 'scale(2.5)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={animeChar6} 
+            alt="Anime Character 6" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '170px',
+              left: '710px',
+              transform: 'scale(2.2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+        </>
+      )}
+      {selectedBackground === 'beach' && (
+        <>
+          <img 
+            src={beachChar1} 
+            alt="Beach Character 1" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '570px',
+              left: '250px',
+              transform: 'scale(4)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={beachChar2} 
+            alt="Beach Character 2" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '200px',
+              left: '250px',
+              transform: 'scale(4)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={beachChar3} 
+            alt="Beach Character 3" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '200px',
+              left: '1100px',
+              transform: 'scale(3)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={beachChar4} 
+            alt="Beach Character 4" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '630px',
+              left: '680px',
+              transform: 'scale(3)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={beachChar5} 
+            alt="Beach Character 5" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '620px',
+              left: '1120px',
+              transform: 'scale(2.5)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={beachChar6} 
+            alt="Beach Character 6" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '160px',
+              left: '680px',
+              transform: 'scale(3)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+        </>
+      )}
+      {selectedBackground === 'forest' && (
+        <>
+          <img 
+            src={forestChar1} 
+            alt="Forest Character 1" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '550px',
+              left: '250px',
+              transform: 'scale(4)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={forestChar2} 
+            alt="Forest Character 2" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '200px',
+              left: '300px',
+              transform: 'scale(4)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={forestChar3} 
+            alt="Forest Character 3" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '240px',
+              left: '1100px',
+              transform: 'scale(3)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={forestChar4} 
+            alt="Forest Character 4" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '630px',
+              left: '710px',
+              transform: 'scale(3)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={forestChar5} 
+            alt="Forest Character 5" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '590px',
+              left: '1120px',
+              transform: 'scale(4)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+          <img 
+            src={forestChar6} 
+            alt="Forest Character 6" 
+            style={{
+              position: 'absolute',
+              width: '50px',
+              height: 'auto',
+              top: '170px',
+              left: '710px',
+              transform: 'scale(2.2)',
+              margin: '0',
+              zIndex: 1000
+            }} 
+          />
+        </>
+      )}
     </div>
     );
 };

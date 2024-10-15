@@ -65,6 +65,7 @@ router.route('/add').post((req, res) => {
     const assignee = req.body.assignee;
     const priority = req.body.priority;
     const taskStatus = req.body.taskStatus;
+    const timeCompleted = req.body.timeCompleted || null;
     const type = req.body.type;
     const description = req.body.description;
     const date = req.body.date ? Date.parse(req.body.date) : Date.now();
@@ -79,6 +80,7 @@ router.route('/add').post((req, res) => {
         assignee,
         priority,
         taskStatus,
+        timeCompleted,
         type,
         description,
         date,
@@ -144,6 +146,7 @@ router.route('/update/:id').put((req, res) => {
             task.assignee = req.body.assignee;
             task.priority = req.body.priority;
             task.taskStatus = req.body.taskStatus;
+            task.timeCompleted = req.body.timeCompleted ? new Date(req.body.timeCompleted) : task.timeCompleted;
             task.type = req.body.type;
             task.description = req.body.description;
             task.date = req.body.date ? Date.parse(req.body.date) : task.date;

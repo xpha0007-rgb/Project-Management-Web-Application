@@ -2,8 +2,26 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './DragAndDrop.css';
 import { useNavigate, useParams } from 'react-router-dom';
+import animeChar1 from './characters/anime_char_1.jpg';
+import animeChar2 from './characters/anime_char_2.png';
+import animeChar3 from './characters/anime_char_3.png';
+import animeChar4 from './characters/anime_char_4.png';
+import animeChar5 from './characters/anime_char_5.png';
+import animeChar6 from './characters/anime_char_6.png';
+import beachChar1 from './characters/beach_char_1.png';
+import beachChar2 from './characters/beach_char_2.png';
+import beachChar3 from './characters/beach_char_3.png';
+import beachChar4 from './characters/beach_char_4.png';
+import beachChar5 from './characters/beach_char_5.png';
+import beachChar6 from './characters/beach_char_6.png';
+import forestChar1 from './characters/forest_char_1.png';
+import forestChar2 from './characters/forest_char_2.png';
+import forestChar3 from './characters/forest_char_3.png';
+import forestChar4 from './characters/forest_char_4.png';
+import forestChar5 from './characters/forest_char_5.png';
+import forestChar6 from './characters/forest_char_6.png';
 
-const DragAndDrop = () => {
+const DragAndDrop = ({selectedBackground}) => {
     const [tasks, setTasks] = useState([]); // Tasks available for dragging
     const [todoTasks, setTodoTasks] = useState([]); // Tasks in the sprint's to-do list
     const [currentSprint, setCurrentSprint] = useState(null);
@@ -90,7 +108,7 @@ const DragAndDrop = () => {
       };
   
       try {
-        const username = localStorage.getItem('username'); // Get username from localStorage
+        const username = localStorage.getItem('username');
         const response = await axios.put(`http://localhost:5000/sprint/saveTask/${id}`, sprintData, {
           headers: {
             'Content-Type': 'application/json',
@@ -98,37 +116,39 @@ const DragAndDrop = () => {
           },
         });
   
-        console.log('Sprint updated successfully:', response.data);
-        alert('Sprint updated successfully!');
+        console.log('Server response:', response.data);
   
-        navigate('/sprint-backlog'); 
+        if (response.data.sprint) {
+          console.log('Sprint updated successfully:', response.data.sprint);
+          alert(response.data.message || 'Sprint updated successfully!');
+          setCurrentSprint(response.data.sprint);
+          navigate('/sprint-backlog');
+        } else {
+          console.error('Error updating sprint:', response.data.message);
+          alert(response.data.message || 'Failed to update the Sprint. Please try again.');
+        }
       } catch (error) {
-        console.error('Error updating sprint:', error);
+        console.error('Error updating sprint:', error.response ? error.response.data : error.message);
         alert('Failed to update the sprint. Please check the console for errors.');
       }
     };
   
     const handleForceStart = async () => {
       try {
-        // Fetch all sprints to check for overlaps
         const sprintsResponse = await axios.get('http://localhost:5000/sprint');
         const sprints = sprintsResponse.data;
     
-        const today = new Date().toLocaleDateString('en-CA'); // Format: YYYY-MM-DD
+        const today = new Date().toLocaleDateString('en-CA');
     
-        // Check for overlapping sprints
-        const hasOverlap = sprints.some(sprint => {
-          return sprint.sprintStatus === 'In progress'
-        });
+        const hasOverlap = sprints.some(sprint => sprint.sprintStatus === 'In progress');
     
         if (hasOverlap) {
           alert('Cannot force start sprint. Another sprint is currently active or scheduled for today.');
           return; 
         }
     
-        // Proceed to force start the sprint
         const username = localStorage.getItem('username');
-        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+        const response = await axios.put(`http://localhost:5000/sprint/update/${id}`, 
           { 
             ...currentSprint,
             startDate: today,
@@ -141,22 +161,25 @@ const DragAndDrop = () => {
             },
           }
         );
-    
-        setCurrentSprint({ ...currentSprint, startDate: today, sprintStatus: 'In progress' });
-        alert('Sprint force started successfully!');
-        navigate('/sprint-backlog');
-    
+  
+        if (response.data.message.includes('successfully')) {
+          setCurrentSprint({ ...currentSprint, startDate: today, sprintStatus: 'In progress' });
+          alert('Sprint force started successfully!');
+          navigate('/sprint-backlog');
+        } else {
+          alert(response.data.message || 'Failed to force start the sprint.');
+        }
       } catch (error) {
         console.error('Error:', error.response ? error.response.data : error.message);
         alert('Failed to process the request. Please check the console for errors.');
       }
     };
-
+  
     const handleForceEnd = async () => {
       const today = new Date().toLocaleDateString('en-CA');
       try {
         const username = localStorage.getItem('username');
-        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+        const response = await axios.put(`http://localhost:5000/sprint/update/${id}`, 
           { 
             ...currentSprint,
             endDate: today,
@@ -169,33 +192,43 @@ const DragAndDrop = () => {
             },
           }
         );
-        setCurrentSprint({...currentSprint, endDate: today, sprintStatus: 'Completed'});
-        alert('Sprint force ended successfully!');
-        navigate('/sprint-backlog');
+  
+        if (response.data.message.includes('successfully')) {
+          setCurrentSprint({...currentSprint, endDate: today, sprintStatus: 'Completed'});
+          alert('Sprint force ended successfully!');
+          navigate('/sprint-backlog');
+        } else {
+          alert(response.data.message || 'Failed to force end the sprint.');
+        }
       } catch (error) {
         console.error('Error force ending sprint:', error);
         alert('Failed to force end the sprint. Please check the console for errors.');
       }
     };
-
+  
     const handleDelete = async () => {
       const username = localStorage.getItem('username');
-
-      try{
-        await axios.delete(`http://localhost:5000/sprint/${id}`, {
+  
+      try {
+        const response = await axios.delete(`http://localhost:5000/sprint/${id}`, {
           headers: {
-              'Content-Type': 'application/json',
-              'username': username  // Pass the username in headers
+            'Content-Type': 'application/json',
+            'username': username
           },
         });
+  
+        if (response.data.message.includes('successfully')) {
           alert('Sprint deleted successfully');
           navigate('/sprint-backlog');
-      } catch (error){
-         console.error('Error deleting task:', error);
-         alert('Failed to delete the task. Please check the console for errors.');
+        } else {
+          alert(response.data.message || 'Failed to delete the sprint.');
+        }
+      } catch (error) {
+        console.error('Error deleting sprint:', error);
+        alert('Failed to delete the sprint. Please check the console for errors.');
       }
     };
-
+  
     return (
       <div className="dragdrop-container">
         <h1>Drag Tasks to Sprint</h1>
@@ -272,6 +305,271 @@ const DragAndDrop = () => {
           <button onClick={handleForceStart}>Force Start</button>
           <button onClick={handleForceEnd}>Force End</button>
         </div>
+
+        {selectedBackground === 'anime' && (
+          <>
+            <img 
+              src={animeChar1} 
+              alt="Anime Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar2} 
+              alt="Anime Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '330px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar3} 
+              alt="Anime Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '465px',
+                left: '700px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar4} 
+              alt="Anime Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '600px',
+                left: '700px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar5} 
+              alt="Anime Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '750px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={animeChar6} 
+              alt="Anime Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '870px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
+        {selectedBackground === 'beach' && (
+          <>
+            <img 
+              src={beachChar1} 
+              alt="Beach Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar2} 
+              alt="Beach Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '250px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar3} 
+              alt="Beach Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '400px',
+                left: '700px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar4} 
+              alt="Beach Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '550px',
+                left: '700px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar5} 
+              alt="Beach Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '700px',
+                left: '700px',
+                transform: 'scale(1.7)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={beachChar6} 
+              alt="Beach Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '850px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
+        {selectedBackground === 'forest' && (
+          <>
+            <img 
+              src={forestChar1} 
+              alt="Forest Character 1" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '100px',
+                left: '700px',
+                transform: 'scale(3)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar2} 
+              alt="Forest Character 2" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '230px',
+                left: '700px',
+                transform: 'scale(3)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar3} 
+              alt="Forest Character 3" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '400px',
+                left: '700px',
+                transform: 'scale(2.5)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar4} 
+              alt="Forest Character 4" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '550px',
+                left: '700px',
+                transform: 'scale(1.8)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar5} 
+              alt="Forest Character 5" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '700px',
+                left: '700px',
+                transform: 'scale(4)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+            <img 
+              src={forestChar6} 
+              alt="Forest Character 6" 
+              style={{
+                position: 'absolute',
+                width: '50px',
+                height: 'auto',
+                top: '880px',
+                left: '700px',
+                transform: 'scale(2)',
+                margin: '0',
+                zIndex: 1000
+              }} 
+            />
+          </>
+        )}
       </div>
     );
 };
