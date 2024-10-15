@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './TeamDashBoard.css'; // Make sure to create and link this CSS file
 
@@ -21,7 +22,7 @@ const TeamDashboard = () => {
             });
             console.log(response.data);
             // Optionally store this data in state or pass it to another component for visualization
-            navigate('/TeamAverageWorkingHours', { state: {startDate, endDate, timeLogs: response.data } });
+            navigate('/TeamAverageWorkingHours', { state: { timeLogs: response.data } });
         } catch (error) {
             console.error('Failed to fetch time logs:', error);
         }

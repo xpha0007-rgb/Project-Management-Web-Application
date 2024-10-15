@@ -27,9 +27,7 @@ const MemberDashBoard = ({selectedBackground}) => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        // Logic here, after which you navigate
-        console.log('Start Date:', startDate, 'End Date:', endDate);
-        navigate('/MemberAverageWorkingHours'); // Navigate to the desired route
+        navigate('/MemberAverageWorkingHours' , { state: { startDate, endDate } }); // Navigate to the desired route
     };
 
     return (

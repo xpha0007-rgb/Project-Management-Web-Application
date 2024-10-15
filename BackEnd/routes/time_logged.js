@@ -4,6 +4,12 @@ const TimeLogged = require('../models/time_logged.model'); // Ensure you have th
 const mongoose = require('mongoose'); // Import mongoose to use ObjectId
 const { ObjectId } = require('mongoose').Types;
 
+router.route('/').get((req, res) => {
+  TimeLogged.find()
+      .then(timeLog => res.json(timeLog))
+      .catch(err => res.status(400).json('Error: ' + err));
+});
+
 // GET route to fetch time logs
 router.get('/logs/:sprintId', async (req, res) => {
   try {

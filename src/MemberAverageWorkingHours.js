@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './MemberAverageWorkingHours.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import axios from 'axios';
 import animeChar1 from './characters/anime_char_1.jpg';
 import animeChar2 from './characters/anime_char_2.png';
 import animeChar3 from './characters/anime_char_3.png';
@@ -22,11 +23,64 @@ import forestChar6 from './characters/forest_char_6.png';
 
 const MemberAverageWorkingHours = ({selectedBackground}) => {
     const navigate = useNavigate();
+    const member = localStorage.getItem('username');
+    const [allTime, setAllTime] = useState(null);
+    const [average, setAverage] = useState(null);
+    const location = useLocation();
+    const { startDate, endDate } = location.state || {}; 
 
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://localhost:5000/time/');
+                setAllTime(response.data); 
+            } catch (err) {
+                console.log(err);
+            }
+        };
+
+        fetchData();
+    }, []);
+
+    useEffect(() => {
+        if (allTime && startDate && endDate) {
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            const totalDays = Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;
+            let totalTimeInSeconds = 0;
+
+            // Loop through each date in the range
+            while (start <= end) {
+                allTime.forEach(timeLog => {
+                    const logDate = new Date(timeLog.date);
+
+                    // Check if the log belongs to the member and matches the date
+                    if (timeLog.username === member && 
+                        logDate.getFullYear() === start.getFullYear() &&
+                        logDate.getMonth() === start.getMonth() &&
+                        logDate.getDate() === start.getDate()) {
+                        
+                        // Convert time string (HH:mm:ss) to seconds
+                        const [hours, minutes, seconds] = timeLog.time.split(':').map(Number);
+                        const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+                        totalTimeInSeconds += totalSeconds;
+                    }
+                });
+                start.setDate(start.getDate() + 1);
+            }
+
+            // Calculate average in hours
+            const averageHours = totalDays > 0 ? (totalTimeInSeconds / totalDays) / 3600 : 0;
+            setAverage(averageHours);
+
+
+
+        }
+    }, [allTime, startDate, endDate]);  
+    
     const handleReturn = () => {
         navigate('/MemberDashBoard');
-      };
-
+    };
 
     return (
         <div className="user-board">
@@ -36,282 +90,18 @@ const MemberAverageWorkingHours = ({selectedBackground}) => {
             <div className="user-box-container">
                 <label htmlFor="user-name-box" className="user-name-label">Member Name</label>
                 <div id="user-name-box" className="user-info-box">
-                    <p>John Doe</p> {/* Replace this with dynamic content if necessary */}
+                    <p>{member || 'Unknown Member'}</p> 
                 </div>
             </div>
 
             {/* Time section */}
             <div className="user-box-container">
-                <label htmlFor="user-time-box" className="user-time-label">Average Working Hours</label>
+                <label htmlFor="user-time-box" className="user-time-label">Average Working Hours(/Days)</label>
                 <div id="user-time-box" className="user-info-box">
-                    <p>35 hours/week</p> {/* Replace this with dynamic content if necessary */}
+                    <p>{average !== null ? average.toFixed(2) : 'Loading...'}</p> 
                 </div>
             </div>
             <user-button onClick={handleReturn}>Return</user-button>
-            {selectedBackground === 'anime' && (
-                <>
-                    <img 
-                    src={animeChar1} 
-                    alt="Anime Character 1" 
-                    style={{
-                        position: 'absolute',
-                        width: '50px',
-                        height: 'auto',
-                        top: '450px',
-                        left: '350px',
-                        transform: 'scale(2.5)',
-                        margin: '0',
-                        zIndex: 1000
-                    }} 
-                    />
-                    <img 
-                    src={animeChar2} 
-                    alt="Anime Character 2" 
-                    style={{
-                        position: 'absolute',
-                        width: '50px',
-                        height: 'auto',
-                        top: '180px',
-                        left: '550px',
-                        transform: 'scale(2)',
-                        margin: '0',
-                        zIndex: 1000
-                    }} 
-                    />
-                    <img 
-                    src={animeChar3} 
-                    alt="Anime Character 3" 
-                    style={{
-                        position: 'absolute',
-                        width: '50px',
-                        height: 'auto',
-                        top: '550px',
-                        left: '600px',
-                        transform: 'scale(1.8)',
-                        margin: '0',
-                        zIndex: 1000
-                    }} 
-                    />
-                    <img 
-                    src={animeChar4} 
-                    alt="Anime Character 4" 
-                    style={{
-                        position: 'absolute',
-                        width: '50px',
-                        height: 'auto',
-                        top: '380px',
-                        left: '900px',
-                        transform: 'scale(1.8)',
-                        margin: '0',
-                        zIndex: 1000
-                    }} 
-                    />
-                    <img 
-                    src={animeChar5} 
-                    alt="Anime Character 5" 
-                    style={{
-                        position: 'absolute',
-                        width: '50px',
-                        height: 'auto',
-                        top: '550px',
-                        left: '900px',
-                        transform: 'scale(2)',
-                        margin: '0',
-                        zIndex: 1000
-                    }} 
-                    />
-                    <img 
-                    src={animeChar6} 
-                    alt="Anime Character 6" 
-                    style={{
-                        position: 'absolute',
-                        width: '50px',
-                        height: 'auto',
-                        top: '230px',
-                        left: '900px',
-                        transform: 'scale(2.5)',
-                        margin: '0',
-                        zIndex: 1000
-                    }} 
-                />
-            </>
-            )}
-            {selectedBackground === 'beach' && (
-            <>
-                <img 
-                src={beachChar1} 
-                alt="Beach Character 1" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '530px',
-                    left: '500px',
-                    transform: 'scale(4)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={beachChar2} 
-                alt="Beach Character 2" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '170px',
-                    left: '500px',
-                    transform: 'scale(4)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={beachChar3} 
-                alt="Beach Character 3" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '580px',
-                    left: '775px',
-                    transform: 'scale(2.5)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={beachChar4} 
-                alt="Beach Character 4" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '200px',
-                    left: '905px',
-                    transform: 'scale(2.5)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={beachChar5} 
-                alt="Beach Character 5" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '440px',
-                    left: '900px',
-                    transform: 'scale(2)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={beachChar6} 
-                alt="Beach Character 6" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '150px',
-                    left: '720px',
-                    transform: 'scale(2)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-            </>
-            )}
-            {selectedBackground === 'forest' && (
-            <>
-                <img 
-                src={forestChar1} 
-                alt="Forest Character 1" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '530px',
-                    left: '500px',
-                    transform: 'scale(2.5)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={forestChar2} 
-                alt="Forest Character 2" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '180px',
-                    left: '500px',
-                    transform: 'scale(3)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={forestChar3} 
-                alt="Forest Character 3" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '600px',
-                    left: '775px',
-                    transform: 'scale(2.5)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={forestChar4} 
-                alt="Forest Character 4" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '200px',
-                    left: '905px',
-                    transform: 'scale(1.8)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={forestChar5} 
-                alt="Forest Character 5" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '440px',
-                    left: '900px',
-                    transform: 'scale(4)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-                <img 
-                src={forestChar6} 
-                alt="Forest Character 6" 
-                style={{
-                    position: 'absolute',
-                    width: '50px',
-                    height: 'auto',
-                    top: '130px',
-                    left: '720px',
-                    transform: 'scale(2)',
-                    margin: '0',
-                    zIndex: 1000
-                }} 
-                />
-            </>
-            )}
         </div>
     );
 };
