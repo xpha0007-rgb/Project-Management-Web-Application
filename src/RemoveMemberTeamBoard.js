@@ -23,6 +23,9 @@ import forestChar6 from './characters/forest_char_6.png';
 const RemoveMemberTeamBoard = ({selectedBackground}) => {
     const navigate = useNavigate();
     const [memberName, setMemberName] = useState('');
+    const [tasks, setTasks] = useState([]);
+    const [users, setUsers] = useState([]);
+    const [selectedUser, setSelectedUser] = useState('');
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -35,10 +38,13 @@ const RemoveMemberTeamBoard = ({selectedBackground}) => {
                 }
             });
 
-            const result = (await response.text()).trim();
+            const result = await response.json();
 
             if (response.ok) {
-                if (result === '"User deleted."') {
+                if (result.message === 'Team member has ongoing tasks. Please reassign them.') {
+                    setTasks(result.tasks);
+                    setUsers(result.users);
+                } else {
                     alert('Member removed successfully');
                     navigate('/CreateManageTeam');
                 }
@@ -51,21 +57,73 @@ const RemoveMemberTeamBoard = ({selectedBackground}) => {
         }
     };
 
+    const handleReassignSubmit = async () => {
+        try {
+            const taskIds = tasks.map(task => task._id);
+            
+                    // Log the data being sent
+            console.log({
+                taskIds,
+                newAssignee: selectedUser,
+                oldUsername: memberName
+            });
+    
+            const response = await fetch('http://localhost:5000/user/reassign-tasks-and-delete', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    taskIds,
+                    newAssignee: selectedUser,
+                    oldUsername: memberName
+                }),
+            });
+    
+            if (response.ok) {
+                alert('Tasks reassigned and member removed successfully');
+                navigate('/CreateManageTeam');
+            } else {
+                alert('Error reassigning tasks and removing the member');
+            }
+        } catch (error) {
+            console.error('Error reassigning tasks and removing the member:', error);
+            alert('An error occurred while reassigning tasks and removing the member');
+        }
+    };    
+
     return (
         <div className="remove-member-container">
-            <form className="remove-member-box" onSubmit={handleSubmit}>
+            <div className="remove-member-box">
                 <h1>Remove Member from Project</h1>
-                <label htmlFor="memberName">Member's Name:</label>
-                <input 
-                    type="text" 
-                    id="memberName" 
-                    value={memberName}
-                    onChange={(e) => setMemberName(e.target.value)} 
-                    required 
-                />
-
-                <button type="submit">Remove Member</button>
+                <form onSubmit={handleSubmit}>
+                    <label htmlFor="memberName">Member's Name:</label>
+                    <input 
+                        type="text" 
+                        id="memberName" 
+                        value={memberName}
+                        onChange={(e) => setMemberName(e.target.value)} 
+                        required 
+                    />
+                    <button type="submit">Remove Member</button>
             </form>
+            </div>
+
+            {tasks.length > 0 && (
+                <div className="reassign-tasks-box">
+                    <h2>Reassign Tasks</h2>
+                    <label htmlFor="newAssignee">Select new assignee:</label>
+                    <select id="newAssignee" value={selectedUser} onChange={(e) => setSelectedUser(e.target.value)}>
+                    <option value="">Select a user</option> {/* Add a default option */}
+                        {users.map(user => (
+                            <option key={user._id} value={user.username}>
+                                {user.username}
+                            </option>
+                        ))}
+                    </select>
+                    <button onClick={handleReassignSubmit}>Reassign Tasks</button>
+                </div>
+            )}
             {selectedBackground === 'anime' && (
                 <>
                     <img 
