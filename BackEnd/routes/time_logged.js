@@ -96,4 +96,13 @@ router.get('/total-time/:sprintId/:username', async (req, res) => {
   }
 });
 
+// GET ALL DATA
+router.route('/').get((req, res) => {
+  TimeLogged.find()
+      .then(time => res.json(time)) // Changed tasks to time to match the resolved variable
+      .catch(err => res.status(400).json('Error: ' + err));
+});
+
+
+
 module.exports = router;
