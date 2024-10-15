@@ -29,16 +29,16 @@ const MemberAverageWorkingHours = ({ selectedBackground }) => {
 
     useEffect(() => {
         if (allTime) {
-            const end = new Date();
+            const end = new Date(); // Today's date
             const start = new Date();
-            start.setDate(end.getDate() - 6); // Get date 6 days ago
+            start.setDate(end.getDate() - 7); // Get date 7 days ago
 
-            const workingHours = {}; // To store total working hours for the past 7 days
+            const workingHours = {}; // To store total working hours for the past 7 days (excluding today)
 
             // Loop through each time log
             allTime.forEach(timeLog => {
                 const logDate = new Date(timeLog.date);
-                if (timeLog.username === member && logDate >= start && logDate <= end) {
+                if (timeLog.username === member && logDate >= start && logDate < end) { // Exclude today
                     // Convert time string (HH:mm:ss) to seconds
                     const [hours, minutes, seconds] = timeLog.time.split(':').map(Number);
                     const totalSeconds = hours * 3600 + minutes * 60 + seconds;
@@ -54,11 +54,11 @@ const MemberAverageWorkingHours = ({ selectedBackground }) => {
                 }
             });
 
-            // Create data for the last 7 days
+            // Create data for the last 7 days excluding today
             const last7Days = [];
             for (let i = 6; i >= 0; i--) {
                 const dateKey = new Date(end);
-                dateKey.setDate(dateKey.getDate() - i);
+                dateKey.setDate(dateKey.getDate() - (i + 1)); // Start from yesterday
                 const formattedDate = dateKey.toISOString().split('T')[0];
                 last7Days.push({
                     date: formattedDate,
