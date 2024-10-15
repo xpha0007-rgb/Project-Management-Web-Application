@@ -1,19 +1,62 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Bar } from 'react-chartjs-2';
-import { useLocation } from 'react-router-dom'; // Import to use location state
+import { useLocation } from 'react-router-dom'; 
 import './TeamAverageWorkingHours.css';
 
 const TeamAverageWorkingHours = () => {
     const [selectedUser, setSelectedUser] = useState(null);
-    const location = useLocation(); // To access route state
-    const timeLogs = location.state?.timeLogs || []; // Ensure timeLogs is an array
+    const [aggregatedLogs, setAggregatedLogs] = useState([]);
+    const location = useLocation(); 
+    const { startDate, endDate } = location.state || {};
+    const timeLogs = location.state?.timeLogs || []; 
+
+    useEffect(() => {
+        const aggregateLogs = () => {
+            const userMap = {};
+
+            timeLogs.forEach(log => {
+                if (!userMap[log.username]) {
+                    userMap[log.username] = { hours: 0, logs: [] };
+                }
+                const [hours, minutes, seconds] = log.time.split(':').map(Number);
+                const totalHours = hours + minutes / 60 + seconds / 3600;
+                userMap[log.username].hours += totalHours;
+                userMap[log.username].logs.push({ date: log.date, hours: totalHours });
+            });
+            
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            const dayCount = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) || 1;
+
+            const result = Object.entries(userMap).map(([username, { hours, logs }]) => ({
+                name: username,
+                averageHours: (hours / dayCount).toFixed(2),
+                logs
+            }));
+
+            setAggregatedLogs(result);
+        };
+
+        aggregateLogs();
+    }, [timeLogs, startDate, endDate]);
 
     const handleShowGraph = (userIndex) => {
         setSelectedUser(userIndex);
     };
 
+    const getFilteredLogs = (logs) => {
+        const today = new Date();
+        const sevenDaysAgo = new Date(today);
+        sevenDaysAgo.setDate(today.getDate() - 7);
+
+        return logs.filter(log => {
+            const logDate = new Date(log.date);
+            return logDate >= sevenDaysAgo && logDate <= today;
+        });
+    };
+
     const data = {
-        labels: selectedUser !== null ? timeLogs[selectedUser]?.map(log => log.date) : [],
+        labels: selectedUser !== null ? getFilteredLogs(aggregatedLogs[selectedUser]?.logs).map(log => log.date) : [],
         datasets: [
             {
                 label: 'Hours Logged',
@@ -47,14 +90,12 @@ const TeamAverageWorkingHours = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {teamData.map((member, index) => (
-                        <tr key={member.id}>
+                    {aggregatedLogs.map((member, index) => (
+                        <tr key={index}>
                             <td>{index + 1}</td>
                             <td>{member.name}</td>
-                            <td>{member.hours}</td>
-                            <td>
-                                <button onClick={() => handleShowGraph(member.name)}>Show Graph</button>
-                            </td>
+                            <td>{member.averageHours}</td>
+                            <td><button onClick={() => handleShowGraph(index)}>Show Graph</button></td>
                         </tr>
                     ))}
                 </tbody>
@@ -67,4 +108,3 @@ const TeamAverageWorkingHours = () => {
 };
 
 export default TeamAverageWorkingHours;
-
