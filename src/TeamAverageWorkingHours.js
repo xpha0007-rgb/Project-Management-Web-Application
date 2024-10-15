@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Bar } from 'react-chartjs-2';
-import { useLocation } from 'react-router-dom'; 
+import { useLocation, useNavigate } from 'react-router-dom'; 
 import './TeamAverageWorkingHours.css';
 
 const TeamAverageWorkingHours = () => {
@@ -9,6 +9,7 @@ const TeamAverageWorkingHours = () => {
     const location = useLocation(); 
     const { startDate, endDate } = location.state || {};
     const timeLogs = location.state?.timeLogs || []; 
+    const navigate = useNavigate();
 
     useEffect(() => {
         const aggregateLogs = () => {
@@ -41,7 +42,15 @@ const TeamAverageWorkingHours = () => {
     }, [timeLogs, startDate, endDate]);
 
     const handleShowGraph = (userIndex) => {
-        setSelectedUser(userIndex);
+        const selectedUserData = aggregatedLogs[userIndex];
+        console.log("Selected user data:", selectedUserData);
+        navigate('/team-chart', { 
+            state: { 
+                userData: selectedUserData,
+                startDate,
+                endDate
+            } 
+        });
     };
 
     // Group logs by date for the past 7 days

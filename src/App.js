@@ -28,6 +28,7 @@ import SprintBoardUser from './SprintBoardUser';
 import BurnDownChart from './BurnDownChart';
 import './App.css';
 import LogTime from './LogTime';  // Adjust the path if necessary depending on your file structure
+import TeamChart from './TeamChart';
 
 function App() {
   // State to store the selected background
@@ -381,6 +382,7 @@ function App() {
                   selectedTheme={selectedTheme}/>} />
           <Route path="/log-time/:sprintId" element={<LogTime theme={selectedTheme} selectedBackground={selectedBackground} 
                   selectedTheme={selectedTheme}/>} />
+          <Route path="/team-chart" element={<TeamChart />} />
         </Routes>
       </Router>
     </div>
