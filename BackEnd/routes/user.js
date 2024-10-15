@@ -32,25 +32,29 @@ router.route('/:username').get((req, res) => {
         .catch(err => res.status(400).json('Error: ' + err));
 });
 
-//delete user
+//delete user with task reassignment
 router.route('/:username').delete(async (req, res) => {
     try {
-
-        // Step 1: Check if the user exists in the database
         const user = await User.findOne({ username: req.params.username });
 
         if (!user) {
             return res.status(404).json('Team Member does not exist.');
         }
 
-        // Step 2: Check if the user has any ongoing tasks assigned
+        // Check if the user has any ongoing tasks assigned
         const tasks = await Task.find({ assignee: req.params.username });
 
         if (tasks.length > 0) {
-            return res.status(400).json('Team member has an ongoing task.');
+            // If tasks are found, return the list of tasks and users
+            const otherUsers = await User.find({ username: { $ne: req.params.username } }, 'username');
+            return res.status(200).json({
+                message: 'Team member has ongoing tasks. Please reassign them.',
+                tasks: tasks,
+                users: otherUsers
+            });
         }
 
-        // Step 3: If no tasks are assigned, proceed with deleting the user
+        // If no tasks are assigned, proceed to delete the user
         const deletedUser = await User.findOneAndDelete({ username: req.params.username });
 
         if (deletedUser) {
@@ -60,6 +64,44 @@ router.route('/:username').delete(async (req, res) => {
         }
     } catch (err) {
         res.status(400).json('Error: ' + err);
+    }
+});
+
+// Reassign tasks to another user and delete the old user
+router.route('/reassign-tasks-and-delete').post(async (req, res) => {
+    const { taskIds, newAssignee, oldUsername } = req.body;
+
+    // Log the incoming data
+    console.log("Task IDs: ", taskIds);
+    console.log("New Assignee: ", newAssignee);
+    console.log("Old Username: ", oldUsername);
+
+    try {
+        // Ensure taskIds, newAssignee, and oldUsername are provided
+        if (!taskIds || !newAssignee || !oldUsername) {
+            return res.status(400).json('Missing taskIds, newAssignee, or oldUsername');
+        }
+
+        // Step 1: Reassign each task to the new assignee
+        for (let taskId of taskIds) {
+            const task = await Task.findById(taskId);
+            if (!task) {
+                return res.status(404).json(`Task with ID ${taskId} not found.`);
+            }
+            task.assignee = newAssignee; // Update the assignee field
+            await task.save(); // Save the updated task
+        }
+
+        // Step 2: After reassignment, delete the user
+        const deletedUser = await User.findOneAndDelete({ username: oldUsername });
+
+        if (deletedUser) {
+            return res.json('Tasks reassigned and user deleted successfully.');
+        } else {
+            return res.status(404).json('Failed to delete the user after reassignment.');
+        }
+    } catch (error) {
+        return res.status(400).json('Error reassigning tasks or deleting user: ' + error);
     }
 });
 

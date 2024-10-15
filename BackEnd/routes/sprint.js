@@ -7,13 +7,13 @@ const Admin = require('../models/admin.model');
 // Helper function to log history
 const logHistory = (userId, actionType, resourceType, resourceId, resourceName) => {
     const newHistory = new History({
-        userId: userId,  // Either from user or admin
+        userId: userId,
         actionType: actionType,
         resourceType: resourceType,
         resourceId: resourceId,
         resourceName: resourceName
     });
-
+    
     return newHistory.save();
 };
 
@@ -51,12 +51,8 @@ router.route('/').get((req, res) => {
 
 // POST to add a new sprint
 router.route('/add').post((req, res) => {
-    const username = req.headers['username'];  // Extract username from headers
-    const sprintName = req.body.sprintName;
-    const startDate = Date.parse(req.body.startDate);
-    const endDate = Date.parse(req.body.endDate);
-    const sprintStatus = req.body.sprintStatus;
-    const tasks = [];
+    const { sprintName, startDate, endDate, sprintStatus, tasks } = req.body;
+    const username = req.headers['username'];
 
     const newSprint = new Sprint({
         sprintName,
@@ -70,13 +66,25 @@ router.route('/add').post((req, res) => {
         .then(sprint => {
             findUserOrAdmin(username)
                 .then(user => {
-                    logHistory(user._id, 'CREATE', 'Sprint', sprint._id, sprint.sprintName, res);
+                    logHistory(user._id, 'CREATE', 'Sprint', sprint._id, sprint.sprintName)
+                        .then(() => {
+                            res.json({ message: 'Sprint created successfully', sprint: sprint });
+                        })
+                        .catch(err => {
+                            console.error('Error logging history:', err);
+                            // Still send a success response, but with a warning
+                            res.json({ message: 'Sprint created successfully, but error logging history', sprint: sprint });
+                        });
                 })
-                .catch(err => res.status(400).json(err));
+                .catch(err => {
+                    console.error('Error finding user:', err);
+                    // Still send a success response, but with a warning
+                    res.json({ message: 'Sprint created successfully, but error finding user', sprint: sprint });
+                });
         })
         .catch(err => {
             console.error('Error saving sprint:', err);
-            res.status(500).json({ message: 'Error: ' + err.message });
+            res.status(400).json({ message: 'Error saving sprint', error: err.message });
         });
 });
 
@@ -110,7 +118,7 @@ router.route('/:id').delete(async (req, res) => {
 
         const user = await findUserOrAdmin(username);
         if (!user) {
-            return res.status(404).json({ message: 'User not found' });
+            return res.status(200).json({ message: 'Sprint deleted but user not found' });
         }
 
         await logHistory(user._id, 'DELETE', 'Sprint', deletedSprint._id, deletedSprint.sprintName);
@@ -157,27 +165,34 @@ router.route('/update/:id').put((req, res) => {
 });
 
 router.route('/saveTask/:id').put((req, res) => {
-    const username = req.headers['username'];  // Extract username from headers
+    const username = req.headers['username'];
 
     Sprint.findById(req.params.id)
         .then(sprint => {
-            if (!sprint) return res.status(404).json('Sprint not found');
+            if (!sprint) return res.status(404).json({ message: 'Sprint not found' });
 
-            sprint.tasks = req.body.tasks || sprint.tasks;
+            sprint.tasks = req.body.tasks;
 
             sprint.save()
                 .then(updatedSprint => {
-                    // Find the user or admin by username
                     findUserOrAdmin(username)
                         .then(user => {
-                            // Log history after sprint is updated with new tasks
-                            logHistory(user._id, 'ADDED_TASKS', 'Sprint', updatedSprint._id, updatedSprint.sprintName, res);
+                            logHistory(user._id, 'UPDATED_TASKS', 'Sprint', updatedSprint._id, updatedSprint.sprintName)
+                                .then(() => {
+                                    res.json({ message: 'Sprint updated successfully', sprint: updatedSprint });
+                                })
+                                .catch(err => {
+                                    console.error('Error logging history:', err);
+                                    res.json({ message: 'Sprint updated successfully, but error logging history', sprint: updatedSprint });
+                                });
                         })
-                        .catch(err => res.status(400).json(err));
-
-                    // No need to send a response here! It is already handled in logHistory.
+                        .catch(err => {
+                            console.error('Error finding user:', err);
+                            res.json({ message: 'Sprint updated successfully, but error finding user', sprint: updatedSprint });
+                        });
                 })
                 .catch(error => {
+                    console.error('Error saving sprint:', error);
                     res.status(500).json({
                         message: 'Error saving sprint',
                         error: error.message
@@ -185,6 +200,7 @@ router.route('/saveTask/:id').put((req, res) => {
                 });
         })
         .catch(error => {
+            console.error('Error finding sprint:', error);
             res.status(500).json({
                 message: 'Error finding sprint',
                 error: error.message
