@@ -144,3 +144,12 @@ body {
 .sprint-box:hover {
     background-color: #D3D3D3;
 }
+
+.show-graph-button {
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-left: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}

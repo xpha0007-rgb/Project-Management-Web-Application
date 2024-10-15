@@ -25,6 +25,7 @@ import TeamAverageWorkingHours from './TeamAverageWorkingHours';
 import MemberAverageWorkingHours from './MemberAverageWorkingHours';
 import ProductBacklogUser from './ProductBacklogUser';
 import SprintBoardUser from './SprintBoardUser';
+import BurnDownChart from './BurnDownChart';
 import './App.css';
 import LogTime from './LogTime';  // Adjust the path if necessary depending on your file structure
 
@@ -365,6 +366,14 @@ function App() {
                   selectedBackground={selectedBackground} 
                   selectedTheme={selectedTheme}
                   />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/BurnDownChart/:id" 
+              element={
+                <ProtectedRoute>
+                  <BurnDownChart />
                 </ProtectedRoute>
               }    
             />
