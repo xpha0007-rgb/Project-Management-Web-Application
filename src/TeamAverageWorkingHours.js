@@ -47,16 +47,16 @@ const TeamAverageWorkingHours = () => {
     // Group logs by date for the past 7 days
     const getFilteredLogs = (logs) => {
         const today = new Date();
-        const sevenDaysAgo = new Date(today);
-        sevenDaysAgo.setDate(today.getDate() - 7);
+        const yesterday = new Date(today);
+        yesterday.setDate(today.getDate() - 1); // Move one day back to get yesterday
     
         // Create an empty object to hold the grouped data by date
         const groupedLogs = {};
     
-        // Initialize each day within the last 7 days with 0 hours
+        // Initialize each day within the last 7 days (excluding today) with 0 hours
         for (let i = 0; i < 7; i++) {
-            const currentDate = new Date(today);
-            currentDate.setDate(today.getDate() - i);
+            const currentDate = new Date(yesterday); // Start from yesterday
+            currentDate.setDate(yesterday.getDate() - i); // Go back from yesterday
             const dateString = currentDate.toISOString().split('T')[0]; // 'YYYY-MM-DD' format
             groupedLogs[dateString] = 0;
         }
