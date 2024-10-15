@@ -1,23 +1,53 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Bar } from 'react-chartjs-2';
-import { useLocation } from 'react-router-dom'; // Import to use location state
+import { useLocation } from 'react-router-dom'; 
 import './TeamAverageWorkingHours.css';
 
 const TeamAverageWorkingHours = () => {
     const [selectedUser, setSelectedUser] = useState(null);
-    const location = useLocation(); // To access route state
-    const timeLogs = location.state?.timeLogs || []; // Ensure timeLogs is an array
+    const [aggregatedLogs, setAggregatedLogs] = useState([]); // State to hold aggregated logs
+    const location = useLocation(); 
+    const timeLogs = location.state?.timeLogs || []; 
+
+    useEffect(() => {
+        // Function to aggregate time logs
+        const aggregateLogs = () => {
+            const userMap = {};
+
+            timeLogs.forEach(log => {
+                if (!userMap[log.username]) {
+                    userMap[log.username] = { hours: 0, logs: [] }; // Initialize entry for the user
+                }
+                // Add the logged hours
+                const [hours, minutes, seconds] = log.time.split(':').map(Number);
+                const totalHours = hours + minutes / 60 + seconds / 3600; // Convert to hours
+                userMap[log.username].hours += totalHours;
+                userMap[log.username].logs.push({ date: log.date, hours: totalHours });
+            });
+            
+            // Convert map to array
+            const result = Object.entries(userMap).map(([username, { hours, logs }]) => ({
+                name: username,
+                averageHours: hours.toFixed(2), // Round to two decimal places
+                logs
+            }));
+
+            setAggregatedLogs(result); // Set the aggregated logs to state
+        };
+
+        aggregateLogs();
+    }, [timeLogs]); // Run effect when timeLogs change
 
     const handleShowGraph = (userIndex) => {
         setSelectedUser(userIndex);
     };
 
     const data = {
-        labels: selectedUser !== null ? timeLogs[selectedUser]?.map(log => log.date) : [],
+        labels: selectedUser !== null ? aggregatedLogs[selectedUser]?.logs.map(log => log.date) : [],
         datasets: [
             {
                 label: 'Hours Logged',
-                data: selectedUser !== null ? timeLogs[selectedUser]?.map(log => log.hours) : [],
+                data: selectedUser !== null ? aggregatedLogs[selectedUser]?.logs.map(log => log.hours) : [],
                 backgroundColor: 'rgba(255, 99, 132, 0.2)',
                 borderColor: 'rgba(255, 99, 132, 1)',
                 borderWidth: 1,
@@ -47,11 +77,11 @@ const TeamAverageWorkingHours = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {timeLogs.map((member, index) => (
-                        <tr key={member.id || index}>
+                    {aggregatedLogs.map((member, index) => (
+                        <tr key={index}>
                             <td>{index + 1}</td>
                             <td>{member.name}</td>
-                            <td>{member.hours}</td>
+                            <td>{member.averageHours }</td>
                             <td><button onClick={() => handleShowGraph(index)}>Show Graph</button></td>
                         </tr>
                     ))}
