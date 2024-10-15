@@ -44,23 +44,45 @@ const TeamAverageWorkingHours = () => {
         setSelectedUser(userIndex);
     };
 
+    // Group logs by date for the past 7 days
     const getFilteredLogs = (logs) => {
         const today = new Date();
         const sevenDaysAgo = new Date(today);
         sevenDaysAgo.setDate(today.getDate() - 7);
-
-        return logs.filter(log => {
-            const logDate = new Date(log.date);
-            return logDate >= sevenDaysAgo && logDate <= today;
+    
+        // Create an empty object to hold the grouped data by date
+        const groupedLogs = {};
+    
+        // Initialize each day within the last 7 days with 0 hours
+        for (let i = 0; i < 7; i++) {
+            const currentDate = new Date(today);
+            currentDate.setDate(today.getDate() - i);
+            const dateString = currentDate.toISOString().split('T')[0]; // 'YYYY-MM-DD' format
+            groupedLogs[dateString] = 0;
+        }
+    
+        // Accumulate hours for each date in the past 7 days
+        logs.forEach(log => {
+            const logDate = new Date(log.date).toISOString().split('T')[0]; // Get 'YYYY-MM-DD' format
+            if (groupedLogs[logDate] !== undefined) {
+                groupedLogs[logDate] += log.hours; // Add hours to the correct day
+            }
         });
+    
+        // Convert the grouped data into an array of dates and total hours and reverse the array
+        return Object.entries(groupedLogs)
+            .map(([date, hours]) => ({ date, hours }))
+            .reverse(); // Reverse to start from 7 days ago
     };
 
+    const filteredLogs = selectedUser !== null ? getFilteredLogs(aggregatedLogs[selectedUser]?.logs) : [];
+
     const data = {
-        labels: selectedUser !== null ? getFilteredLogs(aggregatedLogs[selectedUser]?.logs).map(log => log.date) : [],
+        labels: filteredLogs.map(log => log.date), // Use the past 7 days as labels
         datasets: [
             {
                 label: 'Hours Logged',
-                data: selectedUser !== null ? getFilteredLogs(aggregatedLogs[selectedUser]?.logs).map(log => log.hours) : [],
+                data: filteredLogs.map(log => log.hours), // Use accumulated hours for each day
                 backgroundColor: 'rgba(217, 69, 69, 0.7)',
                 borderColor: 'rgba(255, 99, 92, 1)',
                 borderWidth: 1,
