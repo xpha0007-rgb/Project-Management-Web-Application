@@ -108,7 +108,7 @@ const DragAndDrop = ({selectedBackground}) => {
       };
   
       try {
-        const username = localStorage.getItem('username'); // Get username from localStorage
+        const username = localStorage.getItem('username');
         const response = await axios.put(`http://localhost:5000/sprint/saveTask/${id}`, sprintData, {
           headers: {
             'Content-Type': 'application/json',
@@ -116,37 +116,39 @@ const DragAndDrop = ({selectedBackground}) => {
           },
         });
   
-        console.log('Sprint updated successfully:', response.data);
-        alert('Sprint updated successfully!');
+        console.log('Server response:', response.data);
   
-        navigate('/sprint-backlog'); 
+        if (response.data.sprint) {
+          console.log('Sprint updated successfully:', response.data.sprint);
+          alert(response.data.message || 'Sprint updated successfully!');
+          setCurrentSprint(response.data.sprint);
+          navigate('/sprint-backlog');
+        } else {
+          console.error('Error updating sprint:', response.data.message);
+          alert(response.data.message || 'Failed to update the Sprint. Please try again.');
+        }
       } catch (error) {
-        console.error('Error updating sprint:', error);
+        console.error('Error updating sprint:', error.response ? error.response.data : error.message);
         alert('Failed to update the sprint. Please check the console for errors.');
       }
     };
   
     const handleForceStart = async () => {
       try {
-        // Fetch all sprints to check for overlaps
         const sprintsResponse = await axios.get('http://localhost:5000/sprint');
         const sprints = sprintsResponse.data;
     
-        const today = new Date().toLocaleDateString('en-CA'); // Format: YYYY-MM-DD
+        const today = new Date().toLocaleDateString('en-CA');
     
-        // Check for overlapping sprints
-        const hasOverlap = sprints.some(sprint => {
-          return sprint.sprintStatus === 'In progress'
-        });
+        const hasOverlap = sprints.some(sprint => sprint.sprintStatus === 'In progress');
     
         if (hasOverlap) {
           alert('Cannot force start sprint. Another sprint is currently active or scheduled for today.');
           return; 
         }
     
-        // Proceed to force start the sprint
         const username = localStorage.getItem('username');
-        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+        const response = await axios.put(`http://localhost:5000/sprint/update/${id}`, 
           { 
             ...currentSprint,
             startDate: today,
@@ -159,22 +161,25 @@ const DragAndDrop = ({selectedBackground}) => {
             },
           }
         );
-    
-        setCurrentSprint({ ...currentSprint, startDate: today, sprintStatus: 'In progress' });
-        alert('Sprint force started successfully!');
-        navigate('/sprint-backlog');
-    
+  
+        if (response.data.message.includes('successfully')) {
+          setCurrentSprint({ ...currentSprint, startDate: today, sprintStatus: 'In progress' });
+          alert('Sprint force started successfully!');
+          navigate('/sprint-backlog');
+        } else {
+          alert(response.data.message || 'Failed to force start the sprint.');
+        }
       } catch (error) {
         console.error('Error:', error.response ? error.response.data : error.message);
         alert('Failed to process the request. Please check the console for errors.');
       }
     };
-
+  
     const handleForceEnd = async () => {
       const today = new Date().toLocaleDateString('en-CA');
       try {
         const username = localStorage.getItem('username');
-        await axios.put(`http://localhost:5000/sprint/update/${id}`, 
+        const response = await axios.put(`http://localhost:5000/sprint/update/${id}`, 
           { 
             ...currentSprint,
             endDate: today,
@@ -187,33 +192,43 @@ const DragAndDrop = ({selectedBackground}) => {
             },
           }
         );
-        setCurrentSprint({...currentSprint, endDate: today, sprintStatus: 'Completed'});
-        alert('Sprint force ended successfully!');
-        navigate('/sprint-backlog');
+  
+        if (response.data.message.includes('successfully')) {
+          setCurrentSprint({...currentSprint, endDate: today, sprintStatus: 'Completed'});
+          alert('Sprint force ended successfully!');
+          navigate('/sprint-backlog');
+        } else {
+          alert(response.data.message || 'Failed to force end the sprint.');
+        }
       } catch (error) {
         console.error('Error force ending sprint:', error);
         alert('Failed to force end the sprint. Please check the console for errors.');
       }
     };
-
+  
     const handleDelete = async () => {
       const username = localStorage.getItem('username');
-
-      try{
-        await axios.delete(`http://localhost:5000/sprint/${id}`, {
+  
+      try {
+        const response = await axios.delete(`http://localhost:5000/sprint/${id}`, {
           headers: {
-              'Content-Type': 'application/json',
-              'username': username  // Pass the username in headers
+            'Content-Type': 'application/json',
+            'username': username
           },
         });
+  
+        if (response.data.message.includes('successfully')) {
           alert('Sprint deleted successfully');
           navigate('/sprint-backlog');
-      } catch (error){
-         console.error('Error deleting task:', error);
-         alert('Failed to delete the task. Please check the console for errors.');
+        } else {
+          alert(response.data.message || 'Failed to delete the sprint.');
+        }
+      } catch (error) {
+        console.error('Error deleting sprint:', error);
+        alert('Failed to delete the sprint. Please check the console for errors.');
       }
     };
-
+  
     return (
       <div className="dragdrop-container">
         <h1>Drag Tasks to Sprint</h1>

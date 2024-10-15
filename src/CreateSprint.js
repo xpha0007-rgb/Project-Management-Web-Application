@@ -93,9 +93,14 @@ const CreateSprint = ({selectedBackground}) => {
                 },
             });
     
-            console.log('Sprint saved successfully:', saveResponse.data);
-            alert('Sprint saved successfully!');
-            navigate('/sprint-backlog');
+            if (saveResponse.data.sprint) {
+                console.log('Sprint saved successfully:', saveResponse.data.sprint);
+                alert(saveResponse.data.message); // This will show any warnings if there were issues logging history
+                navigate('/sprint-backlog');
+            } else {
+                console.error('Error saving sprint:', saveResponse.data.message);
+                alert('Failed to save the Sprint. Please check the console for errors.');
+            }
     
         } catch (error) {
             console.error('Error checking or saving sprint:', error);
