@@ -61,8 +61,8 @@ const TeamAverageWorkingHours = () => {
             {
                 label: 'Hours Logged',
                 data: selectedUser !== null ? getFilteredLogs(aggregatedLogs[selectedUser]?.logs).map(log => log.hours) : [],
-                backgroundColor: 'rgba(255, 99, 132, 0.2)',
-                borderColor: 'rgba(255, 99, 132, 1)',
+                backgroundColor: 'rgba(217, 69, 69, 0.7)',
+                borderColor: 'rgba(255, 99, 92, 1)',
                 borderWidth: 1,
             },
         ],
