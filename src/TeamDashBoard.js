@@ -21,7 +21,7 @@ const TeamDashboard = () => {
             });
             console.log(response.data);
             // Optionally store this data in state or pass it to another component for visualization
-            navigate('/TeamAverageWorkingHours', { state: { timeLogs: response.data } });
+            navigate('/TeamAverageWorkingHours', { state: {startDate, endDate, timeLogs: response.data } });
         } catch (error) {
             console.error('Failed to fetch time logs:', error);
         }

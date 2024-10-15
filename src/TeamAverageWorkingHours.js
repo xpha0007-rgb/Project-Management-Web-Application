@@ -7,6 +7,7 @@ const TeamAverageWorkingHours = () => {
     const [selectedUser, setSelectedUser] = useState(null);
     const [aggregatedLogs, setAggregatedLogs] = useState([]); // State to hold aggregated logs
     const location = useLocation(); 
+    const {startDate, endDate} = location.state || [];
     const timeLogs = location.state?.timeLogs || []; 
 
     useEffect(() => {
@@ -25,10 +26,14 @@ const TeamAverageWorkingHours = () => {
                 userMap[log.username].logs.push({ date: log.date, hours: totalHours });
             });
             
+            const start = new Date(startDate)
+            const end = new Date(endDate)
+            const dayCount = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) || 1;
+
             // Convert map to array
             const result = Object.entries(userMap).map(([username, { hours, logs }]) => ({
                 name: username,
-                averageHours: hours.toFixed(2), // Round to two decimal places
+                averageHours: (hours/ dayCount).toFixed(2), // Round to two decimal places
                 logs
             }));
 
